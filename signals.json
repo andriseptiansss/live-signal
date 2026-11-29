@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-29 17:30 WIB",
+  "generated_at_wib": "2026-11-29 17:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -11,11 +11,11 @@
   "stats": {
     "total": 17,
     "hit_tp": 4,
-    "hit_sl": 6,
+    "hit_sl": 5,
     "invalid": 7,
-    "running": 0,
+    "running": 1,
     "waiting": 0,
-    "winrate": 40.0
+    "winrate": 44.4
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 58371.1,
-      "change_24h_pct": -1.63,
+      "last": 58388.7,
+      "change_24h_pct": -1.46,
       "high_24h": 59687.5,
       "low_24h": 58188.7
     },
     "ETHUSDT.P": {
-      "last": 1610.0,
-      "change_24h_pct": -2.6,
+      "last": 1611.5,
+      "change_24h_pct": -2.31,
       "high_24h": 1656.89,
       "low_24h": 1601.3
     },
     "BNBUSDT.P": {
-      "last": 541.49,
-      "change_24h_pct": -1.75,
+      "last": 541.51,
+      "change_24h_pct": -1.55,
       "high_24h": 554.06,
       "low_24h": 540.16
     },
     "SOLUSDT.P": {
-      "last": 69.29,
-      "change_24h_pct": -2.42,
+      "last": 69.3,
+      "change_24h_pct": -2.19,
       "high_24h": 71.2,
       "low_24h": 69.07
     },
     "XAUUSDT.P": {
-      "last": 3658.0,
-      "change_24h_pct": -0.2,
+      "last": 3660.2,
+      "change_24h_pct": -0.18,
       "high_24h": 3667.2,
       "low_24h": 3655.6
     }
@@ -116,8 +116,8 @@
       "risk_pct": 1.88,
       "reward_pct": 1.83,
       "ratio": "1:0,97",
-      "status": "HIT SL",
-      "note": "HIT SL 17:00 WIB — low candle 5m 17:00 WIB 541,66 (OKX) menembus SL 541,96 (0,30 di bawah SL); high candle 543,72; harga live saat sync 542,7. Alasan: BNB penyintas terakhir dari keempat Long setelah flush 15:20 WIB menghantam BTC/ETH/SOL — PDL 548,08 sudah tersapu 15:20 (low 543,58 OKX) dan harga terus merayap turun sepanjang sore (empat close 15m berurutan makin rendah 16:00–16:45; low 24 jam merangkak ke SL: 543,58 → 543,28 → 543,13 → 542,17); candle 5m 17:00 flush ke 541,66, menembus swing low 542,51 penopang SL dan 0,30 di bawah SL; 5m 17:05 low 541,90 juga di bawah SL; 15m 17:00 close 543,44 kembali di atas SL tapi kerusakan sudah terjadi. TP tidak pernah didekati (high 24 jam 554,06, 8,42 di bawah tepi bawah TP). SENGKETA SILANG BURSA: Binance TIDAK menyentuh SL — low 5m 17:00 Binance (TradingView) 542,17, 0,21 di atas SL (selisih low antar-bursa 0,51); beda dengan ETH 28 Nov, SL kali ini SUDAH benar tempatnya (di bawah swing low 542,51 + buffer 0,1%) dan KEDUA bursa menembus swing low itu (Binance 542,17 = 0,34 di bawah swing) — status HIT SL tetap seperti dikunci room, sengketa ini dicatat untuk diputuskan Bang Andri. Pelajaran: (1) margin ke SL yang menipis seharian adalah peringatan — low 24 jam yang merangkak ke SL (1,62 → 0,21) menandai posisi paling rawan, pola yang sama seperti SOL sebelum 15:20; (2) empat Long korelasi = satu risiko — flush yang sama mengambil ketiganya 15:20 dan yang keempat 100 menit kemudian, hari ini 0 dari 4 Long; (3) SL kali ini SUDAH benar tempatnya (swing + buffer 0,1%) — kerugian dari market, bukan penempatan, tidak ada perubahan aturan SL; (4) sweep PDL 15:20 + close-close 15m yang makin rendah adalah peringatan struktural lebih awal — pertimbangkan aturan keluar lebih awal saat level penopang jebol, untuk diputuskan Bang Andri (sudah dicatat 16:00 WIB).",
+      "status": "BERJALAN",
+      "note": "HIT SL 17:00 WIB DIBATALKAN 17:36 WIB atas keputusan Bang Andri ('Ikuti Binance') — low 5m 17:00 WIB Binance (TradingView) 542,17, 0,21 DI ATAS SL 541,96, TIDAK menyentuh SL; hanya low OKX 541,66 (0,30 di bawah SL) yang menyentuh. Sinyal kembali BERJALAN (entry test 552,37; live OKX ~541,6 di bawah SL — status dipertahankan follow-override di room). Yang sempat terjadi: low candle 5m 17:00 WIB 541,66 (OKX) menembus SL 541,96 (0,30 di bawah SL); high candle 543,72; harga live saat sync 542,7. Alasan: BNB penyintas terakhir dari keempat Long setelah flush 15:20 WIB menghantam BTC/ETH/SOL — PDL 548,08 sudah tersapu 15:20 (low 543,58 OKX) dan harga terus merayap turun sepanjang sore (empat close 15m berurutan makin rendah 16:00–16:45; low 24 jam merangkak ke SL: 543,58 → 543,28 → 543,13 → 542,17); candle 5m 17:00 flush ke 541,66, menembus swing low 542,51 penopang SL dan 0,30 di bawah SL; 5m 17:05 low 541,90 juga di bawah SL; 15m 17:00 close 543,44 kembali di atas SL tapi kerusakan sudah terjadi. TP tidak pernah didekati (high 24 jam 554,06, 8,42 di bawah tepi bawah TP). SENGKETA SILANG BURSA: Binance TIDAK menyentuh SL — low 5m 17:00 Binance (TradingView) 542,17, 0,21 di atas SL (selisih low antar-bursa 0,51); beda dengan ETH 28 Nov, SL kali ini SUDAH benar tempatnya (di bawah swing low 542,51 + buffer 0,1%) dan KEDUA bursa menembus swing low itu (Binance 542,17 = 0,34 di bawah swing) — sengketa DIPUTUSKAN 17:36 WIB oleh Bang Andri ('Ikuti Binance'): HIT SL DIBATALKAN, sinyal kembali BERJALAN (detail di bagian Analisis HIT SL (DIBATALKAN) — BNB Long). Pelajaran: (1) margin ke SL yang menipis seharian adalah peringatan — low 24 jam yang merangkak ke SL (1,62 → 0,21) menandai posisi paling rawan, pola yang sama seperti SOL sebelum 15:20; (2) empat Long korelasi = satu risiko — flush yang sama mengambil ketiganya 15:20 dan yang keempat sempat dinyatakan kena SL 100 menit kemudian — tapi HIT SL BNB DIBATALKAN (Binance tidak menyentuh SL), jadi hari ini 3 dari 4 Long kena SL dan 1 masih BERJALAN; (3) SL kali ini SUDAH benar tempatnya (swing + buffer 0,1%) — kerugian dari market, bukan penempatan, tidak ada perubahan aturan SL; (4) sweep PDL 15:20 + close-close 15m yang makin rendah adalah peringatan struktural lebih awal — pertimbangkan aturan keluar lebih awal saat level penopang jebol, untuk diputuskan Bang Andri (sudah dicatat 16:00 WIB).",
       "created": "27 Nov 2026, 23:12 WIB"
     },
     {
