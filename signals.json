@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-29 16:30 WIB",
+  "generated_at_wib": "2026-11-29 16:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 58691.8,
-      "change_24h_pct": -1.57,
+      "last": 58610.8,
+      "change_24h_pct": -1.51,
       "high_24h": 59687.5,
       "low_24h": 58350.6
     },
     "ETHUSDT.P": {
-      "last": 1622.51,
-      "change_24h_pct": -1.77,
+      "last": 1619.04,
+      "change_24h_pct": -1.79,
       "high_24h": 1656.89,
       "low_24h": 1609.0
     },
     "BNBUSDT.P": {
-      "last": 545.31,
+      "last": 544.91,
       "change_24h_pct": -1.04,
       "high_24h": 554.06,
       "low_24h": 543.58
     },
     "SOLUSDT.P": {
-      "last": 69.74,
-      "change_24h_pct": -1.83,
+      "last": 69.62,
+      "change_24h_pct": -1.75,
       "high_24h": 71.2,
       "low_24h": 69.26
     },
     "XAUUSDT.P": {
-      "last": 3661.3,
-      "change_24h_pct": -0.08,
+      "last": 3661.0,
+      "change_24h_pct": -0.09,
       "high_24h": 3667.2,
       "low_24h": 3657.0
     }
@@ -141,7 +141,7 @@
       "reward_pct": 2.25,
       "ratio": "1:0,97",
       "status": "HIT SL",
-      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 69,26 (OKX) menembus SL 69,99 (0,73 di bawah SL); high candle 70,69; harga live saat sync 69,75. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 69,26 (OKX) / 69,24 (Binance, terverifikasi cek per jam 16:00 WIB) menembus SL 69,99 (0,73 di bawah SL OKX / 0,75 Binance); high candle 70,69; harga live saat sync 69,75; PDL 70,02 ikut tersapu (low 0,78 di bawah PDL Binance). Alasan: flush jual serentak satu candle 5m 15:20 WIB di semua pair — breakdown genuine menembus PDL, bukan sweep wick: close 5m 15:20 (69,97 Binance / 69,98 OKX) dan low 15:25 (69,58) tetap di bawah/di sekitar SL, harga lanjut melemah (live 16:28 WIB 69,76). SOL sudah PALING KRITIS seharian: low hari 70,08 (07:30 WIB) hanya 0,09 di atas SL sejak pagi — SL paling tipis jaraknya di antara keempat Long, jadi yang pertama kena saat flush datang. Pelajaran: (1) pair yang low harinya menempel SL seharian (margin 0,09) adalah yang paling rawan — jarak ke SL yang menipis itu sendiri peringatan; (2) korelasi: flush yang sama menghantam BTC/ETH/SOL dalam satu candle — tiga Long korelasi = satu risiko besar; (3) SL kali ini SUDAH benar tempatnya (di bawah swing low 70,06 + buffer 0,1%) — low 70,08 pagi hari tertahan 0,09 di atas SL membuktikan penempatan SL benar; tidak ada perubahan aturan SL.",
       "created": "27 Nov 2026, 23:12 WIB"
     },
     {
@@ -165,7 +165,7 @@
       "reward_pct": 3.22,
       "ratio": "1:1,45",
       "status": "HIT SL",
-      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 1.609 (OKX) menembus SL 1.630,41 (21,41 di bawah SL); high candle 1.645,29; harga live saat sync 1.620,78. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 1.609 (OKX) / 1.609,11 (Binance, terverifikasi cek per jam 16:00 WIB) menembus SL 1.630,41 (21,41 di bawah SL OKX / 21,30 Binance); high candle 1.645,29; harga live saat sync 1.620,78; PDL 1.633,38 ikut tersapu (low 24,27 di bawah PDL Binance). Alasan: flush jual serentak satu candle 5m 15:20 WIB di semua pair — breakdown genuine menembus PDL, bukan sweep wick: close 5m 15:20 (1.626,37 Binance) dan low 15:25 (1.616,78) tetap di bawah SL, harga lanjut turun (live 16:27 WIB 1.622,58, di bawah low 15:45 1.623,39). Tanda melemah sudah terlihat: reclaim 1.647,43 yang dipertahankan seharian jebol pasca-15:00 (15m 15:00 C 1.645,01), candle 1h 14:00 merah, bearish OB 15m 14:30/14:45 terbentuk. Pelajaran: (1) reclaim yang jebol = sinyal struktur melemah — saat reclaim 1.647,43 jebol pasca-15:00, posisi Long sudah kehilangan penopangnya sebelum SL kena; (2) korelasi BTC/ETH: flush yang sama menghantam keduanya dalam satu candle — tiga Long korelasi = satu risiko besar; (3) SL kali ini SUDAH benar tempatnya (di bawah swing low 1.632,08 + buffer 0,1%) dan harga tidak pernah menembus swing itu sebelum 15:20 — tidak ada perubahan aturan SL.",
       "created": "27 Nov 2026, 23:12 WIB"
     },
     {
@@ -189,7 +189,7 @@
       "reward_pct": 2.54,
       "ratio": "1:1,3",
       "status": "HIT SL",
-      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 58.350,6 (OKX) menembus SL 58.669,8 (319,2 di bawah SL); high candle 59.281,4; harga live saat sync 58.694,3. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 58.350,6 (OKX) / 58.494,8 (Binance, terverifikasi cek per jam 16:00 WIB) menembus SL 58.669,8 (319,2 di bawah SL OKX / 175,0 Binance); high candle 59.281,4; harga live saat sync 58.694,3; PDL 58.900,3 ikut tersapu (low 405,5 di bawah PDL Binance). Alasan: flush jual serentak satu candle 5m 15:20 WIB di semua pair (BTC −0,83%, ETH −1,14%, SOL −1,02% dalam 5 menit) — breakdown genuine menembus PDL, bukan sweep wick: close 5m 15:20 (58.790,0 Binance / 58.792,0 OKX) dan low 15:25 (58.507,5) tetap di bawah SL, follow-through berlanjut (live 16:24 WIB 58.795,4). Tanda melemah sudah terlihat sebelum 15:20: candle 1h 14:00 merah, OB lama 59.322,9–59.380,1 jebol pasca-15:00, bearish OB 15m 14:30/14:45 terbentuk. Pelajaran: (1) tiga Long korelasi (BTC/ETH/SOL) = satu risiko besar — flush yang sama menghantam ketiganya dalam satu candle, kerugian gabungan ~3x risiko satu pair; (2) SL kali ini SUDAH benar tempatnya (di bawah swing + buffer 0,1%, aturan koreksi 05:31 WIB) — bukan kesalahan penempatan seperti ETH 28 Nov — jadi tidak ada perubahan aturan SL; (3) saat reclaim/OB penopang jebol berurutan (ETH reclaim 1.647,43, OB BTC, OB BNB gagal jadi support 14:45), struktur sudah melemah sebelum SL kena — pertimbangkan aturan keluar lebih awal / trailing saat level penopang jebol, untuk diputuskan Bang Andri, bukan perubahan sepihak.",
       "created": "27 Nov 2026, 23:12 WIB"
     },
     {
