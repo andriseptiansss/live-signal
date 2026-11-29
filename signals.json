@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-30 04:10 WIB",
+  "generated_at_wib": "2026-11-30 04:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -10,12 +10,12 @@
   ],
   "stats": {
     "total": 21,
-    "hit_tp": 4,
+    "hit_tp": 5,
     "hit_sl": 6,
-    "invalid": 11,
+    "invalid": 10,
     "running": 0,
     "waiting": 0,
-    "winrate": 40.0
+    "winrate": 45.5
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 59951.2,
-      "change_24h_pct": 1.09,
+      "last": 59922.1,
+      "change_24h_pct": 1.11,
       "high_24h": 60987.2,
       "low_24h": 58188.7
     },
     "ETHUSDT.P": {
-      "last": 1654.8,
-      "change_24h_pct": 0.53,
+      "last": 1653.98,
+      "change_24h_pct": 0.59,
       "high_24h": 1680.0,
       "low_24h": 1601.3
     },
     "BNBUSDT.P": {
-      "last": 553.99,
-      "change_24h_pct": 0.62,
+      "last": 553.95,
+      "change_24h_pct": 0.64,
       "high_24h": 562.29,
       "low_24h": 540.16
     },
     "SOLUSDT.P": {
-      "last": 71.51,
-      "change_24h_pct": 1.61,
+      "last": 71.34,
+      "change_24h_pct": 1.58,
       "high_24h": 72.85,
       "low_24h": 69.07
     },
     "XAUUSDT.P": {
-      "last": 3672.2,
-      "change_24h_pct": 0.34,
+      "last": 3672.7,
+      "change_24h_pct": 0.36,
       "high_24h": 3684.7,
       "low_24h": 3655.6
     }
@@ -103,7 +103,7 @@
       "decimals": 2,
       "name": "BNB Short",
       "direction": "SHORT",
-      "entry": 557.93,
+      "entry": 558.43,
       "entry_zone": [
         557.93,
         558.97
@@ -113,11 +113,11 @@
         551.52,
         553.2
       ],
-      "risk_pct": 0.19,
+      "risk_pct": 0.2,
       "reward_pct": 0.94,
-      "ratio": "1:4,86",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 04:00 WIB — area TP 551,52–553,20 tercapai lebih dulu sebelum zona entry teruji: candle 5m 04:00 WIB (high 557,07, low 551,81) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
+      "ratio": "1:4,75",
+      "status": "HIT TP",
+      "note": "",
       "created": "30 Nov 2026, 03:23 WIB"
     },
     {
