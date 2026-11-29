@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-30 03:20 WIB",
+  "generated_at_wib": "2026-11-30 03:30 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -9,12 +9,12 @@
     "XAUUSDT.P"
   ],
   "stats": {
-    "total": 17,
+    "total": 21,
     "hit_tp": 4,
     "hit_sl": 6,
-    "invalid": 7,
+    "invalid": 8,
     "running": 0,
-    "waiting": 0,
+    "waiting": 3,
     "winrate": 40.0
   },
   "pdh_pdl": {
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 60196.1,
-      "change_24h_pct": 1.51,
+      "last": 60295.6,
+      "change_24h_pct": 1.75,
       "high_24h": 60987.2,
       "low_24h": 58188.7
     },
     "ETHUSDT.P": {
-      "last": 1663.5,
-      "change_24h_pct": 1.09,
+      "last": 1664.8,
+      "change_24h_pct": 1.24,
       "high_24h": 1680.0,
       "low_24h": 1601.3
     },
     "BNBUSDT.P": {
-      "last": 556.5,
-      "change_24h_pct": 1.14,
+      "last": 557.0,
+      "change_24h_pct": 1.32,
       "high_24h": 562.29,
       "low_24h": 540.16
     },
     "SOLUSDT.P": {
-      "last": 71.98,
-      "change_24h_pct": 2.13,
+      "last": 72.05,
+      "change_24h_pct": 2.3,
       "high_24h": 72.85,
       "low_24h": 69.07
     },
     "XAUUSDT.P": {
-      "last": 3677.7,
-      "change_24h_pct": 0.45,
+      "last": 3676.0,
+      "change_24h_pct": 0.42,
       "high_24h": 3684.7,
       "low_24h": 3655.6
     }
@@ -74,6 +74,102 @@
   "signals": [
     {
       "id": 1,
+      "pair": "SOLUSDT.P",
+      "okx": "SOL-USDT-SWAP",
+      "decimals": 2,
+      "name": "SOL Short",
+      "direction": "SHORT",
+      "entry": 72.18,
+      "entry_zone": [
+        72.18,
+        72.34
+      ],
+      "sl": 72.41,
+      "tp_zone": [
+        71.94,
+        72.02
+      ],
+      "risk_pct": 0.21,
+      "reward_pct": 0.33,
+      "ratio": "1:1,60",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 03:25 WIB — area TP 71,94–72,02 tercapai lebih dulu sebelum zona entry teruji: candle 5m 03:25 WIB (high 72,01, low 72,01) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
+      "created": "30 Nov 2026, 03:23 WIB"
+    },
+    {
+      "id": 2,
+      "pair": "BNBUSDT.P",
+      "okx": "BNB-USDT-SWAP",
+      "decimals": 2,
+      "name": "BNB Short",
+      "direction": "SHORT",
+      "entry": 557.93,
+      "entry_zone": [
+        557.93,
+        558.97
+      ],
+      "sl": 559.53,
+      "tp_zone": [
+        554.61,
+        555.93
+      ],
+      "risk_pct": 0.19,
+      "reward_pct": 0.45,
+      "ratio": "1:2,33",
+      "status": "MENUNGGU",
+      "note": "",
+      "created": "30 Nov 2026, 03:23 WIB"
+    },
+    {
+      "id": 3,
+      "pair": "ETHUSDT.P",
+      "okx": "ETH-USDT-SWAP",
+      "decimals": 2,
+      "name": "ETH Short",
+      "direction": "SHORT",
+      "entry": 1666.8,
+      "entry_zone": [
+        1666.8,
+        1670.49
+      ],
+      "sl": 1672.16,
+      "tp_zone": [
+        1657.5,
+        1660.26
+      ],
+      "risk_pct": 0.21,
+      "reward_pct": 0.5,
+      "ratio": "1:2,39",
+      "status": "MENUNGGU",
+      "note": "",
+      "created": "30 Nov 2026, 03:23 WIB"
+    },
+    {
+      "id": 4,
+      "pair": "BTCUSDT.P",
+      "okx": "BTC-USDT-SWAP",
+      "decimals": 1,
+      "name": "BTC Short",
+      "direction": "SHORT",
+      "entry": 60435.3,
+      "entry_zone": [
+        60435.3,
+        60522.0
+      ],
+      "sl": 60582.5,
+      "tp_zone": [
+        60076.7,
+        60170.5
+      ],
+      "risk_pct": 0.17,
+      "reward_pct": 0.51,
+      "ratio": "1:2,97",
+      "status": "MENUNGGU",
+      "note": "",
+      "created": "30 Nov 2026, 03:23 WIB"
+    },
+    {
+      "id": 5,
       "pair": "XAUUSDT.P",
       "okx": "XAU-USDT-SWAP",
       "decimals": 1,
@@ -97,7 +193,7 @@
       "created": "29 Nov 2026, 02:32 WIB"
     },
     {
-      "id": 2,
+      "id": 6,
       "pair": "BNBUSDT.P",
       "okx": "BNB-USDT-SWAP",
       "decimals": 2,
@@ -121,7 +217,7 @@
       "created": "27 Nov 2026, 23:12 WIB"
     },
     {
-      "id": 3,
+      "id": 7,
       "pair": "SOLUSDT.P",
       "okx": "SOL-USDT-SWAP",
       "decimals": 2,
@@ -145,7 +241,7 @@
       "created": "27 Nov 2026, 23:12 WIB"
     },
     {
-      "id": 4,
+      "id": 8,
       "pair": "ETHUSDT.P",
       "okx": "ETH-USDT-SWAP",
       "decimals": 2,
@@ -169,7 +265,7 @@
       "created": "27 Nov 2026, 23:12 WIB"
     },
     {
-      "id": 5,
+      "id": 9,
       "pair": "BTCUSDT.P",
       "okx": "BTC-USDT-SWAP",
       "decimals": 1,
@@ -193,7 +289,7 @@
       "created": "27 Nov 2026, 23:12 WIB"
     },
     {
-      "id": 6,
+      "id": 10,
       "pair": "BNBUSDT.P",
       "okx": "BNB-USDT-SWAP",
       "decimals": 2,
@@ -217,7 +313,7 @@
       "created": "27 Nov 2026, 22:32 WIB"
     },
     {
-      "id": 7,
+      "id": 11,
       "pair": "SOLUSDT.P",
       "okx": "SOL-USDT-SWAP",
       "decimals": 2,
@@ -241,7 +337,7 @@
       "created": "27 Nov 2026, 11:29 WIB"
     },
     {
-      "id": 8,
+      "id": 12,
       "pair": "BNBUSDT.P",
       "okx": "BNB-USDT-SWAP",
       "decimals": 2,
@@ -265,7 +361,7 @@
       "created": "27 Nov 2026, 11:29 WIB"
     },
     {
-      "id": 9,
+      "id": 13,
       "pair": "ETHUSDT.P",
       "okx": "ETH-USDT-SWAP",
       "decimals": 2,
@@ -289,7 +385,7 @@
       "created": "27 Nov 2026, 11:29 WIB"
     },
     {
-      "id": 10,
+      "id": 14,
       "pair": "BTCUSDT.P",
       "okx": "BTC-USDT-SWAP",
       "decimals": 1,
@@ -313,7 +409,7 @@
       "created": "27 Nov 2026, 11:29 WIB"
     },
     {
-      "id": 11,
+      "id": 15,
       "pair": "SOLUSDT.P",
       "okx": "SOL-USDT-SWAP",
       "decimals": 2,
@@ -337,7 +433,7 @@
       "created": "26 Nov 2026, 21:25 WIB"
     },
     {
-      "id": 12,
+      "id": 16,
       "pair": "ETHUSDT.P",
       "okx": "ETH-USDT-SWAP",
       "decimals": 2,
@@ -361,7 +457,7 @@
       "created": "26 Nov 2026, 20:25 WIB"
     },
     {
-      "id": 13,
+      "id": 17,
       "pair": "BTCUSDT.P",
       "okx": "BTC-USDT-SWAP",
       "decimals": 1,
@@ -385,7 +481,7 @@
       "created": "26 Nov 2026, 12:35 WIB"
     },
     {
-      "id": 14,
+      "id": 18,
       "pair": "ETHUSDT.P",
       "okx": "ETH-USDT-SWAP",
       "decimals": 2,
@@ -409,7 +505,7 @@
       "created": "24 Nov 2026, 16:55 WIB"
     },
     {
-      "id": 15,
+      "id": 19,
       "pair": "BTCUSDT.P",
       "okx": "BTC-USDT-SWAP",
       "decimals": 1,
@@ -433,7 +529,7 @@
       "created": "24 Nov 2026, 16:55 WIB"
     },
     {
-      "id": 16,
+      "id": 20,
       "pair": "ETHUSDT.P",
       "okx": "ETH-USDT-SWAP",
       "decimals": 2,
@@ -457,7 +553,7 @@
       "created": "24 Nov 2026, 16:55 WIB"
     },
     {
-      "id": 17,
+      "id": 21,
       "pair": "BTCUSDT.P",
       "okx": "BTC-USDT-SWAP",
       "decimals": 1,
