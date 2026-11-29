@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-30 03:30 WIB",
+  "generated_at_wib": "2026-11-30 03:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 60295.6,
-      "change_24h_pct": 1.75,
+      "last": 60233.4,
+      "change_24h_pct": 1.7,
       "high_24h": 60987.2,
       "low_24h": 58188.7
     },
     "ETHUSDT.P": {
-      "last": 1664.8,
-      "change_24h_pct": 1.24,
+      "last": 1663.84,
+      "change_24h_pct": 1.25,
       "high_24h": 1680.0,
       "low_24h": 1601.3
     },
     "BNBUSDT.P": {
-      "last": 557.0,
-      "change_24h_pct": 1.32,
+      "last": 557.66,
+      "change_24h_pct": 1.46,
       "high_24h": 562.29,
       "low_24h": 540.16
     },
     "SOLUSDT.P": {
-      "last": 72.05,
-      "change_24h_pct": 2.3,
+      "last": 71.94,
+      "change_24h_pct": 2.19,
       "high_24h": 72.85,
       "low_24h": 69.07
     },
     "XAUUSDT.P": {
       "last": 3676.0,
-      "change_24h_pct": 0.42,
+      "change_24h_pct": 0.43,
       "high_24h": 3684.7,
       "low_24h": 3655.6
     }
@@ -110,12 +110,12 @@
       ],
       "sl": 559.53,
       "tp_zone": [
-        554.61,
-        555.93
+        551.52,
+        553.2
       ],
       "risk_pct": 0.19,
-      "reward_pct": 0.45,
-      "ratio": "1:2,33",
+      "reward_pct": 0.94,
+      "ratio": "1:4,86",
       "status": "MENUNGGU",
       "note": "",
       "created": "30 Nov 2026, 03:23 WIB"
@@ -134,12 +134,12 @@
       ],
       "sl": 1672.16,
       "tp_zone": [
-        1657.5,
-        1660.26
+        1651.08,
+        1655.1
       ],
       "risk_pct": 0.21,
-      "reward_pct": 0.5,
-      "ratio": "1:2,39",
+      "reward_pct": 0.81,
+      "ratio": "1:3,85",
       "status": "MENUNGGU",
       "note": "",
       "created": "30 Nov 2026, 03:23 WIB"
@@ -158,12 +158,12 @@
       ],
       "sl": 60582.5,
       "tp_zone": [
-        60076.7,
-        60170.5
+        59781.8,
+        59942.2
       ],
       "risk_pct": 0.17,
-      "reward_pct": 0.51,
-      "ratio": "1:2,97",
+      "reward_pct": 0.89,
+      "ratio": "1:5,17",
       "status": "MENUNGGU",
       "note": "",
       "created": "30 Nov 2026, 03:23 WIB"
