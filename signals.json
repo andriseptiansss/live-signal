@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-30 04:00 WIB",
+  "generated_at_wib": "2026-11-30 04:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -12,9 +12,9 @@
     "total": 21,
     "hit_tp": 4,
     "hit_sl": 6,
-    "invalid": 8,
+    "invalid": 11,
     "running": 0,
-    "waiting": 3,
+    "waiting": 0,
     "winrate": 40.0
   },
   "pdh_pdl": {
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 60052.3,
-      "change_24h_pct": 1.33,
+      "last": 59951.2,
+      "change_24h_pct": 1.09,
       "high_24h": 60987.2,
       "low_24h": 58188.7
     },
     "ETHUSDT.P": {
-      "last": 1658.93,
-      "change_24h_pct": 0.86,
+      "last": 1654.8,
+      "change_24h_pct": 0.53,
       "high_24h": 1680.0,
       "low_24h": 1601.3
     },
     "BNBUSDT.P": {
-      "last": 555.55,
-      "change_24h_pct": 0.97,
+      "last": 553.99,
+      "change_24h_pct": 0.62,
       "high_24h": 562.29,
       "low_24h": 540.16
     },
     "SOLUSDT.P": {
-      "last": 71.61,
-      "change_24h_pct": 1.72,
+      "last": 71.51,
+      "change_24h_pct": 1.61,
       "high_24h": 72.85,
       "low_24h": 69.07
     },
     "XAUUSDT.P": {
-      "last": 3674.3,
-      "change_24h_pct": 0.41,
+      "last": 3672.2,
+      "change_24h_pct": 0.34,
       "high_24h": 3684.7,
       "low_24h": 3655.6
     }
@@ -116,8 +116,8 @@
       "risk_pct": 0.19,
       "reward_pct": 0.94,
       "ratio": "1:4,86",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 04:00 WIB — area TP 551,52–553,20 tercapai lebih dulu sebelum zona entry teruji: candle 5m 04:00 WIB (high 557,07, low 551,81) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
       "created": "30 Nov 2026, 03:23 WIB"
     },
     {
@@ -140,8 +140,8 @@
       "risk_pct": 0.21,
       "reward_pct": 0.81,
       "ratio": "1:3,85",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 04:00 WIB — area TP 1.651,08–1.655,10 tercapai lebih dulu sebelum zona entry teruji: candle 5m 04:00 WIB (high 1.664,96, low 1.646,34) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
       "created": "30 Nov 2026, 03:23 WIB"
     },
     {
@@ -164,8 +164,8 @@
       "risk_pct": 0.17,
       "reward_pct": 0.89,
       "ratio": "1:5,17",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 04:00 WIB — area TP 59.781,8–59.942,2 tercapai lebih dulu sebelum zona entry teruji: candle 5m 04:00 WIB (high 60.211,3, low 59.701) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
       "created": "30 Nov 2026, 03:23 WIB"
     },
     {
