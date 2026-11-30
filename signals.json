@@ -41,13 +41,13 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 60209.2,
-      "change_24h_pct": 1.56,
+      "last": 60207.5,
+      "change_24h_pct": 1.55,
       "high_24h": 60987.2,
       "low_24h": 58188.7
     },
     "ETHUSDT.P": {
-      "last": 1671.72,
+      "last": 1671.73,
       "change_24h_pct": 1.8,
       "high_24h": 1684.13,
       "low_24h": 1601.3
@@ -59,8 +59,8 @@
       "low_24h": 540.16
     },
     "SOLUSDT.P": {
-      "last": 71.73,
-      "change_24h_pct": 2.15,
+      "last": 71.74,
+      "change_24h_pct": 2.16,
       "high_24h": 72.85,
       "low_24h": 69.07
     },
