@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-30 11:20 WIB",
+  "generated_at_wib": "2026-11-30 11:30 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -9,668 +9,67 @@
     "XAUUSDT.P"
   ],
   "stats": {
-    "total": 25,
-    "hit_tp": 5,
-    "hit_sl": 7,
-    "invalid": 13,
+    "total": 0,
+    "hit_tp": 0,
+    "hit_sl": 0,
+    "invalid": 0,
     "running": 0,
     "waiting": 0,
-    "winrate": 41.7
+    "winrate": 0.0
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
-      "pdh": 60549.0,
-      "pdl": 57256.5
+      "pdh": 60985.0,
+      "pdl": 58200.1
     },
     "ETHUSDT.P": {
-      "pdh": 1698.21,
-      "pdl": 1608.0
+      "pdh": 1680.91,
+      "pdl": 1601.72
     },
     "BNBUSDT.P": {
-      "pdh": 557.5,
-      "pdl": 548.08
+      "pdh": 562.96,
+      "pdl": 540.61
     },
     "SOLUSDT.P": {
-      "pdh": 72.25,
-      "pdl": 70.02
+      "pdh": 72.86,
+      "pdl": 69.04
     },
     "XAUUSDT.P": {
-      "pdh": 3676.22,
-      "pdl": 3658.0
+      "pdh": 3720.02,
+      "pdl": 3655.01
     }
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 60247.6,
-      "change_24h_pct": 1.6,
+      "last": 60209.2,
+      "change_24h_pct": 1.56,
       "high_24h": 60987.2,
       "low_24h": 58188.7
     },
     "ETHUSDT.P": {
-      "last": 1671.19,
-      "change_24h_pct": 1.67,
+      "last": 1671.72,
+      "change_24h_pct": 1.8,
       "high_24h": 1684.13,
       "low_24h": 1601.3
     },
     "BNBUSDT.P": {
-      "last": 556.14,
-      "change_24h_pct": 1.01,
+      "last": 555.06,
+      "change_24h_pct": 0.83,
       "high_24h": 562.29,
       "low_24h": 540.16
     },
     "SOLUSDT.P": {
-      "last": 71.77,
-      "change_24h_pct": 2.03,
+      "last": 71.73,
+      "change_24h_pct": 2.15,
       "high_24h": 72.85,
       "low_24h": 69.07
     },
     "XAUUSDT.P": {
-      "last": 3674.3,
-      "change_24h_pct": 0.26,
+      "last": 3673.9,
+      "change_24h_pct": 0.25,
       "high_24h": 3711.1,
       "low_24h": 3655.6
     }
   },
-  "signals": [
-    {
-      "id": 1,
-      "pair": "SOLUSDT.P",
-      "okx": "SOL-USDT-SWAP",
-      "decimals": 2,
-      "name": "SOL Long",
-      "direction": "LONG",
-      "entry": 70.02,
-      "entry_zone": [
-        70.02,
-        70.36
-      ],
-      "sl": 69.61,
-      "tp_zone": [
-        71.85,
-        71.95
-      ],
-      "risk_pct": 0.83,
-      "reward_pct": 2.36,
-      "ratio": "1:2,86",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 08:15 WIB — area TP 71,85–71,95 tercapai lebih dulu sebelum zona entry teruji: candle 5m 08:15 WIB (high 71,98, low 71,7) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
-      "created": "30 Nov 2026, 07:45 WIB"
-    },
-    {
-      "id": 2,
-      "pair": "SOLUSDT.P",
-      "okx": "SOL-USDT-SWAP",
-      "decimals": 2,
-      "name": "SOL Short",
-      "direction": "SHORT",
-      "entry": 71.65,
-      "entry_zone": [
-        71.56,
-        71.87
-      ],
-      "sl": 72.02,
-      "tp_zone": [
-        70.02,
-        70.36
-      ],
-      "risk_pct": 0.52,
-      "reward_pct": 1.8,
-      "ratio": "1:3,49",
-      "status": "HIT SL",
-      "note": "HIT SL 09:50 WIB — high candle 5m 09:50 WIB 72,02 (OKX) menyentuh SL trigger 72,02 (tepat, bukan tembus); low candle 71,77; live saat sync 71,95. Alasan + pelajaran menyusul di cek per jam.",
-      "created": "30 Nov 2026, 07:45 WIB"
-    },
-    {
-      "id": 3,
-      "pair": "ETHUSDT.P",
-      "okx": "ETH-USDT-SWAP",
-      "decimals": 2,
-      "name": "ETH Long",
-      "direction": "LONG",
-      "entry": 1628.56,
-      "entry_zone": [
-        1628.56,
-        1634.47
-      ],
-      "sl": 1617.33,
-      "tp_zone": [
-        1663.1,
-        1665.2
-      ],
-      "risk_pct": 0.87,
-      "reward_pct": 1.94,
-      "ratio": "1:2,23",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 07:55 WIB — area TP 1.663,10–1.665,20 tercapai lebih dulu sebelum zona entry teruji: candle 5m 07:55 WIB (high 1.664,08, low 1.656,64) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
-      "created": "30 Nov 2026, 07:45 WIB"
-    },
-    {
-      "id": 4,
-      "pair": "BTCUSDT.P",
-      "okx": "BTC-USDT-SWAP",
-      "decimals": 1,
-      "name": "BTC Short",
-      "direction": "SHORT",
-      "entry": 59999.9,
-      "entry_zone": [
-        59999.9,
-        60212.0
-      ],
-      "sl": 60319.56,
-      "tp_zone": [
-        59080.0,
-        59316.0
-      ],
-      "risk_pct": 0.36,
-      "reward_pct": 1.31,
-      "ratio": "1:3,70",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 08:10 WIB — zona supply 59.999,9–60.212 ditembus ke atas: close 5m 08:10 WIB 60.228,5 dan close 15m 08:00 WIB 60.228,5, keduanya di atas atap zona 60.212; tidak ada rejection. Bukan HIT SL, tidak dihitung winrate.",
-      "created": "30 Nov 2026, 07:45 WIB"
-    },
-    {
-      "id": 5,
-      "pair": "SOLUSDT.P",
-      "okx": "SOL-USDT-SWAP",
-      "decimals": 2,
-      "name": "SOL Short",
-      "direction": "SHORT",
-      "entry": 72.18,
-      "entry_zone": [
-        72.18,
-        72.34
-      ],
-      "sl": 72.41,
-      "tp_zone": [
-        71.94,
-        72.02
-      ],
-      "risk_pct": 0.21,
-      "reward_pct": 0.33,
-      "ratio": "1:1,60",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 03:25 WIB — area TP 71,94–72,02 tercapai lebih dulu sebelum zona entry teruji: candle 5m 03:25 WIB (high 72,01, low 72,01) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
-      "created": "30 Nov 2026, 03:23 WIB"
-    },
-    {
-      "id": 6,
-      "pair": "BNBUSDT.P",
-      "okx": "BNB-USDT-SWAP",
-      "decimals": 2,
-      "name": "BNB Short",
-      "direction": "SHORT",
-      "entry": 558.43,
-      "entry_zone": [
-        557.93,
-        558.97
-      ],
-      "sl": 559.53,
-      "tp_zone": [
-        551.52,
-        553.2
-      ],
-      "risk_pct": 0.2,
-      "reward_pct": 0.94,
-      "ratio": "1:4,75",
-      "status": "HIT TP",
-      "note": "",
-      "created": "30 Nov 2026, 03:23 WIB"
-    },
-    {
-      "id": 7,
-      "pair": "ETHUSDT.P",
-      "okx": "ETH-USDT-SWAP",
-      "decimals": 2,
-      "name": "ETH Short",
-      "direction": "SHORT",
-      "entry": 1666.8,
-      "entry_zone": [
-        1666.8,
-        1670.49
-      ],
-      "sl": 1672.16,
-      "tp_zone": [
-        1651.08,
-        1655.1
-      ],
-      "risk_pct": 0.21,
-      "reward_pct": 0.81,
-      "ratio": "1:3,85",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 04:00 WIB — area TP 1.651,08–1.655,10 tercapai lebih dulu sebelum zona entry teruji: candle 5m 04:00 WIB (high 1.664,96, low 1.646,34) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
-      "created": "30 Nov 2026, 03:23 WIB"
-    },
-    {
-      "id": 8,
-      "pair": "BTCUSDT.P",
-      "okx": "BTC-USDT-SWAP",
-      "decimals": 1,
-      "name": "BTC Short",
-      "direction": "SHORT",
-      "entry": 60435.3,
-      "entry_zone": [
-        60435.3,
-        60522.0
-      ],
-      "sl": 60582.5,
-      "tp_zone": [
-        59781.8,
-        59942.2
-      ],
-      "risk_pct": 0.17,
-      "reward_pct": 0.89,
-      "ratio": "1:5,17",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 04:00 WIB — area TP 59.781,8–59.942,2 tercapai lebih dulu sebelum zona entry teruji: candle 5m 04:00 WIB (high 60.211,3, low 59.701) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
-      "created": "30 Nov 2026, 03:23 WIB"
-    },
-    {
-      "id": 9,
-      "pair": "XAUUSDT.P",
-      "okx": "XAU-USDT-SWAP",
-      "decimals": 1,
-      "name": "XAU Long",
-      "direction": "LONG",
-      "entry": 3659.0,
-      "entry_zone": [
-        3658.73,
-        3660.25
-      ],
-      "sl": 3654.84,
-      "tp_zone": [
-        3664.68,
-        3665.86
-      ],
-      "risk_pct": 0.11,
-      "reward_pct": 0.16,
-      "ratio": "1:1,37",
-      "status": "HIT TP",
-      "note": "",
-      "created": "29 Nov 2026, 02:32 WIB"
-    },
-    {
-      "id": 10,
-      "pair": "BNBUSDT.P",
-      "okx": "BNB-USDT-SWAP",
-      "decimals": 2,
-      "name": "BNB Long",
-      "direction": "LONG",
-      "entry": 552.37,
-      "entry_zone": [
-        548.67,
-        552.61
-      ],
-      "sl": 541.96,
-      "tp_zone": [
-        562.48,
-        563.62
-      ],
-      "risk_pct": 1.88,
-      "reward_pct": 1.83,
-      "ratio": "1:0,97",
-      "status": "HIT SL",
-      "note": "HIT SL 17:15 WIB — low candle 5m 17:15 WIB Binance (TradingView) 540,61 menembus SL 541,96 (1,35 di bawah SL); OKX 5m 17:15 O 543,14 / H 543,24 / L 540,16 / C 540,72; candle 5m berikutnya juga di bawah SL (Binance 17:20 low 540,87; 17:30 low 541,82; 17:35 low 541,93; 17:40 low 541,21; 17:45 low 541,41; 17:50 low 541,05; 17:55 low 541,48); close 15m 17:30 Binance 541,71 juga di bawah SL. SENGKETA 17:00 WIB SUDAH SELESAI SEBELUMNYA: low 5m 17:00 Binance 542,17, 0,21 di atas SL, tidak menyentuh — HIT SL 17:00 DIBATALKAN 17:36 WIB atas keputusan Bang Andri ('Ikuti Binance'); kali ini Binance MENYENTUH SL, jadi HIT SL 17:15 ini sah dan final (bukan sengketa). Alasan: flush jual serentak satu candle 5m 17:15 WIB di semua pair (BTC low 58.200,1; ETH 1.601,72; SOL 69,04; XAU 3.657,00 — kelimanya menyapu PDL); BNB sudah merangkak ke SL seharian (low 24 jam 543,58 → 543,28 → 543,13 → 542,17 → 540,61). Pelajaran: (1) margin ke SL yang menipis seharian adalah peringatan — pola yang sama seperti SOL sebelum 15:20; (2) empat Long korelasi = satu risiko — hari ini 0 dari 4 Long selamat; (3) SL sudah benar tempatnya (di bawah swing low 542,51 + buffer 0,1%) — kerugian dari market, bukan penempatan, tidak ada perubahan aturan SL.",
-      "created": "27 Nov 2026, 23:12 WIB"
-    },
-    {
-      "id": 11,
-      "pair": "SOLUSDT.P",
-      "okx": "SOL-USDT-SWAP",
-      "decimals": 2,
-      "name": "SOL Long",
-      "direction": "LONG",
-      "entry": 71.65,
-      "entry_zone": [
-        71.03,
-        71.68
-      ],
-      "sl": 69.99,
-      "tp_zone": [
-        73.26,
-        73.5
-      ],
-      "risk_pct": 2.32,
-      "reward_pct": 2.25,
-      "ratio": "1:0,97",
-      "status": "HIT SL",
-      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 69,26 (OKX) / 69,24 (Binance, terverifikasi cek per jam 16:00 WIB) menembus SL 69,99 (0,73 di bawah SL OKX / 0,75 Binance); high candle 70,69; harga live saat sync 69,75; PDL 70,02 ikut tersapu (low 0,78 di bawah PDL Binance). Alasan: flush jual serentak satu candle 5m 15:20 WIB di semua pair — breakdown genuine menembus PDL, bukan sweep wick: close 5m 15:20 (69,97 Binance / 69,98 OKX) dan low 15:25 (69,58) tetap di bawah/di sekitar SL, harga lanjut melemah (live 16:28 WIB 69,76). SOL sudah PALING KRITIS seharian: low hari 70,08 (07:30 WIB) hanya 0,09 di atas SL sejak pagi — SL paling tipis jaraknya di antara keempat Long, jadi yang pertama kena saat flush datang. Pelajaran: (1) pair yang low harinya menempel SL seharian (margin 0,09) adalah yang paling rawan — jarak ke SL yang menipis itu sendiri peringatan; (2) korelasi: flush yang sama menghantam BTC/ETH/SOL dalam satu candle — tiga Long korelasi = satu risiko besar; (3) SL kali ini SUDAH benar tempatnya (di bawah swing low 70,06 + buffer 0,1%) — low 70,08 pagi hari tertahan 0,09 di atas SL membuktikan penempatan SL benar; tidak ada perubahan aturan SL.",
-      "created": "27 Nov 2026, 23:12 WIB"
-    },
-    {
-      "id": 12,
-      "pair": "ETHUSDT.P",
-      "okx": "ETH-USDT-SWAP",
-      "decimals": 2,
-      "name": "ETH Long",
-      "direction": "LONG",
-      "entry": 1667.44,
-      "entry_zone": [
-        1654.01,
-        1667.99
-      ],
-      "sl": 1630.41,
-      "tp_zone": [
-        1721.11,
-        1725.8
-      ],
-      "risk_pct": 2.22,
-      "reward_pct": 3.22,
-      "ratio": "1:1,45",
-      "status": "HIT SL",
-      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 1.609 (OKX) / 1.609,11 (Binance, terverifikasi cek per jam 16:00 WIB) menembus SL 1.630,41 (21,41 di bawah SL OKX / 21,30 Binance); high candle 1.645,29; harga live saat sync 1.620,78; PDL 1.633,38 ikut tersapu (low 24,27 di bawah PDL Binance). Alasan: flush jual serentak satu candle 5m 15:20 WIB di semua pair — breakdown genuine menembus PDL, bukan sweep wick: close 5m 15:20 (1.626,37 Binance) dan low 15:25 (1.616,78) tetap di bawah SL, harga lanjut turun (live 16:27 WIB 1.622,58, di bawah low 15:45 1.623,39). Tanda melemah sudah terlihat: reclaim 1.647,43 yang dipertahankan seharian jebol pasca-15:00 (15m 15:00 C 1.645,01), candle 1h 14:00 merah, bearish OB 15m 14:30/14:45 terbentuk. Pelajaran: (1) reclaim yang jebol = sinyal struktur melemah — saat reclaim 1.647,43 jebol pasca-15:00, posisi Long sudah kehilangan penopangnya sebelum SL kena; (2) korelasi BTC/ETH: flush yang sama menghantam keduanya dalam satu candle — tiga Long korelasi = satu risiko besar; (3) SL kali ini SUDAH benar tempatnya (di bawah swing low 1.632,08 + buffer 0,1%) dan harga tidak pernah menembus swing itu sebelum 15:20 — tidak ada perubahan aturan SL.",
-      "created": "27 Nov 2026, 23:12 WIB"
-    },
-    {
-      "id": 13,
-      "pair": "BTCUSDT.P",
-      "okx": "BTC-USDT-SWAP",
-      "decimals": 1,
-      "name": "BTC Long",
-      "direction": "LONG",
-      "entry": 59839.5,
-      "entry_zone": [
-        59374.4,
-        59880.0
-      ],
-      "sl": 58669.8,
-      "tp_zone": [
-        61360.0,
-        61494.9
-      ],
-      "risk_pct": 1.95,
-      "reward_pct": 2.54,
-      "ratio": "1:1,3",
-      "status": "HIT SL",
-      "note": "HIT SL 15:20 WIB — low candle 5m 15:20 WIB 58.350,6 (OKX) / 58.494,8 (Binance, terverifikasi cek per jam 16:00 WIB) menembus SL 58.669,8 (319,2 di bawah SL OKX / 175,0 Binance); high candle 59.281,4; harga live saat sync 58.694,3; PDL 58.900,3 ikut tersapu (low 405,5 di bawah PDL Binance). Alasan: flush jual serentak satu candle 5m 15:20 WIB di semua pair (BTC −0,83%, ETH −1,14%, SOL −1,02% dalam 5 menit) — breakdown genuine menembus PDL, bukan sweep wick: close 5m 15:20 (58.790,0 Binance / 58.792,0 OKX) dan low 15:25 (58.507,5) tetap di bawah SL, follow-through berlanjut (live 16:24 WIB 58.795,4). Tanda melemah sudah terlihat sebelum 15:20: candle 1h 14:00 merah, OB lama 59.322,9–59.380,1 jebol pasca-15:00, bearish OB 15m 14:30/14:45 terbentuk. Pelajaran: (1) tiga Long korelasi (BTC/ETH/SOL) = satu risiko besar — flush yang sama menghantam ketiganya dalam satu candle, kerugian gabungan ~3x risiko satu pair; (2) SL kali ini SUDAH benar tempatnya (di bawah swing + buffer 0,1%, aturan koreksi 05:31 WIB) — bukan kesalahan penempatan seperti ETH 28 Nov — jadi tidak ada perubahan aturan SL; (3) saat reclaim/OB penopang jebol berurutan (ETH reclaim 1.647,43, OB BTC, OB BNB gagal jadi support 14:45), struktur sudah melemah sebelum SL kena — pertimbangkan aturan keluar lebih awal / trailing saat level penopang jebol, untuk diputuskan Bang Andri, bukan perubahan sepihak.",
-      "created": "27 Nov 2026, 23:12 WIB"
-    },
-    {
-      "id": 14,
-      "pair": "BNBUSDT.P",
-      "okx": "BNB-USDT-SWAP",
-      "decimals": 2,
-      "name": "BNB Long",
-      "direction": "LONG",
-      "entry": 543.07,
-      "entry_zone": [
-        543.07,
-        547.62
-      ],
-      "sl": 543.07,
-      "tp_zone": [
-        556.88,
-        557.03
-      ],
-      "risk_pct": 0.42,
-      "reward_pct": 2.12,
-      "ratio": "1:5,1",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 23:30 WIB — area TP 556,88–557,03 tercapai lebih dulu sebelum zona entry teruji: candle 5m 23:30 WIB (high 557,13, low 553,15) — pergerakan sudah terjadi tanpa entry. Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
-      "created": "27 Nov 2026, 22:32 WIB"
-    },
-    {
-      "id": 15,
-      "pair": "SOLUSDT.P",
-      "okx": "SOL-USDT-SWAP",
-      "decimals": 2,
-      "name": "SOL Short",
-      "direction": "SHORT",
-      "entry": 73.0,
-      "entry_zone": [
-        72.96,
-        73.19
-      ],
-      "sl": 73.19,
-      "tp_zone": [
-        71.53,
-        71.55
-      ],
-      "risk_pct": 0.26,
-      "reward_pct": 1.99,
-      "ratio": "1:7,6",
-      "status": "HIT SL",
-      "note": "HIT SL 12:05 WIB — high candle 5m 12:05 WIB 73,22 (OKX) / 73,24 (TradingView) menyentuh zona SL di atas 73,19, hanya 0,03–0,05 di atas SL, lalu harga kembali ke bawah (close 5m 12:05 WIB 73,14–73,15 dan 12:10 WIB 73,01 — keduanya di bawah SL); SL tersapu wick tipis, bukan breakdown berlanjut. Zona SOL tipis (0,23), SL hanya 0,19 di atas entry test 73,00 — rawan noise. Pelajaran: jangan ambil sinyal dari zona setipis ini, atau beri buffer SL di atas sweep high; SL rapat memang memberi rasio bagus di kertas (1:7,6) tapi gampang tersapu wick. Harga terendah sejak entry 72,61–72,62, TP 71,53–71,55 belum pernah didekati.",
-      "created": "27 Nov 2026, 11:29 WIB"
-    },
-    {
-      "id": 16,
-      "pair": "BNBUSDT.P",
-      "okx": "BNB-USDT-SWAP",
-      "decimals": 2,
-      "name": "BNB Short",
-      "direction": "SHORT",
-      "entry": 561.43,
-      "entry_zone": [
-        561.43,
-        565.47
-      ],
-      "sl": 565.47,
-      "tp_zone": [
-        556.88,
-        557.03
-      ],
-      "risk_pct": 0.36,
-      "reward_pct": 1.14,
-      "ratio": "1:3,2",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 12:20 WIB — zona supply 561,43–565,47 ditembus ke atas: close 5m 12:05 WIB 567,08 dan 12:10 WIB 565,85 (TradingView), dikonfirmasi OKX close 5m 12:05 WIB 566,43, 12:15 WIB 565,84, 12:20 WIB 566,10 — di atas atap zona; tidak ada rejection 5m, tidak satu pun close di bawah 561,43. Bukan HIT SL, tidak dihitung winrate.",
-      "created": "27 Nov 2026, 11:29 WIB"
-    },
-    {
-      "id": 17,
-      "pair": "ETHUSDT.P",
-      "okx": "ETH-USDT-SWAP",
-      "decimals": 2,
-      "name": "ETH Short",
-      "direction": "SHORT",
-      "entry": 1719.65,
-      "entry_zone": [
-        1719.65,
-        1737.66
-      ],
-      "sl": 1737.66,
-      "tp_zone": [
-        1700.34,
-        1701.03
-      ],
-      "risk_pct": 0.52,
-      "reward_pct": 1.6,
-      "ratio": "1:3,1",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 12:20 WIB — zona supply 1.719,65–1.737,66 ditembus ke atas: close 5m 11:35 WIB 1.738,01, lalu close 5m 12:05 WIB 1.745,10 dan 12:10 WIB 1.740,95, plus close 15m 12:00 WIB 1.740,95 — semuanya di atas atap zona (dikonfirmasi silang OKX: 5m 11:35 C 1.737,99, 12:05 C 1.745,21, 12:10 C 1.741,06); tidak ada rejection 5m, tidak satu pun close di bawah 1.719,65. Bukan HIT SL, tidak dihitung winrate.",
-      "created": "27 Nov 2026, 11:29 WIB"
-    },
-    {
-      "id": 18,
-      "pair": "BTCUSDT.P",
-      "okx": "BTC-USDT-SWAP",
-      "decimals": 1,
-      "name": "BTC Short",
-      "direction": "SHORT",
-      "entry": 61356.3,
-      "entry_zone": [
-        61356.3,
-        61858.6
-      ],
-      "sl": 61858.6,
-      "tp_zone": [
-        60772.4,
-        60792.9
-      ],
-      "risk_pct": 0.41,
-      "reward_pct": 1.32,
-      "ratio": "1:3,2",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 13:15 WIB — zona supply 61.356,3–61.858,6 ditembus ke atas: close 5m 13:10 WIB 61.893,6 (OKX; TradingView interim 61.929,0) dan close 15m 13:00 WIB 61.893,6 (TradingView interim 61.926,3) — keduanya di atas atap zona 61.858,6; tidak ada rejection 5m (tidak satu pun close di bawah 61.356,3). Bukan HIT SL, tidak dihitung winrate.",
-      "created": "27 Nov 2026, 11:29 WIB"
-    },
-    {
-      "id": 19,
-      "pair": "SOLUSDT.P",
-      "okx": "SOL-USDT-SWAP",
-      "decimals": 2,
-      "name": "SOL Short",
-      "direction": "SHORT",
-      "entry": 71.34,
-      "entry_zone": [
-        71.33,
-        71.89
-      ],
-      "sl": 71.89,
-      "tp_zone": [
-        70.42,
-        70.6
-      ],
-      "risk_pct": 0.77,
-      "reward_pct": 1.04,
-      "ratio": "1:1,3",
-      "status": "HIT TP",
-      "note": "",
-      "created": "26 Nov 2026, 21:25 WIB"
-    },
-    {
-      "id": 20,
-      "pair": "ETHUSDT.P",
-      "okx": "ETH-USDT-SWAP",
-      "decimals": 2,
-      "name": "ETH Short",
-      "direction": "SHORT",
-      "entry": 1711.4,
-      "entry_zone": [
-        1711.4,
-        1729.41
-      ],
-      "sl": 1729.41,
-      "tp_zone": [
-        1681.35,
-        1685.02
-      ],
-      "risk_pct": 0.52,
-      "reward_pct": 2.06,
-      "ratio": "1:3,9",
-      "status": "TIDAK VALID",
-      "note": "TIDAK VALID 22:00 WIB (aturan baru 22:14 WIB) — zona TP 1.681,35–1.685,02 tercapai lebih dulu sebelum zona entry teruji: harga jatuh menembus TP pada candle 5m 22:00 (low 1.675,15, lanjut 1.667,00 pada 22:05) tanpa pernah retest supply 1.711,40–1.729,41 (high tertinggi sejak diterbitkan 1.706,96). Bukan HIT TP, bukan kekalahan, tidak dihitung winrate.",
-      "created": "26 Nov 2026, 20:25 WIB"
-    },
-    {
-      "id": 21,
-      "pair": "BTCUSDT.P",
-      "okx": "BTC-USDT-SWAP",
-      "decimals": 1,
-      "name": "BTC Short",
-      "direction": "SHORT",
-      "entry": 61121.7,
-      "entry_zone": [
-        61106.9,
-        61603.3
-      ],
-      "sl": 61603.3,
-      "tp_zone": [
-        59844.0,
-        59996.0
-      ],
-      "risk_pct": 0.79,
-      "reward_pct": 1.84,
-      "ratio": "1:2,3",
-      "status": "HIT TP",
-      "note": "",
-      "created": "26 Nov 2026, 12:35 WIB"
-    },
-    {
-      "id": 22,
-      "pair": "ETHUSDT.P",
-      "okx": "ETH-USDT-SWAP",
-      "decimals": 2,
-      "name": "ETH Short",
-      "direction": "SHORT",
-      "entry": 1720.0,
-      "entry_zone": [
-        1720.0,
-        1735.0
-      ],
-      "sl": 1735.0,
-      "tp_zone": [
-        1667.0,
-        1675.0
-      ],
-      "risk_pct": 0.43,
-      "reward_pct": 3.04,
-      "ratio": "1:7,0",
-      "status": "TIDAK VALID",
-      "note": "Kadaluarsa 07:00 WIB 25 Nov 2026 — tidak teruji sebelum pergantian candle harian; level Asia 24 Nov sudah tidak berlaku. Bukan HIT SL, tidak dihitung di winrate. High tertinggi jendela 00:05–07:00 WIB 25 Nov: 1.688,75 (candle 5m/15m 01:00), 31,25 di bawah zona",
-      "created": "24 Nov 2026, 16:55 WIB"
-    },
-    {
-      "id": 23,
-      "pair": "BTCUSDT.P",
-      "okx": "BTC-USDT-SWAP",
-      "decimals": 1,
-      "name": "BTC Short B",
-      "direction": "SHORT",
-      "entry": 61500.0,
-      "entry_zone": [
-        61500.0,
-        61650.0
-      ],
-      "sl": 61800.0,
-      "tp_zone": [
-        60450.0,
-        60650.0
-      ],
-      "risk_pct": 0.2,
-      "reward_pct": 1.5,
-      "ratio": "1:7,4",
-      "status": "TIDAK VALID",
-      "note": "Kadaluarsa 07:00 WIB 25 Nov 2026 — tidak teruji sebelum pergantian candle harian; level Asia 24 Nov sudah tidak berlaku. Bukan HIT SL, tidak dihitung di winrate. High tertinggi jendela 00:05–07:00 WIB 25 Nov: 60.267,0 (candle 5m/15m 01:00), 1.233,0 di bawah zona",
-      "created": "24 Nov 2026, 16:55 WIB"
-    },
-    {
-      "id": 24,
-      "pair": "ETHUSDT.P",
-      "okx": "ETH-USDT-SWAP",
-      "decimals": 2,
-      "name": "ETH Long",
-      "direction": "LONG",
-      "entry": 1674.89,
-      "entry_zone": [
-        1674.89,
-        1674.89
-      ],
-      "sl": 1667.0,
-      "tp_zone": [
-        1720.2,
-        1720.2
-      ],
-      "risk_pct": 0.47,
-      "reward_pct": 2.7,
-      "ratio": "1:5,7",
-      "status": "HIT SL",
-      "note": "HIT SL 22:15 WIB — sweep likuiditas di bawah demand Asia Low 1.667,04 (low 1.666,07, hanya 0,93 di bawah SL, lalu memantul); SL tepat di bawah level yang jelas sehingga mudah disapu; BTC jebol 60.000 ikut menyeret ETH; sesi larut likuiditas tipis. Pelajaran: beri buffer SL di bawah sweep low / tunggu sweep dulu baru entry; demand yang juga Asia Low itu rapuh; cek korelasi BTC sebelum long ETH.",
-      "created": "24 Nov 2026, 16:55 WIB"
-    },
-    {
-      "id": 25,
-      "pair": "BTCUSDT.P",
-      "okx": "BTC-USDT-SWAP",
-      "decimals": 1,
-      "name": "BTC Short A",
-      "direction": "SHORT",
-      "entry": 60480.0,
-      "entry_zone": [
-        60480.0,
-        60480.0
-      ],
-      "sl": 60750.0,
-      "tp_zone": [
-        59427.0,
-        59750.0
-      ],
-      "risk_pct": 0.36,
-      "reward_pct": 1.21,
-      "ratio": "1:3,3",
-      "status": "HIT TP",
-      "note": "",
-      "created": "24 Nov 2026, 16:55 WIB"
-    }
-  ]
+  "signals": []
 }
