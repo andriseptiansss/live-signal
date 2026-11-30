@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-30 11:40 WIB",
+  "generated_at_wib": "2026-11-30 11:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -9,13 +9,13 @@
     "XAUUSDT.P"
   ],
   "stats": {
-    "total": 0,
-    "hit_tp": 0,
+    "total": 1,
+    "hit_tp": 1,
     "hit_sl": 0,
     "invalid": 0,
     "running": 0,
     "waiting": 0,
-    "winrate": 0.0
+    "winrate": 100.0
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -41,35 +41,60 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 60244.0,
-      "change_24h_pct": 1.6,
+      "last": 60300.8,
+      "change_24h_pct": 1.66,
       "high_24h": 60987.2,
       "low_24h": 58188.7
     },
     "ETHUSDT.P": {
-      "last": 1677.01,
-      "change_24h_pct": 2.11,
+      "last": 1678.31,
+      "change_24h_pct": 2.07,
       "high_24h": 1684.13,
       "low_24h": 1601.3
     },
     "BNBUSDT.P": {
-      "last": 555.79,
-      "change_24h_pct": 0.92,
+      "last": 556.42,
+      "change_24h_pct": 0.96,
       "high_24h": 562.29,
       "low_24h": 540.16
     },
     "SOLUSDT.P": {
-      "last": 71.82,
-      "change_24h_pct": 2.15,
+      "last": 71.91,
+      "change_24h_pct": 2.16,
       "high_24h": 72.85,
       "low_24h": 69.07
     },
     "XAUUSDT.P": {
-      "last": 3681.5,
-      "change_24h_pct": 0.47,
+      "last": 3679.8,
+      "change_24h_pct": 0.4,
       "high_24h": 3711.1,
       "low_24h": 3655.6
     }
   },
-  "signals": []
+  "signals": [
+    {
+      "id": 1,
+      "pair": "XAUUSDT.P",
+      "okx": "XAU-USDT-SWAP",
+      "decimals": 1,
+      "name": "XAU Long",
+      "direction": "LONG",
+      "entry": 3670.67,
+      "entry_zone": [
+        3669.63,
+        3671.7
+      ],
+      "sl": 3665.36,
+      "tp_zone": [
+        3680.4,
+        3683.24
+      ],
+      "risk_pct": 0.14,
+      "reward_pct": 0.3,
+      "ratio": "1:2,10",
+      "status": "HIT TP",
+      "note": "",
+      "created": "30 Nov 2026, 11:38 WIB"
+    }
+  ]
 }
