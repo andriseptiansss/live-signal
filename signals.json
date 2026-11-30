@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-30 17:10 WIB",
+  "generated_at_wib": "2026-11-30 17:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -9,11 +9,11 @@
     "XAUUSDT.P"
   ],
   "stats": {
-    "total": 2,
+    "total": 4,
     "hit_tp": 2,
     "hit_sl": 0,
     "invalid": 0,
-    "running": 0,
+    "running": 2,
     "waiting": 0,
     "winrate": 100.0
   },
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 59444.7,
-      "change_24h_pct": 1.44,
+      "last": 59604.2,
+      "change_24h_pct": 2.17,
       "high_24h": 60987.2,
-      "low_24h": 58188.7
+      "low_24h": 58302.5
     },
     "ETHUSDT.P": {
-      "last": 1653.64,
-      "change_24h_pct": 2.31,
+      "last": 1660.25,
+      "change_24h_pct": 3.43,
       "high_24h": 1690.74,
-      "low_24h": 1601.3
+      "low_24h": 1603.58
     },
     "BNBUSDT.P": {
-      "last": 552.37,
-      "change_24h_pct": 1.66,
+      "last": 553.62,
+      "change_24h_pct": 2.36,
       "high_24h": 562.29,
-      "low_24h": 540.16
+      "low_24h": 540.57
     },
     "SOLUSDT.P": {
-      "last": 71.36,
-      "change_24h_pct": 2.66,
+      "last": 71.67,
+      "change_24h_pct": 3.54,
       "high_24h": 72.85,
       "low_24h": 69.07
     },
     "XAUUSDT.P": {
-      "last": 3658.0,
-      "change_24h_pct": -0.02,
+      "last": 3660.8,
+      "change_24h_pct": 0.12,
       "high_24h": 3711.1,
       "low_24h": 3652.0
     }
@@ -74,6 +74,54 @@
   "signals": [
     {
       "id": 1,
+      "pair": "BNBUSDT.P",
+      "okx": "BNB-USDT-SWAP",
+      "decimals": 2,
+      "name": "BNB Long",
+      "direction": "LONG",
+      "entry": 551.84,
+      "entry_zone": [
+        550.9,
+        552.78
+      ],
+      "sl": 550.35,
+      "tp_zone": [
+        555.48,
+        556.8
+      ],
+      "risk_pct": 0.27,
+      "reward_pct": 0.78,
+      "ratio": "1:2,88",
+      "status": "BERJALAN",
+      "note": "",
+      "created": "30 Nov 2026, 17:18 WIB"
+    },
+    {
+      "id": 2,
+      "pair": "BTCUSDT.P",
+      "okx": "BTC-USDT-SWAP",
+      "decimals": 1,
+      "name": "BTC Long",
+      "direction": "LONG",
+      "entry": 59255.8,
+      "entry_zone": [
+        59220.7,
+        59290.9
+      ],
+      "sl": 59152.39,
+      "tp_zone": [
+        60068.0,
+        60181.6
+      ],
+      "risk_pct": 0.17,
+      "reward_pct": 1.47,
+      "ratio": "1:8,4",
+      "status": "BERJALAN",
+      "note": "",
+      "created": "30 Nov 2026, 17:13 WIB"
+    },
+    {
+      "id": 3,
       "pair": "ETHUSDT.P",
       "okx": "ETH-USDT-SWAP",
       "decimals": 2,
@@ -97,7 +145,7 @@
       "created": "30 Nov 2026, 16:18 WIB"
     },
     {
-      "id": 2,
+      "id": 4,
       "pair": "XAUUSDT.P",
       "okx": "XAU-USDT-SWAP",
       "decimals": 1,
