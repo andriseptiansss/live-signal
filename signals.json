@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-11-30 19:20 WIB",
+  "generated_at_wib": "2026-11-30 19:30 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 59256.8,
-      "change_24h_pct": 0.62,
+      "last": 59379.2,
+      "change_24h_pct": 1.05,
       "high_24h": 60987.2,
       "low_24h": 58668.0
     },
     "ETHUSDT.P": {
-      "last": 1650.31,
-      "change_24h_pct": 1.13,
+      "last": 1654.96,
+      "change_24h_pct": 1.75,
       "high_24h": 1690.74,
       "low_24h": 1618.06
     },
     "BNBUSDT.P": {
-      "last": 551.02,
-      "change_24h_pct": 0.91,
+      "last": 551.45,
+      "change_24h_pct": 1.18,
       "high_24h": 562.29,
       "low_24h": 544.46
     },
     "SOLUSDT.P": {
-      "last": 71.02,
-      "change_24h_pct": 1.0,
+      "last": 71.15,
+      "change_24h_pct": 1.22,
       "high_24h": 72.85,
       "low_24h": 69.7
     },
     "XAUUSDT.P": {
-      "last": 3650.9,
-      "change_24h_pct": -0.31,
+      "last": 3657.4,
+      "change_24h_pct": -0.12,
       "high_24h": 3711.1,
       "low_24h": 3646.5
     }
@@ -93,7 +93,7 @@
       "reward_pct": 2.02,
       "ratio": "1:4,47",
       "status": "HIT SL",
-      "note": "",
+      "note": "HIT SL 19:05 WIB — candle 5m 19:05 (Binance L 1.642,60; OKX L 1.640) menembus SL 1.644,88; BOS bearish 18:50 (close 1.656,65 menembus HL 18:10 1.662,14) sudah membalik struktur melawan Long. Harga close kembali di atas SL (Binance C 1.648,36). Pelajaran: sama — klaster Long korelasi; ETH sempat naik ke 1.667,69 (18:10) tapi tak pernah mendekati TP 1.680,91 — Rasio besar di kertas (1:4,47) tidak berarti bila struktur berbalik sebelum TP; BOS berlawanan adalah sinyal struktur berubah, bukan sekadar noise.",
       "created": "30 Nov 2026, 17:23 WIB"
     },
     {
@@ -117,7 +117,7 @@
       "reward_pct": 0.78,
       "ratio": "1:2,88",
       "status": "HIT SL",
-      "note": "",
+      "note": "HIT SL 19:05 WIB — candle 5m 19:05 (Binance L 549,06; OKX L 550,26) menembus SL 550,35; terseret displacement turun serentak BTC/ETH 19:05. Harga close kembali di atas SL (Binance C 550,78). Pelajaran: sama — Long korelasi serentak; di OKX tembusnya tipis (0,09) tapi Binance memastikan tembus jauh (549,06), jadi tidak ada sengketa 'Ikuti Binance'; SL sudah benar tempatnya, kekalahan datang dari pembalikan struktur pasar, bukan penempatan SL.",
       "created": "30 Nov 2026, 17:18 WIB"
     },
     {
@@ -141,7 +141,7 @@
       "reward_pct": 1.47,
       "ratio": "1:8,4",
       "status": "HIT SL",
-      "note": "",
+      "note": "HIT SL 19:05 WIB — candle 5m 19:05 (Binance L 59.005,0; OKX L 58.929,1) menembus SL 59.152,39; BOS bearish 18:50 sudah membalik struktur melawan Long, lalu displacement turun 19:05 menembus LL 16:30 59.211,6. Harga close kembali di atas SL (Binance C 59.190,01) — SL tersapu satu candle lalu memantul. Pelajaran: tiga Long korelasi (BTC/ETH/BNB) lahir serentak dari satu displacement 17:05–17:15 = satu risiko besar, bukan tiga posisi independen; BOS berlawanan 18:50 adalah peringatan struktur berbalik; SL di bawah swing + buffer 0,1% sudah benar tempatnya, tapi sweep satu candle bisa menembus jauh (147 di bawah trigger di Binance).",
       "created": "30 Nov 2026, 17:13 WIB"
     },
     {
