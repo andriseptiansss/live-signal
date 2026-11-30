@@ -151,8 +151,9 @@ def parse_tracker(text):
             "note": note.strip(),
             "created": created,
         })
-    if not signals:
-        raise ValueError("tidak ada sinyal ter-parse dari tracker")
+    # Sinyal BOLEH kosong (backtest baru / reset) — statistik dihitung 0 semua.
+    # (Diperbaiki 30 Nov 2026: sebelumnya raise ValueError di sini sehingga
+    # website tidak bisa dipublikasikan saat tracker kosong.)
 
     # Statistik dihitung dari sinyal yang ter-parse (bukan dari baris ringkasan
     # tracker) supaya angka panel selalu cocok dengan daftar sinyal.
