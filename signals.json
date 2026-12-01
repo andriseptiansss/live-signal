@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-01 16:30 WIB",
+  "generated_at_wib": "2026-12-01 16:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 61074.2,
+      "last": 61145.8,
       "change_24h_pct": 3.06,
-      "high_24h": 61182.7,
+      "high_24h": 61287.9,
       "low_24h": 57831.3
     },
     "ETHUSDT.P": {
-      "last": 1707.14,
-      "change_24h_pct": 3.35,
+      "last": 1708.0,
+      "change_24h_pct": 3.31,
       "high_24h": 1717.77,
       "low_24h": 1616.75
     },
     "BNBUSDT.P": {
-      "last": 565.6,
-      "change_24h_pct": 2.59,
+      "last": 566.25,
+      "change_24h_pct": 2.56,
       "high_24h": 568.7,
       "low_24h": 544.21
     },
     "SOLUSDT.P": {
-      "last": 73.48,
-      "change_24h_pct": 2.97,
+      "last": 73.62,
+      "change_24h_pct": 3.01,
       "high_24h": 74.06,
       "low_24h": 70.08
     },
     "XAUUSDT.P": {
-      "last": 3663.8,
-      "change_24h_pct": 0.03,
+      "last": 3661.3,
+      "change_24h_pct": -0.04,
       "high_24h": 3672.2,
       "low_24h": 3594.4
     }
@@ -93,7 +93,7 @@
       "reward_pct": 1.86,
       "ratio": "1:6,65",
       "status": "HIT SL",
-      "note": "HIT SL 16:00 WIB — candle 5m 16:00 (high 565,59, low 564,12) menyentuh trigger SL 565,09; alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 16:00 WIB — candle 5m 16:00 (OKX high 565,59; Binance high 566,54) menembus SL 565,09; close 15m 16:00 (OKX 566,26; Binance 566,77) menembus HH 15:00 564,42 = BOS bullish, struktur berbalik melawan Short. Harga lahir dari BOS bearish 12:45 lalu turun ke 559,5 (13:40), tapi berbalik naik seiring reli pasar menyeluruh (BTC/ETH/SOL semua di atas PDH, high 24j baru) — Short melawan arah pasar. TP TIDAK pernah tersentuh (verifikasi Binance/TradingView: low terendah 13:30–14:30 WIB 560,05 di 13:40, masih 6,33 di atas tepi atas TP 553,72; candle 5m 14:00 low 561,82) — low OKX yang tercatat tepat 552,3 hanya di OKX, dan per aturan 'Ikuti Binance' TP dinyatakan tidak tersentuh, jadi tidak ada sengketa; HIT SL sah. Pelajaran: (1) Short dari BOS siang hari rapuh bila pasar menyeluruh reli — cek arah pasar (BTC/ETH/SOL vs PDH) sebelum menerbitkan Short melawan tren; (2) BOS berlawanan 16:00 adalah konfirmasi struktur berbalik, sama seperti peringatan 18:50 sebelum triple HIT SL 30 Nov — BOS berlawanan adalah sinyal struktur berubah, bukan noise; (3) SL sudah benar tempatnya (di atas swing LH 564,53 + buffer 0,1%), kekalahan datang dari pembalikan pasar, bukan penempatan SL; (4) wick OKX bisa melebih-lebihkan sentuhan (selisih ~9,5 di low 14:00 vs Binance) — putusan TP/SL ikut Binance.",
       "created": "1 Des 2026, 13:03 WIB"
     },
     {
