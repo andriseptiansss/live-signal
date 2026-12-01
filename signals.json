@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-02 02:00 WIB",
+  "generated_at_wib": "2026-12-02 02:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 60790.9,
-      "change_24h_pct": 4.25,
+      "last": 60764.9,
+      "change_24h_pct": 4.33,
       "high_24h": 61485.0,
       "low_24h": 57831.3
     },
     "ETHUSDT.P": {
-      "last": 1690.78,
-      "change_24h_pct": 3.79,
+      "last": 1691.35,
+      "change_24h_pct": 3.89,
       "high_24h": 1726.39,
       "low_24h": 1616.75
     },
     "BNBUSDT.P": {
-      "last": 563.8,
-      "change_24h_pct": 2.99,
+      "last": 563.74,
+      "change_24h_pct": 3.1,
       "high_24h": 568.7,
       "low_24h": 544.21
     },
     "SOLUSDT.P": {
-      "last": 73.74,
-      "change_24h_pct": 4.68,
+      "last": 73.79,
+      "change_24h_pct": 4.86,
       "high_24h": 74.22,
       "low_24h": 70.16
     },
     "XAUUSDT.P": {
       "last": 3616.0,
-      "change_24h_pct": -0.67,
+      "change_24h_pct": -0.63,
       "high_24h": 3684.6,
       "low_24h": 3594.4
     }
@@ -93,7 +93,7 @@
       "reward_pct": 1.83,
       "ratio": "1:5,08",
       "status": "HIT SL",
-      "note": "HIT SL 01:50 WIB — candle 5m 01:50 (high 1.694,8, low 1.691,99) menyentuh trigger SL 1.693,65; alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 01:50 WIB — candle 5m 01:50 (Binance H 1.694,71, OKX H 1.694,8) menembus trigger SL 1.693,65; close 15m 01:45–02:00 1.689,08 kembali DI BAWAH atap zona 1.691,6 dan swing LH 1.691,96 — penembusan hanya wick, bukan BOS bullish. Alasan: setelah lahir 01:03 WIB harga sempat turun ke 1.677,2 (01:20) lalu berbalik naik seiring reli pasar yang berkembang 01:30–01:57 WIB (BTC/BNB/SOL menembus PDH; filter berubah NETRAL → RALI); candle 5m 01:45 H 1.692,75 sudah menyapu atap zona, 01:50 H 1.694,71 menyapu SL, 01:55 H 1.693,77 juga di atas trigger. Pelajaran: (1) filter arah pasar hanya menilai saat penerbitan — saat #11 lahir 01:03 filter NETRAL (hanya SOL di atas PDH), jadi filter tidak bisa memblokirnya; reli yang berkembang SETELAH penerbitan tetap bisa menyapu SL (beda dengan BNB #8 yang lahir di tengah reli); (2) SL sudah benar tempatnya (di atas swing LH 00:00 1.691,96 + buffer 0,1%), kekalahan datang dari sweep wick reli pasar, bukan penempatan SL; (3) tidak ada pembalikan struktur pada close 15m (close 1.689,08 di bawah LH) — ini sweep, bukan BOS; (4) peringatan dini ada (wick 5m 01:45 di atas atap zona) tapi aturan BERJALAN hanya berakhir di TP/SL — early exit saat BOS berlawanan masih menunggu keputusan Bang Andri. Terkonfirmasi Binance (TradingView login siralex886, 02:02 WIB) — tidak ada sengketa 'Ikuti Binance' (OKX H 1.694,8 vs Binance H 1.694,71, selisih 0,09, keduanya di atas trigger).",
       "created": "2 Des 2026, 01:03 WIB"
     },
     {
