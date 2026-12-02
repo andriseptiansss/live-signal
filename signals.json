@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-02 08:10 WIB",
+  "generated_at_wib": "2026-12-02 08:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -41,34 +41,34 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 59722.9,
-      "change_24h_pct": 0.48,
+      "last": 59708.9,
+      "change_24h_pct": 0.6,
       "high_24h": 61485.0,
       "low_24h": 59233.3
     },
     "ETHUSDT.P": {
-      "last": 1661.4,
-      "change_24h_pct": -0.07,
+      "last": 1660.31,
+      "change_24h_pct": 0.15,
       "high_24h": 1726.39,
       "low_24h": 1647.84
     },
     "BNBUSDT.P": {
-      "last": 566.16,
-      "change_24h_pct": 2.16,
+      "last": 565.56,
+      "change_24h_pct": 2.21,
       "high_24h": 572.54,
       "low_24h": 552.3
     },
     "SOLUSDT.P": {
-      "last": 72.43,
-      "change_24h_pct": 0.28,
+      "last": 72.28,
+      "change_24h_pct": 0.29,
       "high_24h": 74.22,
       "low_24h": 71.91
     },
     "XAUUSDT.P": {
-      "last": 3588.2,
-      "change_24h_pct": -1.21,
+      "last": 3585.5,
+      "change_24h_pct": -0.89,
       "high_24h": 3684.6,
-      "low_24h": 3585.2
+      "low_24h": 3582.2
     }
   },
   "signals": [
@@ -117,7 +117,7 @@
       "reward_pct": 1.64,
       "ratio": "1:3,09",
       "status": "HIT SL",
-      "note": "HIT SL 07:35 WIB — candle 5m 07:35 (high 3.602,2, low 3.590,2) menembus SL 3.598,7; alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 07:35 WIB — candle 5m 07:35 (Binance O 3.601,91 / H 3.602,04 / L 3.590,10 / C 3.597,32; OKX L 3.590,2, selisih 0,1 — tidak ada sengketa 'Ikuti Binance') menembus SL 3.598,7; low 8,6 di bawah trigger dan close 5m di bawah SL berlanjut 5 candle berturut-turut (07:35–07:55), lalu close 15m 07:30 3.592,00 dan 07:45 3.593,46 menembus swing LL 01:00 3.602,3 dan PDL 3.594,4 = BOS bearish, struktur berbalik melawan Long — penembusan struktur sungguhan, bukan sweep wick. Harga sempat naik ke 3.626,39 (03:40) tapi tak pernah mendekati TP 3.670,1 (masih 43,7 di bawah); zona demand 3.615,8–3.620,1 sudah diterobos sejak 04:30–04:45 dan harga tidak pernah kembali ke atasnya. Pelajaran: (1) Long lahir dari pantulan CHOCH 02:45 setelah XAU jatuh dari PDH 3.684,6 ke 3.594,4 — pantulan counter-trend di struktur yang masih bearish; CHOCH saja tanpa follow-through bukan konfirmasi tren balik; (2) zona entry yang diterobos 04:30–04:45 adalah peringatan dini tesis Long gagal, meski aturan 9 membuat sinyal tetap BERJALAN sampai SL/TP; (3) SL sudah benar tempatnya (di bawah swing LL 01:00 3.602,3 + buffer 0,1%) — kekalahan datang dari penembusan swing + PDL dengan close, bukan penempatan SL; (4) sesi Asia 07:30–07:45 mendorong XAU menembus PDL — pantulan Asia yang gagal menahan LL adalah tanda tekanan jual berlanjut, bukan sekadar noise sesi.",
       "created": "2 Des 2026, 03:02 WIB"
     },
     {
