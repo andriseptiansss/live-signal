@@ -171,6 +171,7 @@ def parse_tracker(text):
         "hit_tp": hit_tp,
         "hit_sl": hit_sl,
         "invalid": by_status.get("TIDAK VALID", 0),
+        "exit_dini": by_status.get("EXIT DINI", 0),
         "running": by_status.get("BERJALAN", 0),
         "waiting": by_status.get("MENUNGGU", 0),
         "winrate": round(hit_tp / (hit_tp + hit_sl) * 100, 1) if (hit_tp + hit_sl) else 0.0,
