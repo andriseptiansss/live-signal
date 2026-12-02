@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-02 21:20 WIB",
+  "generated_at_wib": "2026-12-02 21:30 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -42,32 +42,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 59423.6,
-      "change_24h_pct": -1.92,
+      "last": 59569.9,
+      "change_24h_pct": -1.22,
       "high_24h": 61289.0,
       "low_24h": 59194.6
     },
     "ETHUSDT.P": {
-      "last": 1663.83,
-      "change_24h_pct": -2.16,
+      "last": 1667.76,
+      "change_24h_pct": -1.28,
       "high_24h": 1718.73,
       "low_24h": 1647.84
     },
     "BNBUSDT.P": {
-      "last": 561.54,
-      "change_24h_pct": 0.08,
+      "last": 562.95,
+      "change_24h_pct": 0.77,
       "high_24h": 574.2,
       "low_24h": 556.72
     },
     "SOLUSDT.P": {
-      "last": 72.04,
-      "change_24h_pct": -1.53,
+      "last": 72.2,
+      "change_24h_pct": -0.82,
       "high_24h": 73.95,
       "low_24h": 71.77
     },
     "XAUUSDT.P": {
-      "last": 3653.9,
-      "change_24h_pct": 0.09,
+      "last": 3652.0,
+      "change_24h_pct": 0.29,
       "high_24h": 3687.5,
       "low_24h": 3577.4
     }
@@ -94,7 +94,7 @@
       "reward_pct": 1.3,
       "ratio": "1:2,53",
       "status": "HIT SL",
-      "note": "HIT SL 21:00 WIB — candle 5m 21:00 (high 563,9, low 561,84) menembus SL 561,84; alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 21:00 WIB — candle 5m 21:00 (OKX O 563,76 / H 563,9 / L 561,84 / C 562,28; Binance 15m 21:00 O 564,31 / H 564,52 / L 559,50 / C 560,86) menembus SL 561,84 — low OKX tepat di trigger, low Binance 2,34 di bawah trigger; tidak ada sengketa 'Ikuti Binance'. Harga sempat naik ke 565,79 (19:20, tepi atas zona) tapi tak pernah mendekati TP 569,92–574,2 (masih 4,13 di bawah tepi bawah TP). Close 15m 21:00 (OKX 560,23 / Binance 560,86) menembus swing LL 17:45 562,4 = BOS bearish, displacement 1,54–2,45 (0,27–0,44% ≥ 0,05%) dan fresh — TAPI room sudah mengunci HIT SL lebih dulu (evaluasi 5m, sync 21:07) sebelum close 15m 21:15 mengonfirmasi BOS, jadi per aturan 13 HIT SL yang berlaku, bukan EXIT DINI; candle 5m 21:05 (L 561,12 / C 561,69) dan 21:10 (L 559,05 / C 560,23) close tetap di bawah SL. Pelajaran: (1) BOS berlawanan terbentuk pada candle 15m yang SAMA dengan sapuan SL — early exit (aturan 13) hanya menyelamatkan bila close BOS terjadi SEBELUM SL tersentuh, sama seperti #13; (2) ini BUKAN sweep wick seperti #15 — close 15m di bawah SL dan di bawah swing LL, lalu close 5m berikutnya tetap di bawah SL: penembusan struktur sungguhan; (3) SL sudah benar tempatnya (di bawah swing LL 562,4 + buffer 0,1%) — kekalahan datang dari displacement candle 21:00 yang menghantam kelima pair serentak (BTC −0,82%, ETH −1,09%, BNB −0,61%, SOL −0,70%, XAU −0,31% pada candle 15m yang sama), bukan penempatan SL; live 564,39 pada 21:04 (2,55 di atas SL) tersapu dalam satu candle 15m (rentang Binance 5,02); (4) peringatan dini sudah ada — close OKX 15m 20:00 (563,18) dan 20:30 (563,61) di bawah dasar zona 563,68, meski close Binance bertahan di dalam zona (563,74 / 564,06) — selisih antar-bursa; zona yang sudah diterobos close di satu bursa adalah tanda tesis Long melemah, meski aturan 9 membuat sinyal tetap BERJALAN sampai SL/TP.",
       "created": "2 Des 2026, 19:18 WIB"
     },
     {
