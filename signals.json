@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-02 15:30 WIB",
+  "generated_at_wib": "2026-12-02 15:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -41,32 +41,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 60330.7,
-      "change_24h_pct": -0.58,
+      "last": 60234.3,
+      "change_24h_pct": -0.9,
       "high_24h": 61485.0,
       "low_24h": 59500.0
     },
     "ETHUSDT.P": {
-      "last": 1689.1,
-      "change_24h_pct": -0.38,
+      "last": 1686.27,
+      "change_24h_pct": -0.79,
       "high_24h": 1726.39,
       "low_24h": 1647.84
     },
     "BNBUSDT.P": {
-      "last": 570.3,
-      "change_24h_pct": 1.42,
+      "last": 569.27,
+      "change_24h_pct": 1.03,
       "high_24h": 574.2,
       "low_24h": 556.72
     },
     "SOLUSDT.P": {
-      "last": 73.31,
-      "change_24h_pct": 0.33,
+      "last": 73.1,
+      "change_24h_pct": -0.12,
       "high_24h": 74.22,
       "low_24h": 71.89
     },
     "XAUUSDT.P": {
-      "last": 3631.8,
-      "change_24h_pct": -0.57,
+      "last": 3631.9,
+      "change_24h_pct": -0.65,
       "high_24h": 3684.6,
       "low_24h": 3577.4
     }
@@ -117,7 +117,7 @@
       "reward_pct": 1.17,
       "ratio": "1:1,64",
       "status": "HIT SL",
-      "note": "HIT SL 15:00 WIB — candle 5m 15:00 (OKX high 60.728,6) menembus trigger SL 60.450,69; alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 15:00 WIB — candle 5m 15:00 (OKX H 60.728,6; Binance H 60.732,7, selisih 4,1 — tidak ada sengketa 'Ikuti Binance') menembus SL 60.450,69; close 15m 15:00 60.340,0 menembus LH 12:30 60.242,7 = BOS bullish, struktur berbalik melawan Short. Sejak lahir 06:03 WIB harga sempat turun ke 59.475,1 (10:30) tapi tak pernah mendekati TP 59.233,3–59.412,9 (low terendah masih 62,2 di atas tepi atas TP). Pelajaran: (1) zona FVG sudah rusak sejak close 15m 11:30 (60.213,1 di atas atap 60.198,0) — peringatan dini tesis Short melemah, meski aturan 9 membuat sinyal tetap BERJALAN sampai SL/TP; (2) SL sudah benar tempatnya (di atas swing LH 04:45 60.390,3 + buffer 0,1%) — kekalahan datang dari reli pasar menyeluruh pada candle 15:00 (ETH/BNB/SOL/XAU semua melonjak pada candle yang sama), bukan penempatan SL; (3) BOS bullish 15:00 adalah konfirmasi struktur berbalik, sama seperti pola peringatan 18:50 sebelum triple HIT SL 30 Nov — BOS berlawanan adalah sinyal struktur berubah, bukan noise; (4) SL yang saat 14:57 masih 294,79 di atas harga tersapu dalam satu candle 15m (rentang low–high ~581) — displacement satu candle bisa menyapu SL yang jauh di atas harga.",
       "created": "2 Des 2026, 06:03 WIB"
     },
     {
