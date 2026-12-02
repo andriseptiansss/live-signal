@@ -52,6 +52,7 @@
   .badge.HIT_TP { background: #3fb95022; color: #56d364; border: 1px solid #3fb950; }
   .badge.HIT_SL { background: #f8514922; color: #ff7b72; border: 1px solid #f85149; }
   .badge.TIDAK_VALID { background: #8b949e22; color: #8b949e; border: 1px solid #8b949e; }
+  .badge.EXIT_DINI { background: #d2992222; color: #e3b341; border: 1px solid #d29922; }
   .rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
   .row .k { font-size: 11px; color: #8b949e; text-transform: uppercase; letter-spacing: .4px; }
   .row .v { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -154,7 +155,7 @@ let candles = [];           // [[ts, o, h, l, c], ...] kronologis
 let ticker = null;          // {last, change, high, low}
 let priceSource = '—';
 let statFilter = 'ALL'; // filter daftar sinyal dari kartu statistik (klik kartu)
-const FILTER_LABELS = { 'HIT TP': 'HIT TP', 'HIT SL': 'HIT SL', 'TIDAK VALID': 'Tidak valid', 'BERJALAN': 'Berjalan', 'MENUNGGU': 'Menunggu' };
+const FILTER_LABELS = { 'HIT TP': 'HIT TP', 'HIT SL': 'HIT SL', 'TIDAK VALID': 'Tidak valid', 'EXIT DINI': 'Exit dini', 'BERJALAN': 'Berjalan', 'MENUNGGU': 'Menunggu' };
 
 const $ = id => document.getElementById(id);
 function fmt(n, dec) {
@@ -407,6 +408,7 @@ function renderStats() {
     hit_tp: liveList.filter(x => x.status === 'HIT TP').length,
     hit_sl: liveList.filter(x => x.status === 'HIT SL').length,
     invalid: liveList.filter(x => x.status === 'TIDAK VALID').length,
+    exit_dini: liveList.filter(x => x.status === 'EXIT DINI').length,
     running: liveList.filter(x => x.status === 'BERJALAN').length,
     waiting: liveList.filter(x => x.status === 'MENUNGGU').length,
   };
@@ -416,6 +418,7 @@ function renderStats() {
     ['HIT TP', s.hit_tp ?? '—', 'green', 'HIT TP'],
     ['HIT SL', s.hit_sl ?? '—', 'red', 'HIT SL'],
     ['Tidak valid', s.invalid ?? '—', '', 'TIDAK VALID'],
+    ['Exit dini', s.exit_dini ?? '—', '', 'EXIT DINI'],
     ['Berjalan', s.running ?? '—', 'blue', 'BERJALAN'],
     ['Menunggu', s.waiting ?? '—', '', 'MENUNGGU'],
     ['Winrate', (s.winrate ?? '—') + '%', 'green', null],
