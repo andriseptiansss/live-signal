@@ -181,9 +181,9 @@ def parse_tracker(text):
         elif s["status"] == "HIT SL":
             total_lose += risk
         elif s["status"] == "EXIT DINI":
-            m = re.search(r"hasil terealisasi\s*([+-]?[\d,]+)\s*R", s["note"] or "")
+            m = re.search(r"hasil terealisasi\s*([+\-−]?[\d,]+)\s*R", s["note"] or "")
             if m:
-                realised = float(m.group(1).replace(",", ".")) * risk
+                realised = float(m.group(1).replace("−", "-").replace(",", ".")) * risk
                 if realised >= 0:
                     total_reward += realised
                 else:
