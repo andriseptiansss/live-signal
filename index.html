@@ -413,6 +413,26 @@ function renderStats() {
     waiting: liveList.filter(x => x.status === 'MENUNGGU').length,
   };
   s.winrate = (s.hit_tp + s.hit_sl) ? Math.round(s.hit_tp / (s.hit_tp + s.hit_sl) * 1000) / 10 : 0;
+  // Total reward / lose / net (dalam %) — dihitung dari daftar LIVE supaya cocok
+  // dengan kartu status di atas. HIT TP menyumbang Reward% (ke tengah zona TP),
+  // HIT SL menyumbang Risk%, EXIT DINI menyumbang hasil terealisasi % = R x Risk%
+  // (R dibaca dari catatan sinyal, format "hasil terealisasi +0,10R").
+  let totReward = 0, totLose = 0;
+  liveList.forEach(x => {
+    const risk = (typeof x.risk_pct === 'number') ? x.risk_pct : 0;
+    const reward = (typeof x.reward_pct === 'number') ? x.reward_pct : 0;
+    if (x.status === 'HIT TP') totReward += reward;
+    else if (x.status === 'HIT SL') totLose += risk;
+    else if (x.status === 'EXIT DINI') {
+      const m = /hasil terealisasi\s*([+-]?[\d,]+)\s*R/.exec(x.note || '');
+      if (m) {
+        const realised = parseFloat(m[1].replace(',', '.')) * risk;
+        if (realised >= 0) totReward += realised; else totLose += Math.abs(realised);
+      }
+    }
+  });
+  const totNet = totReward - totLose;
+  const fmtPct = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
   const items = [
     ['Total sinyal', s.total ?? '—', '', 'ALL'],
     ['HIT TP', s.hit_tp ?? '—', 'green', 'HIT TP'],
@@ -422,6 +442,9 @@ function renderStats() {
     ['Berjalan', s.running ?? '—', 'blue', 'BERJALAN'],
     ['Menunggu', s.waiting ?? '—', '', 'MENUNGGU'],
     ['Winrate', (s.winrate ?? '—') + '%', 'green', null],
+    ['Total Reward', '+' + fmtPct(totReward) + '%', 'green', null],
+    ['Total Lose', '-' + fmtPct(totLose) + '%', 'red', null],
+    ['Net Reward', (totNet >= 0 ? '+' : '-') + fmtPct(Math.abs(totNet)) + '%', totNet >= 0 ? 'green' : 'red', null],
   ];
   $('stats').innerHTML = items.map(([k, v, c, f]) => {
     const clickable = f ? ' clickable' : '';
