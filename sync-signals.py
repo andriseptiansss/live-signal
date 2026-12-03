@@ -166,6 +166,30 @@ def parse_tracker(text):
         by_status[s["status"]] = by_status.get(s["status"], 0) + 1
     hit_tp = by_status.get("HIT TP", 0)
     hit_sl = by_status.get("HIT SL", 0)
+    # Total reward / lose / net (dalam %) — definisi sama dengan tracker:
+    # HIT TP menyumbang Reward% (ke tengah zona TP), HIT SL menyumbang Risk%,
+    # EXIT DINI menyumbang hasil terealisasi % = R × Risk% (R dibaca dari
+    # kolom Hasil, format "hasil terealisasi +0,10R"); positif ke reward,
+    # negatif ke lose. BERJALAN / MENUNGGU / TIDAK VALID tidak dihitung.
+    total_reward = 0.0
+    total_lose = 0.0
+    for s in signals:
+        risk = s["risk_pct"] or 0.0
+        reward = s["reward_pct"] or 0.0
+        if s["status"] == "HIT TP":
+            total_reward += reward
+        elif s["status"] == "HIT SL":
+            total_lose += risk
+        elif s["status"] == "EXIT DINI":
+            m = re.search(r"hasil terealisasi\s*([+-]?[\d,]+)\s*R", s["note"] or "")
+            if m:
+                realised = float(m.group(1).replace(",", ".")) * risk
+                if realised >= 0:
+                    total_reward += realised
+                else:
+                    total_lose += abs(realised)
+    total_reward = round(total_reward, 2)
+    total_lose = round(total_lose, 2)
     stats = {
         "total": len(signals),
         "hit_tp": hit_tp,
@@ -175,6 +199,9 @@ def parse_tracker(text):
         "running": by_status.get("BERJALAN", 0),
         "waiting": by_status.get("MENUNGGU", 0),
         "winrate": round(hit_tp / (hit_tp + hit_sl) * 100, 1) if (hit_tp + hit_sl) else 0.0,
+        "total_reward_pct": total_reward,
+        "total_lose_pct": total_lose,
+        "net_reward_pct": round(total_reward - total_lose, 2),
     }
 
     # PDH/PDL terbaru: ambil kemunculan TERAKHIR pola "BTC PDH ... / PDL ..."
@@ -237,7 +264,9 @@ def main():
     print(f"OK: {OUT} ditulis — {len(signals)} sinyal, "
           f"stats total={stats['total']} TP={stats['hit_tp']} SL={stats['hit_sl']} "
           f"invalid={stats['invalid']} running={stats['running']} "
-          f"winrate={stats['winrate']}% @ {now_wib}")
+          f"winrate={stats['winrate']}% "
+          f"reward={stats['total_reward_pct']}% lose={stats['total_lose_pct']}% "
+          f"net={stats['net_reward_pct']}% @ {now_wib}")
 
 
 if __name__ == "__main__":
