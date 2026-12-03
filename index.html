@@ -424,9 +424,9 @@ function renderStats() {
     if (x.status === 'HIT TP') totReward += reward;
     else if (x.status === 'HIT SL') totLose += risk;
     else if (x.status === 'EXIT DINI') {
-      const m = /hasil terealisasi\s*([+-]?[\d,]+)\s*R/.exec(x.note || '');
+      const m = /hasil terealisasi\s*([+\-−]?[\d,]+)\s*R/.exec(x.note || '');
       if (m) {
-        const realised = parseFloat(m[1].replace(',', '.')) * risk;
+        const realised = parseFloat(m[1].replace('−', '-').replace(',', '.')) * risk;
         if (realised >= 0) totReward += realised; else totLose += Math.abs(realised);
       }
     }
