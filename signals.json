@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-04 21:50 WIB",
+  "generated_at_wib": "2026-12-04 22:00 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -13,13 +13,13 @@
     "hit_tp": 11,
     "hit_sl": 9,
     "invalid": 0,
-    "exit_dini": 4,
-    "running": 4,
+    "exit_dini": 7,
+    "running": 1,
     "waiting": 0,
     "winrate": 55.0,
-    "total_reward_pct": 11.4,
+    "total_reward_pct": 14.65,
     "total_lose_pct": 4.51,
-    "net_reward_pct": 6.89
+    "net_reward_pct": 10.14
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -45,32 +45,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 51171.5,
-      "change_24h_pct": -2.32,
+      "last": 51461.9,
+      "change_24h_pct": -2.47,
       "high_24h": 55029.5,
       "low_24h": 50068.0
     },
     "ETHUSDT.P": {
-      "last": 1558.62,
-      "change_24h_pct": -0.08,
+      "last": 1564.25,
+      "change_24h_pct": -0.13,
       "high_24h": 1664.64,
       "low_24h": 1533.5
     },
     "BNBUSDT.P": {
-      "last": 501.57,
-      "change_24h_pct": -2.32,
+      "last": 503.27,
+      "change_24h_pct": -2.35,
       "high_24h": 529.1,
       "low_24h": 493.85
     },
     "SOLUSDT.P": {
-      "last": 64.67,
-      "change_24h_pct": -2.12,
+      "last": 64.82,
+      "change_24h_pct": -1.83,
       "high_24h": 70.87,
       "low_24h": 64.47
     },
     "XAUUSDT.P": {
-      "last": 3735.4,
-      "change_24h_pct": -0.91,
+      "last": 3731.6,
+      "change_24h_pct": -1.03,
       "high_24h": 3777.7,
       "low_24h": 3637.2
     }
@@ -120,8 +120,8 @@
       "risk_pct": 0.62,
       "reward_pct": 4.84,
       "ratio": "1:7,87",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "EXIT DINI",
+      "note": "EXIT DINI 21:51 WIB — BOS bearish candle 21:30 close 502,97 menembus HL 20:00 505,24; exit 502,97; hasil terealisasi +1,00R (entry 499,88, SL 496,8)",
       "created": "4 Des 2026, 19:35 WIB"
     },
     {
@@ -192,8 +192,8 @@
       "risk_pct": 0.94,
       "reward_pct": 4.63,
       "ratio": "1:4,90",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "EXIT DINI",
+      "note": "EXIT DINI 21:51 WIB — BOS bearish candle 21:30 close 1.565,15 menembus HL 20:15 1.571,54; exit 1.565,15; hasil terealisasi +1,27R (entry 1.546,57, SL 1.531,97)",
       "created": "4 Des 2026, 17:32 WIB"
     },
     {
@@ -216,8 +216,8 @@
       "risk_pct": 1.1,
       "reward_pct": 5.47,
       "ratio": "1:4,95",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "EXIT DINI",
+      "note": "EXIT DINI 21:51 WIB — BOS bearish candle 21:30 close 51.299,9 menembus HL 20:15 51.717,2; exit 51.299,9; hasil terealisasi +1,30R (entry 50.576,3, SL 50.017,93)",
       "created": "4 Des 2026, 17:32 WIB"
     },
     {
