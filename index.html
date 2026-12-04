@@ -261,28 +261,21 @@ function evalSignalLive(s) {
   if (!c5.length) return s;
   const closeT5 = c => c[0] + 5 * 60 * 1000;
   const closeT15 = c => c[0] + 15 * 60 * 1000;
-  const zoneStr = fmtID(zlo, dec) + '–' + fmtID(zhi, dec);
   const tpStr = fmtID(tpLo, dec) + '–' + fmtID(tpHi, dec);
   // Kadaluarsa: 07:00 WIB sehari setelah dibuat (07:00 WIB = 00:00 UTC).
   const wib = new Date(createdTs + 7 * 3600 * 1000);
   const expiryTs = Date.UTC(wib.getUTCFullYear(), wib.getUTCMonth(), wib.getUTCDate() + 1, 0, 0);
 
-  // Retest terkonfirmasi pertama (MENUNGGU -> BERJALAN): candle buka di luar zona,
-  // menyentuh zona, close kembali di luar zona (rejection), + 2 candle 5m berikutnya
-  // close tetap di luar zona (follow-through).
-  function findRetest() {
+  // Fill terkonfirmasi pertama (MENUNGGU -> BERJALAN, skema MENUNGGU 4 Des 2026):
+  // candle 5m pertama yang sepenuhnya pasca-publikasi dan menyentuh TENGAH zona
+  // (Long: low <= tengah; Short: high >= tengah). Entry = tengah zona.
+  // Tanpa syarat rejection / follow-through (aturan retest lama diganti).
+  function findFill() {
+    const mid = (zlo + zhi) / 2;
     for (let i = 0; i < c5.length; i++) {
       const c = c5[i];
-      const o = c[1], h = c[2], l = c[3], cl = c[4];
-      let ok = false, entryPx = null;
-      if (isShort) { ok = o < zlo && h >= zlo && cl < zlo; entryPx = h; }
-      else { ok = o > zhi && l <= zhi && cl > zhi; entryPx = l; }
-      if (!ok) continue;
-      if (i + 2 >= c5.length) return null; // follow-through belum lengkap
-      const n1 = c5[i + 1], n2 = c5[i + 2];
-      const ft = isShort ? (n1[4] < zlo && n2[4] < zlo) : (n1[4] > zhi && n2[4] > zhi);
-      if (!ft) continue;
-      return { time: closeT5(c), entry: entryPx, idx: i };
+      const touched = isShort ? (c[2] >= mid) : (c[3] <= mid);
+      if (touched) return { time: closeT5(c), entry: mid, idx: i };
     }
     return null;
   }
@@ -293,28 +286,6 @@ function evalSignalLive(s) {
       const c = c5[i];
       const touched = isShort ? (c[3] <= tpHi) : (c[2] >= tpLo);
       if (touched) return { time: closeT5(c), idx: i };
-    }
-    return null;
-  }
-
-  // Zona rusak terkonfirmasi pertama (MENUNGGU -> TIDAK VALID).
-  // Timeline gabungan close 5m & 15m. Break 5m aktif sampai ada close 5m yang
-  // kembali ke dalam zona (sweep). Terkonfirmasi saat close 15m di luar zona
-  // sementara break 5m masih aktif.
-  function findZoneBreak() {
-    const events = [];
-    c5.forEach(c => events.push({ t: closeT5(c), tf: 5, cl: c[4], open: c[0] }));
-    c15.forEach(c => events.push({ t: closeT15(c), tf: 15, cl: c[4], open: c[0] }));
-    events.sort((a, b) => (a.t - b.t) || (a.tf - b.tf));
-    let pending = null;
-    for (const e of events) {
-      const beyond = isShort ? (e.cl > zhi) : (e.cl < zlo);
-      if (e.tf === 5) {
-        if (beyond) { if (!pending) pending = e; }
-        else { pending = null; }
-      } else if (beyond && pending) {
-        return { time: e.t, c5: pending, c15: e };
-      }
     }
     return null;
   }
@@ -350,17 +321,16 @@ function evalSignalLive(s) {
   }
 
   if (s.status === 'MENUNGGU') {
-    const retest = findRetest();
+    const fill = findFill();
     const tpTouch = findTpTouch();
-    const zb = findZoneBreak();
     const events = [];
-    if (retest) events.push({ t: retest.time, kind: 'RETEST', d: retest });
+    if (fill) events.push({ t: fill.time, kind: 'FILL', d: fill });
     if (tpTouch) events.push({ t: tpTouch.time, kind: 'TP', d: tpTouch });
-    if (zb) events.push({ t: zb.time, kind: 'BREAK', d: zb });
-    events.sort((a, b) => a.t - b.t);
+    // TP-duluan menang bila se-candle dengan fill (konvensi room).
+    events.sort((a, b) => (a.t - b.t) || (a.kind === 'TP' ? -1 : 1));
     const first = events[0];
     if (first && first.t < expiryTs) {
-      if (first.kind === 'RETEST') {
+      if (first.kind === 'FILL') {
         const hit = findTpSlAfter(first.d.time);
         if (hit) {
           if (hit.kind === 'HIT TP') return withLiveStatus('HIT TP', '', first.d.entry);
@@ -371,13 +341,6 @@ function evalSignalLive(s) {
       if (first.kind === 'TP') {
         return withLiveStatus('TIDAK VALID', 'Tidak valid: harga mencapai area TP ' + tpStr + ' sebelum zona entry teruji; pergerakan sudah terjadi tanpa entry.');
       }
-      if (first.kind === 'BREAK') {
-        const b = first.d;
-        const dir = isShort ? 'ke atas' : 'ke bawah';
-        const edge = isShort ? fmtID(zhi, dec) : fmtID(zlo, dec);
-        const note = 'Tidak valid: zona ' + (isShort ? 'supply' : 'demand') + ' ' + zoneStr + ' ditembus ' + dir + ' — close 5m ' + fmtTimeWIB(b.c5.open) + ' WIB ' + fmtID(b.c5.cl, dec) + ' dan 15m ' + fmtTimeWIB(b.c15.open) + ' WIB ' + fmtID(b.c15.cl, dec) + ', keduanya di ' + (isShort ? 'atas' : 'bawah') + ' ' + (isShort ? 'atap' : 'dasar') + ' ' + edge + '; tidak ada rejection.';
-        return withLiveStatus('TIDAK VALID', note);
-      }
     }
     if (Date.now() > expiryTs) {
       return withLiveStatus('TIDAK VALID', 'Tidak valid: tidak teruji sebelum 07:00 WIB; level Asia hari sebelumnya sudah tidak berlaku.');
@@ -385,9 +348,9 @@ function evalSignalLive(s) {
     return s;
   }
 
-  // BERJALAN: cari waktu test entry dulu supaya TP/SL hanya dihitung setelah entry teruji.
-  const rt = findRetest();
-  const t0 = rt ? rt.time : createdTs;
+  // BERJALAN: cari waktu fill (sentuh tengah zona) dulu supaya TP/SL hanya dihitung setelah entry teruji.
+  const fl = findFill();
+  const t0 = fl ? fl.time : createdTs;
   const hit = findTpSlAfter(t0);
   if (hit) {
     if (hit.kind === 'HIT TP') return withLiveStatus('HIT TP', '');
