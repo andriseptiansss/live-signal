@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-04 22:10 WIB",
+  "generated_at_wib": "2026-12-04 22:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -10,16 +10,16 @@
   ],
   "stats": {
     "total": 31,
-    "hit_tp": 11,
+    "hit_tp": 13,
     "hit_sl": 9,
     "invalid": 0,
     "exit_dini": 7,
-    "running": 4,
+    "running": 2,
     "waiting": 0,
-    "winrate": 55.0,
-    "total_reward_pct": 14.65,
+    "winrate": 59.1,
+    "total_reward_pct": 19.45,
     "total_lose_pct": 4.51,
-    "net_reward_pct": 10.14
+    "net_reward_pct": 14.94
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -45,33 +45,33 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 51058.8,
-      "change_24h_pct": -3.19,
+      "last": 51132.8,
+      "change_24h_pct": -4.76,
       "high_24h": 55029.5,
       "low_24h": 50068.0
     },
     "ETHUSDT.P": {
-      "last": 1557.15,
-      "change_24h_pct": -1.06,
+      "last": 1560.12,
+      "change_24h_pct": -2.48,
       "high_24h": 1664.64,
       "low_24h": 1533.5
     },
     "BNBUSDT.P": {
-      "last": 500.26,
-      "change_24h_pct": -2.85,
+      "last": 500.55,
+      "change_24h_pct": -3.96,
       "high_24h": 529.1,
       "low_24h": 493.85
     },
     "SOLUSDT.P": {
-      "last": 64.59,
-      "change_24h_pct": -2.39,
+      "last": 64.55,
+      "change_24h_pct": -3.64,
       "high_24h": 70.87,
-      "low_24h": 64.4
+      "low_24h": 64.31
     },
     "XAUUSDT.P": {
-      "last": 3731.8,
-      "change_24h_pct": -1.11,
-      "high_24h": 3777.7,
+      "last": 3730.1,
+      "change_24h_pct": -1.05,
+      "high_24h": 3773.9,
       "low_24h": 3637.2
     }
   },
@@ -96,7 +96,7 @@
       "risk_pct": 1.66,
       "reward_pct": 2.53,
       "ratio": "1:1,52",
-      "status": "BERJALAN",
+      "status": "HIT TP",
       "note": "",
       "created": "4 Des 2026, 21:54 WIB"
     },
@@ -144,7 +144,7 @@
       "risk_pct": 0.95,
       "reward_pct": 2.27,
       "ratio": "1:2,38",
-      "status": "BERJALAN",
+      "status": "HIT TP",
       "note": "",
       "created": "4 Des 2026, 21:53 WIB"
     },
