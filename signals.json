@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-05 16:20 WIB",
+  "generated_at_wib": "2026-12-05 16:30 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -12,10 +12,10 @@
     "total": 32,
     "hit_tp": 13,
     "hit_sl": 9,
-    "invalid": 2,
+    "invalid": 3,
     "exit_dini": 7,
     "running": 0,
-    "waiting": 1,
+    "waiting": 0,
     "winrate": 59.1,
     "total_reward_pct": 19.45,
     "total_lose_pct": 4.51,
@@ -45,31 +45,31 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 44668.6,
-      "change_24h_pct": -12.23,
+      "last": 44446.0,
+      "change_24h_pct": -12.89,
       "high_24h": 52735.6,
       "low_24h": 41540.8
     },
     "ETHUSDT.P": {
-      "last": 1389.63,
-      "change_24h_pct": -10.03,
+      "last": 1388.59,
+      "change_24h_pct": -10.44,
       "high_24h": 1597.51,
       "low_24h": 1322.42
     },
     "BNBUSDT.P": {
-      "last": 439.95,
-      "change_24h_pct": -11.31,
+      "last": 439.04,
+      "change_24h_pct": -11.87,
       "high_24h": 512.18,
       "low_24h": 398.61
     },
     "SOLUSDT.P": {
-      "last": 56.93,
-      "change_24h_pct": -14.89,
+      "last": 56.69,
+      "change_24h_pct": -15.48,
       "high_24h": 68.5,
       "low_24h": 51.64
     },
     "XAUUSDT.P": {
-      "last": 3790.5,
+      "last": 3792.4,
       "change_24h_pct": 4.04,
       "high_24h": 3812.8,
       "low_24h": 3638.5
@@ -96,8 +96,8 @@
       "risk_pct": 0.74,
       "reward_pct": 3.62,
       "ratio": "1:4,88",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 16:20 WIB — TP tersentuh duluan pada candle 5m 16:20 (low 56,52 masuk area TP 54,64–56,62) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
       "created": "5 Des 2026, 16:19 WIB"
     },
     {
