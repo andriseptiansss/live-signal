@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Signal — BTC / ETH / BNB / SOL / XAU</title>
+<title>Live Signal — BTC / ETH / BNB / SOL / XAU / LINK / HYPE</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,7 +82,7 @@
     <span class="live"><span class="dot"></span>LIVE</span>
     <span class="meta" id="updated">Memuat data…</span>
   </header>
-  <p class="sub">BTCUSDT.P · ETHUSDT.P · BNBUSDT.P · SOLUSDT.P · XAUUSDT.P — Metode: Asia range + London order block, entry 5m. Sinyal diterbitkan Andri &amp; Amel.</p>
+  <p class="sub">BTCUSDT.P · ETHUSDT.P · BNBUSDT.P · SOLUSDT.P · XAUUSDT.P · LINKUSDT.P · HYPEUSDT.P — Metode: Asia range + London order block, entry 5m. Sinyal diterbitkan Andri &amp; Amel.</p>
 
   <div class="tabs" id="tabs"></div>
 
@@ -148,6 +148,8 @@ const PAIRS = {
   'BNBUSDT.P': { okx: 'BNB-USDT-SWAP', binance: 'BNBUSDT', decimals: 2 },
   'SOLUSDT.P': { okx: 'SOL-USDT-SWAP', binance: 'SOLUSDT', decimals: 2 },
   'XAUUSDT.P': { okx: 'XAU-USDT-SWAP', binance: 'XAUUSDT', decimals: 1 },
+  'LINKUSDT.P': { okx: 'LINK-USDT-SWAP', binance: 'LINKUSDT', decimals: 3 },
+  'HYPEUSDT.P': { okx: 'HYPE-USDT-SWAP', binance: 'HYPEUSDT', decimals: 2 },
 };
 let data = null;            // isi signals.json
 let pair = 'BTCUSDT.P';     // pair aktif
