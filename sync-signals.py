@@ -254,7 +254,7 @@ def main():
     out = {
         "generated_at_wib": now_wib,
         "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
-        "pairs": [PAIRS[b]["symbol"] for b in ("BTC", "ETH", "BNB", "SOL", "XAU")],
+        "pairs": [PAIRS[b]["symbol"] for b in ("BTC", "ETH", "BNB", "SOL", "XAU", "LINK", "HYPE")],
         "stats": stats,
         "pdh_pdl": pdh_pdl,
         "prices": prices,
