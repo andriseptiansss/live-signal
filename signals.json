@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-07 05:40 WIB",
+  "generated_at_wib": "2026-12-07 05:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45783.1,
-      "change_24h_pct": 5.36,
+      "last": 45683.0,
+      "change_24h_pct": 5.42,
       "high_24h": 47288.0,
       "low_24h": 42520.0
     },
     "ETHUSDT.P": {
-      "last": 1427.15,
-      "change_24h_pct": 6.92,
+      "last": 1424.1,
+      "change_24h_pct": 7.15,
       "high_24h": 1463.94,
       "low_24h": 1311.85
     },
     "BNBUSDT.P": {
-      "last": 455.17,
-      "change_24h_pct": 6.75,
+      "last": 454.08,
+      "change_24h_pct": 6.72,
       "high_24h": 465.0,
       "low_24h": 420.27
     },
     "SOLUSDT.P": {
-      "last": 60.75,
-      "change_24h_pct": 7.16,
+      "last": 60.51,
+      "change_24h_pct": 7.0,
       "high_24h": 62.95,
       "low_24h": 55.81
     },
     "XAUUSDT.P": {
-      "last": 3803.1,
-      "change_24h_pct": 0.22,
+      "last": 3801.9,
+      "change_24h_pct": 0.21,
       "high_24h": 3811.4,
       "low_24h": 3791.0
     },
     "LINKUSDT.P": {
-      "last": 7.467,
-      "change_24h_pct": 2.19,
+      "last": 7.454,
+      "change_24h_pct": 2.38,
       "high_24h": 7.696,
       "low_24h": 7.201
     },
     "HYPEUSDT.P": {
-      "last": 62.047,
-      "change_24h_pct": 4.44,
+      "last": 61.856,
+      "change_24h_pct": 4.75,
       "high_24h": 63.342,
       "low_24h": 58.264
     }
@@ -143,7 +143,7 @@
       "reward_pct": 2.13,
       "ratio": "1:5,33",
       "status": "HIT SL",
-      "note": "HIT SL 05:35 WIB — harga menyentuh zona SL pada candle 5m 05:35 WIB (high 7,503 / low 7,464; SL trigger 7,49; entry 7,52). TP tidak pernah tersentuh (high tertinggi sejak flip 7,551 pada candle 5m 05:00, masih di bawah tepi bawah TP 7,66). Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 05:35 WIB — candle 5m 05:35 (OKX H 7,503 / L 7,464) menyentuh SL 7,49 (low 0,026 di bawah SL); terkonfirmasi Binance spot (candle 5m 05:35 O 7,507 / H 7,508 / L 7,436 / C 7,468 — close pun di bawah SL; candle 05:30 L 7,499 masih di atas SL, jadi sentuhan pertama di 05:35, tanpa sengketa). Sinyal hidup BERJALAN 35 menit sejak flip 05:00 WIB. TP tidak pernah tersentuh (high 5m tertinggi sejak flip 7,551 pada candle 05:00). Pelajaran: BOS bearish 15m sudah terbentuk SEBELUM SL — close candle 05:00 (tutup 05:15) OKX 7,54 menembus HL 04:00 7,553 (displacement −0,172% ≥ 0,05%, fresh — close 04:45 7,555 masih di atas HL; close 05:15 7,531 mengonfirmasi); Binance spot close 7,550 juga di bawah HL tapi displacement hanya −0,04% (< 0,05%). Exit dini TIDAK terpicu karena sync 05:17/05:22 menilai waktu event = bos_t (awal candle 05:00) yang SAMA dengan enteredAt 05:00 — padahal close pembentuk BOS terjadi 05:15, setelah flip. Bila event dinilai dari waktu close (bos_t + 15 menit), exit dini terpicu di 7,54 (+0,67R) dan SL −1,00R terhindarkan. Ambiguitas pencocokan waktu event vs enteredAt ini perlu keputusan Bang Andri (matching exit dini memakai waktu close candle, bukan awal candle) — TIDAK diterapkan sepihak. Status HIT SL tetap berlaku (aturan 13: room mengunci HIT SL lebih dulu; sinyal tidak dibuka kembali).",
       "created": "7 Des 2026, 03:06 WIB"
     },
     {
