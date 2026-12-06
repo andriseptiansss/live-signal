@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-06 15:30 WIB",
+  "generated_at_wib": "2026-12-06 15:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -11,15 +11,15 @@
   "stats": {
     "total": 40,
     "hit_tp": 14,
-    "hit_sl": 9,
+    "hit_sl": 10,
     "invalid": 7,
     "exit_dini": 9,
-    "running": 1,
+    "running": 0,
     "waiting": 0,
-    "winrate": 60.9,
+    "winrate": 58.3,
     "total_reward_pct": 31.74,
-    "total_lose_pct": 5.12,
-    "net_reward_pct": 26.62
+    "total_lose_pct": 5.84,
+    "net_reward_pct": 25.9
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -45,32 +45,32 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 43901.4,
-      "change_24h_pct": -2.46,
+      "last": 43929.6,
+      "change_24h_pct": -2.77,
       "high_24h": 45415.4,
       "low_24h": 40762.0
     },
     "ETHUSDT.P": {
-      "last": 1396.58,
-      "change_24h_pct": -0.82,
+      "last": 1396.87,
+      "change_24h_pct": -1.0,
       "high_24h": 1423.45,
       "low_24h": 1242.15
     },
     "BNBUSDT.P": {
-      "last": 437.98,
-      "change_24h_pct": -1.56,
+      "last": 439.1,
+      "change_24h_pct": -1.49,
       "high_24h": 447.38,
       "low_24h": 403.66
     },
     "SOLUSDT.P": {
-      "last": 59.07,
-      "change_24h_pct": 2.66,
+      "last": 59.1,
+      "change_24h_pct": 2.43,
       "high_24h": 59.75,
       "low_24h": 52.97
     },
     "XAUUSDT.P": {
       "last": 3795.2,
-      "change_24h_pct": 0.15,
+      "change_24h_pct": 0.13,
       "high_24h": 3797.8,
       "low_24h": 3785.6
     }
@@ -120,8 +120,8 @@
       "risk_pct": 0.72,
       "reward_pct": 2.46,
       "ratio": "1:3,41",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 15:00 WIB — candle 5m 15:00 high Binance 442,57 menembus SL 442,36 (+0,21); OKX high 442,10 tidak menyentuh — sengketa diputus Binance (keputusan 29 Nov). Harga lahir dari BOS bearish 12:00 lalu flip 14:45, tapi candle 14:45 yang sama mencetak BOS bullish versi detektor (close OKX 439,45 menembus LH fraktal 439,0 @ 13:15; manual: LH struktural 441,92 tidak tertembus) — momentum naik sejak entry; candle 15:00 menembus SL dan close 15m 438,98 kembali di bawah atap zona, jadi penembusan hanya wick, bukan BOS bullish (close 15:00/15:15 di bawah LH 441,92). TP tidak pernah tersentuh (low terendah sejak flip 437,65 OKX / 438,06 Binance, masih ~7 di atas tepi atas TP 430,69). Pelajaran: (1) Short lahir bersamaan dengan BOS bullish 14:45 versi detektor — entry melawan momentum intraday yang sedang naik; (2) SL di atas swing LH 441,92 + buffer 0,1% sudah benar tempatnya, tapi selisih high antar-bursa 0,47 pada candle yang sama (Binance 442,57 vs OKX 442,10) membuat SL yang jatuh di antara keduanya diputus Binance — margin 0,21, sengketa tertipis sejauh ini; (3) tidak ada BOS bullish berlawanan pada close 15m, jadi aturan EXIT DINI tidak menyelamatkan — SL tersentuh wick 5m sebelum close 15m mana pun mengonfirmasi pembalikan.",
       "created": "6 Des 2026, 12:26 WIB"
     },
     {
