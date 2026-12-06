@@ -34,6 +34,8 @@ PAIRS = {
     "BNB": {"symbol": "BNBUSDT.P", "okx": "BNB-USDT-SWAP", "decimals": 2},
     "SOL": {"symbol": "SOLUSDT.P", "okx": "SOL-USDT-SWAP", "decimals": 2},
     "XAU": {"symbol": "XAUUSDT.P", "okx": "XAU-USDT-SWAP", "decimals": 1},
+    "LINK": {"symbol": "LINKUSDT.P", "okx": "LINK-USDT-SWAP", "decimals": 3},
+    "HYPE": {"symbol": "HYPEUSDT.P", "okx": "HYPE-USDT-SWAP", "decimals": 2},
 }
 
 WIB = timezone(timedelta(hours=7))
@@ -117,7 +119,7 @@ def parse_tracker(text):
             continue
         _num, name, entry_c, sl_c, tp_c, risk_c, reward_c, ratio_c, status, note = cells[:10]
         created = cells[10].strip() if len(cells) > 10 else ""
-        m = re.match(r"(BTC|ETH|BNB|SOL|XAU)\s+(Short|Long)", name, re.IGNORECASE)
+        m = re.match(r"(BTC|ETH|BNB|SOL|XAU|LINK|HYPE)\s+(Short|Long)", name, re.IGNORECASE)
         if not m:
             continue
         base, side = m.group(1).upper(), m.group(2).upper()
