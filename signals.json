@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-07 17:50 WIB",
+  "generated_at_wib": "2026-12-07 18:00 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 53,
     "hit_tp": 16,
     "hit_sl": 15,
-    "invalid": 11,
+    "invalid": 12,
     "exit_dini": 9,
     "running": 0,
-    "waiting": 2,
+    "waiting": 1,
     "winrate": 51.6,
     "total_reward_pct": 33.33,
     "total_lose_pct": 11.51,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47644.1,
-      "change_24h_pct": 6.24,
+      "last": 47430.8,
+      "change_24h_pct": 5.29,
       "high_24h": 48747.2,
-      "low_24h": 44823.0
+      "low_24h": 44824.6
     },
     "ETHUSDT.P": {
-      "last": 1485.87,
-      "change_24h_pct": 5.41,
+      "last": 1477.5,
+      "change_24h_pct": 4.45,
       "high_24h": 1517.94,
       "low_24h": 1401.49
     },
     "BNBUSDT.P": {
-      "last": 458.53,
-      "change_24h_pct": 3.42,
+      "last": 455.92,
+      "change_24h_pct": 2.47,
       "high_24h": 468.6,
       "low_24h": 441.68
     },
     "SOLUSDT.P": {
-      "last": 62.13,
-      "change_24h_pct": 4.07,
+      "last": 61.9,
+      "change_24h_pct": 3.27,
       "high_24h": 62.95,
-      "low_24h": 59.69
+      "low_24h": 59.8
     },
     "XAUUSDT.P": {
-      "last": 3770.2,
-      "change_24h_pct": -0.7,
+      "last": 3772.8,
+      "change_24h_pct": -0.62,
       "high_24h": 3828.5,
       "low_24h": 3756.3
     },
     "LINKUSDT.P": {
-      "last": 7.658,
-      "change_24h_pct": 2.76,
+      "last": 7.619,
+      "change_24h_pct": 2.04,
       "high_24h": 7.757,
       "low_24h": 7.375
     },
     "HYPEUSDT.P": {
-      "last": 61.222,
-      "change_24h_pct": -1.61,
+      "last": 61.006,
+      "change_24h_pct": -2.37,
       "high_24h": 63.397,
       "low_24h": 60.771
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.72,
       "reward_pct": 1.56,
       "ratio": "1:2,18",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "DIBATALKAN ~17:52 WIB — diterbitkan MENUNGGU 17:49:21 WIB lalu ditarik kembali pada run yang sama: SOL sudah memakai 3 setup kalender 7 Des (#41, #46, #49), melanggar batas maks. 3 setup/pair/hari (aturan 3a — hitung baris tabel dengan Dibuat hari ini); tidak pernah flip ke BERJALAN, tidak dihitung dalam winrate.",
       "created": "7 Des 2026, 17:49 WIB"
     },
     {
