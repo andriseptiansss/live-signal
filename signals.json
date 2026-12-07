@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-07 09:00 WIB",
+  "generated_at_wib": "2026-12-07 09:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -13,15 +13,15 @@
   "stats": {
     "total": 47,
     "hit_tp": 15,
-    "hit_sl": 11,
+    "hit_sl": 13,
     "invalid": 10,
     "exit_dini": 9,
-    "running": 2,
+    "running": 0,
     "waiting": 0,
-    "winrate": 57.7,
+    "winrate": 53.6,
     "total_reward_pct": 32.07,
-    "total_lose_pct": 6.24,
-    "net_reward_pct": 25.83
+    "total_lose_pct": 10.16,
+    "net_reward_pct": 21.91
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46893.8,
-      "change_24h_pct": 7.82,
-      "high_24h": 47288.0,
+      "last": 46913.9,
+      "change_24h_pct": 7.42,
+      "high_24h": 47385.8,
       "low_24h": 43403.0
     },
     "ETHUSDT.P": {
-      "last": 1454.0,
-      "change_24h_pct": 7.65,
-      "high_24h": 1463.94,
-      "low_24h": 1350.26
+      "last": 1453.9,
+      "change_24h_pct": 7.11,
+      "high_24h": 1466.66,
+      "low_24h": 1355.94
     },
     "BNBUSDT.P": {
-      "last": 462.15,
-      "change_24h_pct": 6.38,
-      "high_24h": 465.0,
+      "last": 462.39,
+      "change_24h_pct": 6.49,
+      "high_24h": 465.5,
       "low_24h": 431.8
     },
     "SOLUSDT.P": {
-      "last": 61.42,
-      "change_24h_pct": 4.54,
+      "last": 61.51,
+      "change_24h_pct": 4.41,
       "high_24h": 62.95,
       "low_24h": 58.32
     },
     "XAUUSDT.P": {
-      "last": 3773.7,
-      "change_24h_pct": -0.54,
+      "last": 3774.3,
+      "change_24h_pct": -0.51,
       "high_24h": 3828.5,
       "low_24h": 3757.6
     },
     "LINKUSDT.P": {
-      "last": 7.599,
-      "change_24h_pct": 2.91,
+      "last": 7.618,
+      "change_24h_pct": 3.21,
       "high_24h": 7.696,
       "low_24h": 7.321
     },
     "HYPEUSDT.P": {
-      "last": 61.823,
-      "change_24h_pct": 4.33,
+      "last": 62.46,
+      "change_24h_pct": 5.25,
       "high_24h": 63.342,
       "low_24h": 58.817
     }
@@ -166,8 +166,8 @@
       "risk_pct": 1.97,
       "reward_pct": 4.09,
       "ratio": "1:2,08",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 09:00 WIB — candle 5m 09:00 (OKX H 465,5 / L 459,6) menyentuh SL 465,46 (high hanya 0,04 di atas SL — sentuhan marginal); sinyal hidup BERJALAN ~2 jam 55 menit sejak flip 06:05 WIB. TP tidak pernah tersentuh. Alasan: candle 5m 09:00 yang sama menyapu SL — Binance H 465,92 (0,46 di atas SL), TERKONFIRMASI kedua bursa, tidak ada sengketa; zona belum rusak sebelumnya (close 15m tertinggi 460,14, 0,46 di bawah atap 460,6) — SL tersentuh langsung dari dalam zona. Pelajaran: sentuhan marginal 0,04 di OKX menunjukkan buffer 0,1% hampir habis; kedua SL (#44 + #45) tersentuh di candle 5m 09:00 yang sama — reli korelasi pagi, dua Short dari struktur yang sama kena SL bersamaan (risiko korelasi antar-pair).",
       "created": "7 Des 2026, 06:03 WIB"
     },
     {
@@ -190,8 +190,8 @@
       "risk_pct": 1.95,
       "reward_pct": 6.76,
       "ratio": "1:3,47",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 09:00 WIB — candle 5m 09:00 (OKX H 1.466,66 / L 1.445,01) menyentuh SL 1.463,46 (high 3,20 di atas SL); sinyal hidup BERJALAN ~2 jam 55 menit sejak flip 06:05 WIB. TP tidak pernah tersentuh. Alasan: reli pagi 09:00 menembus SL — close 15m 09:00 1.444,96 sudah menembus atap zona 1.440,81 (zona rusak, peringatan aturan 9), lalu candle 5m 09:00 menyapu SL; terkonfirmasi kedua bursa (Binance H 1.466,00). Pelajaran: SL hanya 18,5 di atas atap zona, jadi begitu zona rusak SL dekat; tidak ada close 15m BOS bullish sebelum SL (tertinggi sejak flip 1.444,96 < swing high 1.462,0) — SL tersentuh wick 5m sebelum close 15m mengonfirmasi pembalikan, jadi exit dini aturan 13 tidak sempat bekerja (batas yang diketahui dari regresi 2 Des); SL di tempat yang benar (swing high + buffer 0,1%), ini risiko normal.",
       "created": "7 Des 2026, 06:03 WIB"
     },
     {
