@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-08 07:00 WIB",
+  "generated_at_wib": "2026-12-08 07:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 58,
     "hit_tp": 16,
     "hit_sl": 15,
-    "invalid": 14,
+    "invalid": 15,
     "exit_dini": 10,
     "running": 2,
-    "waiting": 1,
+    "waiting": 0,
     "winrate": 51.6,
     "total_reward_pct": 33.33,
     "total_lose_pct": 11.8,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47412.0,
-      "change_24h_pct": 2.15,
+      "last": 47500.1,
+      "change_24h_pct": 2.1,
       "high_24h": 48747.2,
       "low_24h": 45830.8
     },
     "ETHUSDT.P": {
-      "last": 1440.96,
-      "change_24h_pct": 0.73,
+      "last": 1444.72,
+      "change_24h_pct": 0.92,
       "high_24h": 1517.94,
       "low_24h": 1413.2
     },
     "BNBUSDT.P": {
-      "last": 449.72,
-      "change_24h_pct": -1.86,
+      "last": 450.64,
+      "change_24h_pct": -1.81,
       "high_24h": 468.6,
       "low_24h": 444.04
     },
     "SOLUSDT.P": {
-      "last": 59.0,
-      "change_24h_pct": -3.53,
+      "last": 59.15,
+      "change_24h_pct": -3.35,
       "high_24h": 62.93,
       "low_24h": 58.88
     },
     "XAUUSDT.P": {
-      "last": 3783.3,
-      "change_24h_pct": -0.85,
+      "last": 3783.7,
+      "change_24h_pct": -1.05,
       "high_24h": 3828.5,
       "low_24h": 3750.2
     },
     "LINKUSDT.P": {
-      "last": 7.407,
-      "change_24h_pct": -1.65,
+      "last": 7.439,
+      "change_24h_pct": -1.37,
       "high_24h": 7.757,
       "low_24h": 7.36
     },
     "HYPEUSDT.P": {
-      "last": 57.693,
-      "change_24h_pct": -7.58,
+      "last": 57.984,
+      "change_24h_pct": -6.8,
       "high_24h": 63.397,
       "low_24h": 57.2
     }
@@ -166,8 +166,8 @@
       "risk_pct": 0.75,
       "reward_pct": 4.29,
       "ratio": "1:5,7",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 07:00 WIB — kadaluarsa: tidak terisi sampai pergantian hari trading; tengah zona 446,97 tidak tersentuh; bukan HIT SL, tidak dihitung dalam winrate",
       "created": "7 Des 2026, 22:20 WIB"
     },
     {
