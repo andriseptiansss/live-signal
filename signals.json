@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-08 08:10 WIB",
+  "generated_at_wib": "2026-12-08 08:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46900.1,
-      "change_24h_pct": 2.1,
+      "last": 46947.5,
+      "change_24h_pct": 1.57,
       "high_24h": 48747.2,
-      "low_24h": 45930.4
+      "low_24h": 45942.6
     },
     "ETHUSDT.P": {
-      "last": 1434.37,
-      "change_24h_pct": 0.93,
+      "last": 1435.78,
+      "change_24h_pct": 0.23,
       "high_24h": 1517.94,
-      "low_24h": 1421.18
+      "low_24h": 1425.31
     },
     "BNBUSDT.P": {
-      "last": 445.55,
-      "change_24h_pct": -2.24,
+      "last": 445.52,
+      "change_24h_pct": -2.72,
       "high_24h": 468.6,
       "low_24h": 444.04
     },
     "SOLUSDT.P": {
-      "last": 58.91,
-      "change_24h_pct": -2.61,
+      "last": 59.09,
+      "change_24h_pct": -2.83,
       "high_24h": 62.93,
       "low_24h": 58.64
     },
     "XAUUSDT.P": {
-      "last": 3775.0,
-      "change_24h_pct": -0.35,
+      "last": 3784.7,
+      "change_24h_pct": 0.12,
       "high_24h": 3801.4,
       "low_24h": 3750.2
     },
     "LINKUSDT.P": {
-      "last": 7.357,
-      "change_24h_pct": -1.68,
+      "last": 7.377,
+      "change_24h_pct": -2.14,
       "high_24h": 7.757,
       "low_24h": 7.333
     },
     "HYPEUSDT.P": {
-      "last": 57.374,
-      "change_24h_pct": -5.88,
+      "last": 57.771,
+      "change_24h_pct": -5.69,
       "high_24h": 63.397,
       "low_24h": 57.2
     }
@@ -143,7 +143,7 @@
       "reward_pct": 3.37,
       "ratio": "1:2,09",
       "status": "HIT SL",
-      "note": "HIT SL 08:00 WIB — candle 5m 08:00 (OKX H 7,378 / L 7,333) menyentuh SL 7,35; sinyal hidup BERJALAN ~8 jam 35 menit sejak flip 23:25 WIB 7 Des. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 08:00 WIB — candle 5m 08:00 (OKX H 7,378 / L 7,333) menyentuh SL 7,35; sinyal hidup BERJALAN ~8 jam 35 menit sejak flip 23:25 WIB 7 Des. Alasan: harga LINK terus turun sejak pergantian hari 07:00 WIB tanpa pullback — candle 15m 07:30 close 7,379 menembus low 07:15 7,402 (BOS bearish, displacement 0,31%); close 07:45 7,372 menempel swing low struktural 7,362 (hanya 0,010 di atasnya; displacement vs low 07:30 0,04% < 0,05%, bukan BOS valid); candle 5m 08:00 low 7,333 menembus SL 7,35 (terkonfirmasi Binance: low candle 15m 08:00 yang berjalan 7,333 pada 08:04–08:05, live 7,342–7,346 di bawah SL). TP 7,69–7,76 tidak pernah tersentuh (high maks. sejak flip 7,579 pada 01:20). Exit dini TIDAK terpicu — tidak ada candle 15m yang close di bawah swing low struktural 7,362 dengan displacement ≥ 0,05% sebelum SL tersentuh (aturan 13). Pelajaran: (1) SL hanya 0,012 di bawah swing low struktural 7,362 (0,16%) — praktis tidak ada ruang antara pemicu exit dini dan SL; begitu swing low tertembus, SL hampir pasti ikut tersentuh. (2) Sinyal sudah memberi peringatan sejak 07:30 (BOS bearish 0,31% + harga menempel SL sejak 07:45, low 5m 7,366, margin 0,016) — Long dari BOS bullish 22:30 malam sebelumnya tidak bertahan melewati pergantian hari karena tekanan jual searah sejak 07:00 tanpa pullback. (3) Tidak ada perubahan aturan: exit dini memang tidak bisa menyelamatkan sinyal ini karena displacement valid tidak pernah tercetak sebelum SL — ini batas yang diketahui dari aturan 13, bukan kegagalan eksekusi.",
       "created": "7 Des 2026, 22:50 WIB"
     },
     {
