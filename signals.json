@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-09 09:30 WIB",
+  "generated_at_wib": "2026-12-09 09:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47231.3,
-      "change_24h_pct": -0.31,
+      "last": 47079.7,
+      "change_24h_pct": -0.3,
       "high_24h": 48163.2,
       "low_24h": 46176.6
     },
     "ETHUSDT.P": {
-      "last": 1421.77,
-      "change_24h_pct": -1.51,
+      "last": 1416.86,
+      "change_24h_pct": -1.53,
       "high_24h": 1467.66,
       "low_24h": 1405.04
     },
     "BNBUSDT.P": {
-      "last": 443.97,
-      "change_24h_pct": -1.32,
+      "last": 442.41,
+      "change_24h_pct": -1.4,
       "high_24h": 453.99,
       "low_24h": 436.5
     },
     "SOLUSDT.P": {
-      "last": 59.48,
-      "change_24h_pct": -0.37,
+      "last": 59.28,
+      "change_24h_pct": -0.25,
       "high_24h": 61.11,
       "low_24h": 58.53
     },
     "XAUUSDT.P": {
-      "last": 3752.9,
-      "change_24h_pct": -0.94,
-      "high_24h": 3805.9,
+      "last": 3744.8,
+      "change_24h_pct": -1.22,
+      "high_24h": 3804.9,
       "low_24h": 3742.8
     },
     "LINKUSDT.P": {
-      "last": 7.212,
-      "change_24h_pct": -2.79,
+      "last": 7.191,
+      "change_24h_pct": -2.93,
       "high_24h": 7.585,
-      "low_24h": 7.209
+      "low_24h": 7.174
     },
     "HYPEUSDT.P": {
-      "last": 58.966,
-      "change_24h_pct": 0.7,
+      "last": 58.644,
+      "change_24h_pct": 0.38,
       "high_24h": 60.486,
       "low_24h": 57.675
     }
@@ -119,7 +119,7 @@
       "reward_pct": 1.58,
       "ratio": "1:2,78",
       "status": "HIT SL",
-      "note": "HIT SL 09:15 WIB — candle 5m 09:15 (OKX H 59,67 / L 59,55) menyentuh SL 59,6 (low 59,55, 0,05 di bawah SL). Sinyal hidup BERJALAN ~2 jam 25 menit sejak flip 06:50 WIB (lahir MENUNGGU 06:48 WIB). TP 60,66–61,11 tidak pernah tersentuh (high maks. sejak flip 60,18, 0,48 di bawah TP). ALASAN + PELAJARAN menyusul di cek per jam.",
+      "note": "HIT SL 09:15 WIB — candle 5m 09:15 (OKX H 59,67 / L 59,55) menyentuh SL 59,6 (low 59,55, 0,05 di bawah SL). Sinyal hidup BERJALAN ~2 jam 25 menit sejak flip 06:50 WIB (lahir MENUNGGU 06:48 WIB). TP 60,66–61,11 tidak pernah tersentuh (high maks. sejak flip 60,18, 0,48 di bawah TP). ALASAN: struktur sudah berbalik bearish sebelum SL tersentuh — zona entry rusak sejak close 06:45 (59,67 < tepi bawah zona 59,76); harga menempel SL berjam-jam (low terendah sejak flip 59,62, margin 0,02) sebelum akhirnya menyapu SL pada candle 5m 09:15 (low 59,55); BOS bearish 09:00 (close 59,64 menembus low 08:45 59,79, −0,25%) lalu 09:15 menembus low 09:00. PELAJARAN: pola yang sama dengan #62 — flip MENUNGGU → BERJALAN otomatis (sentuhan tengah zona di 5m) tanpa cek ulang struktur; harga yang menempel SL berjam-jam dengan low makin rendah adalah tanda kelemahan, bukan penahanan kuat; pembalikan 09:00–09:15 bersifat pasar-wide (keenam pair kripto close 09:15 di bawah low 09:00) — sinyal Long melawan arus sesi. Per aturan, sinyal BERJALAN tetap dibiarkan sampai TP/SL (exit dini dinonaktifkan 8 Des 2026) — tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode.",
       "created": "9 Des 2026, 06:48 WIB"
     },
     {
