@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-09 19:30 WIB",
+  "generated_at_wib": "2026-12-09 19:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -16,8 +16,8 @@
     "hit_sl": 20,
     "invalid": 19,
     "exit_dini": 10,
-    "running": 0,
-    "waiting": 1,
+    "running": 1,
+    "waiting": 0,
     "winrate": 47.4,
     "total_reward_pct": 38.22,
     "total_lose_pct": 16.18,
@@ -55,45 +55,45 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 48836.3,
-      "change_24h_pct": 2.2,
-      "high_24h": 49271.7,
+      "last": 49272.2,
+      "change_24h_pct": 3.3,
+      "high_24h": 49494.0,
       "low_24h": 46176.6
     },
     "ETHUSDT.P": {
-      "last": 1451.0,
-      "change_24h_pct": -0.25,
-      "high_24h": 1463.6,
+      "last": 1461.8,
+      "change_24h_pct": 0.67,
+      "high_24h": 1469.44,
       "low_24h": 1401.61
     },
     "BNBUSDT.P": {
-      "last": 451.65,
-      "change_24h_pct": 0.63,
-      "high_24h": 454.95,
+      "last": 453.9,
+      "change_24h_pct": 1.35,
+      "high_24h": 455.31,
       "low_24h": 436.5
     },
     "SOLUSDT.P": {
-      "last": 61.06,
-      "change_24h_pct": 1.19,
-      "high_24h": 61.22,
+      "last": 61.67,
+      "change_24h_pct": 2.68,
+      "high_24h": 61.8,
       "low_24h": 58.53
     },
     "XAUUSDT.P": {
-      "last": 3774.0,
-      "change_24h_pct": -0.01,
+      "last": 3778.9,
+      "change_24h_pct": 0.17,
       "high_24h": 3804.9,
       "low_24h": 3738.6
     },
     "LINKUSDT.P": {
-      "last": 7.34,
-      "change_24h_pct": -2.64,
-      "high_24h": 7.551,
+      "last": 7.399,
+      "change_24h_pct": -1.61,
+      "high_24h": 7.524,
       "low_24h": 7.104
     },
     "HYPEUSDT.P": {
-      "last": 61.994,
-      "change_24h_pct": 3.83,
-      "high_24h": 62.071,
+      "last": 62.552,
+      "change_24h_pct": 5.3,
+      "high_24h": 62.949,
       "low_24h": 57.675
     }
   },
@@ -118,7 +118,7 @@
       "risk_pct": 0.34,
       "reward_pct": 0.86,
       "ratio": "1:2,53",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "9 Des 2026, 19:20 WIB"
     },
