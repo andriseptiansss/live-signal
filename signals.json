@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-09 09:10 WIB",
+  "generated_at_wib": "2026-12-09 09:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -13,15 +13,15 @@
   "stats": {
     "total": 63,
     "hit_tp": 17,
-    "hit_sl": 17,
+    "hit_sl": 18,
     "invalid": 18,
     "exit_dini": 10,
-    "running": 1,
+    "running": 0,
     "waiting": 0,
-    "winrate": 50.0,
+    "winrate": 48.6,
     "total_reward_pct": 37.36,
-    "total_lose_pct": 14.31,
-    "net_reward_pct": 23.05
+    "total_lose_pct": 14.88,
+    "net_reward_pct": 22.48
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47551.0,
-      "change_24h_pct": 0.74,
+      "last": 47391.5,
+      "change_24h_pct": 0.59,
       "high_24h": 48163.2,
       "low_24h": 46176.6
     },
     "ETHUSDT.P": {
-      "last": 1430.25,
-      "change_24h_pct": -0.63,
+      "last": 1425.21,
+      "change_24h_pct": -0.73,
       "high_24h": 1467.66,
       "low_24h": 1405.04
     },
     "BNBUSDT.P": {
-      "last": 446.57,
-      "change_24h_pct": -0.37,
+      "last": 445.09,
+      "change_24h_pct": -0.6,
       "high_24h": 453.99,
       "low_24h": 436.5
     },
     "SOLUSDT.P": {
-      "last": 59.8,
-      "change_24h_pct": 0.54,
+      "last": 59.57,
+      "change_24h_pct": 0.4,
       "high_24h": 61.11,
       "low_24h": 58.53
     },
     "XAUUSDT.P": {
-      "last": 3749.9,
-      "change_24h_pct": -1.09,
+      "last": 3752.6,
+      "change_24h_pct": -0.86,
       "high_24h": 3805.9,
       "low_24h": 3742.8
     },
     "LINKUSDT.P": {
-      "last": 7.254,
-      "change_24h_pct": -1.68,
+      "last": 7.232,
+      "change_24h_pct": -1.83,
       "high_24h": 7.585,
       "low_24h": 7.223
     },
     "HYPEUSDT.P": {
-      "last": 59.292,
-      "change_24h_pct": 1.45,
+      "last": 58.96,
+      "change_24h_pct": 0.93,
       "high_24h": 60.486,
       "low_24h": 57.675
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.57,
       "reward_pct": 1.58,
       "ratio": "1:2,78",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 09:15 WIB — candle 5m 09:15 (OKX H 59,67 / L 59,55) menyentuh SL 59,6 (low 59,55, 0,05 di bawah SL). Sinyal hidup BERJALAN ~2 jam 25 menit sejak flip 06:50 WIB (lahir MENUNGGU 06:48 WIB). TP 60,66–61,11 tidak pernah tersentuh (high maks. sejak flip 60,18, 0,48 di bawah TP). ALASAN + PELAJARAN menyusul di cek per jam.",
       "created": "9 Des 2026, 06:48 WIB"
     },
     {
