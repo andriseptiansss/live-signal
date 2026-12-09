@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-09 21:50 WIB",
+  "generated_at_wib": "2026-12-09 22:00 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 50459.0,
-      "change_24h_pct": 7.49,
-      "high_24h": 50471.8,
+      "last": 50610.3,
+      "change_24h_pct": 8.26,
+      "high_24h": 50753.8,
       "low_24h": 46176.6
     },
     "ETHUSDT.P": {
-      "last": 1519.59,
-      "change_24h_pct": 6.71,
-      "high_24h": 1520.75,
+      "last": 1529.24,
+      "change_24h_pct": 7.82,
+      "high_24h": 1533.58,
       "low_24h": 1401.61
     },
     "BNBUSDT.P": {
-      "last": 464.73,
-      "change_24h_pct": 5.01,
-      "high_24h": 464.91,
+      "last": 464.92,
+      "change_24h_pct": 5.87,
+      "high_24h": 466.27,
       "low_24h": 436.5
     },
     "SOLUSDT.P": {
-      "last": 63.04,
-      "change_24h_pct": 6.24,
-      "high_24h": 63.14,
+      "last": 62.92,
+      "change_24h_pct": 6.72,
+      "high_24h": 63.22,
       "low_24h": 58.53
     },
     "XAUUSDT.P": {
-      "last": 3799.1,
-      "change_24h_pct": 0.49,
+      "last": 3798.1,
+      "change_24h_pct": 0.19,
       "high_24h": 3799.9,
       "low_24h": 3738.6
     },
     "LINKUSDT.P": {
-      "last": 7.638,
-      "change_24h_pct": 3.48,
-      "high_24h": 7.641,
+      "last": 7.669,
+      "change_24h_pct": 4.65,
+      "high_24h": 7.692,
       "low_24h": 7.104
     },
     "HYPEUSDT.P": {
-      "last": 64.215,
-      "change_24h_pct": 8.98,
+      "last": 64.141,
+      "change_24h_pct": 9.33,
       "high_24h": 64.991,
       "low_24h": 57.675
     }
@@ -119,7 +119,7 @@
       "reward_pct": 0.86,
       "ratio": "1:2,53",
       "status": "HIT SL",
-      "note": "HIT SL 21:30 WIB — candle 5m 21:30 (OKX H 3.797,9 / L 3.787,5) menyentuh SL 3.792,79 (high 3.797,9, 5,11 di atas SL). Sinyal hidup BERJALAN ~2 jam sejak flip 19:30 WIB (lahir MENUNGGU 19:20 WIB). TP 3.738,6–3.756,7 tidak pernah tersentuh (low terendah sejak flip 3.774,0, 17,3 di atas tepi atas TP). Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 21:30 WIB — candle 5m 21:30 (OKX H 3.797,9 / L 3.787,5) menyentuh SL 3.792,79 (high 3.797,9, 5,11 di atas SL). Sinyal hidup BERJALAN ~2 jam sejak flip 19:30 WIB (lahir MENUNGGU 19:20 WIB). TP 3.738,6–3.756,7 tidak pernah tersentuh (low terendah sejak flip 3.774,0, 17,3 di atas tepi atas TP). TERKONFIRMASI Binance (candle 5m 21:30 O 3.788,80 / H 3.799,05 / L 3.788,80 / C 3.795,58 — high 6,26 di atas SL; OKX H 3.797,9, selisih feed 1,15; candle tutup di atas SL di kedua feed, bukan wick sesaat; Binance lanjut ke 3.799,96 / 24h high 3.800,86 pada 21:50). ALASAN: tesis Short mati perlahan sebelum SL tersentuh — harga tidak pernah bergerak ke arah TP setelah flip (low terendah sejak flip 3.774,0 pada candle flip 19:30, hanya 6,0 di bawah entry dan 17,3 di atas tepi atas TP); close 15m menembus ke atas entryHigh 3.782,3 lima kali (candle 20:00, 20:30, 20:45, 21:00, 21:15 — OKX; Binance mengonfirmasi pola yang sama: 5 dari 6 close 20:15–21:30 di atas zona, hanya tutup 20:30 di bawah, 3.780,76) — pembeli menyerap setiap pullback, zona supply berubah jadi support. BOS bearish pembentuk tesis MARGINAL — displacement tepat 0,05% (close OKX 19:00 3.775,8 vs HL 17:30 3.777,7, −1,9), tepat di ambang minimum, dan terbentuk melawan BOS bullish XAU 15:45 di hari yang sama serta melawan filter pasar yang berubah jadi RALLY (5 dari 6 pair di atas PDH pada 21:30). Candle pembunuh 21:30 adalah candle bullish kuat yang bertepatan dengan pembukaan sesi AS (09:30 New York) dan BOS bullish 15m serentak di BTC/ETH/BNB/SOL/LINK pada candle yang sama (detektor 21:46) — dorongan risk-on pasar-wide, bukan pergerakan XAU sendiri. SL sudah benar tempatnya (di atas swing LH 17:45 3.789,0 + buffer 0,1%, aturan 11) — bukan kesalahan penempatan SL; close 15m 21:30 (Binance 3.788,79) bahkan masih 0,21 di bawah LH itu saat SL tersentuh, jadi belum ada BOS bullish XAU — baru close 15m berikutnya (tutup 21:45, Binance 3.790,05) menembus LH, setelah sinyal selesai. PELAJARAN: BOS marginal (tepat di ambang 0,05%) melawan tren intraday + melawan filter pasar = setup lemah — pola yang sama dengan #64/#67 (BOS melawan BOS berlawanan arah di hari yang sama); lima close 15m di atas zona entry adalah peringatan tesis sudah rusak jauh sebelum SL tersentuh. Per aturan, sinyal BERJALAN tetap dibiarkan sampai TP/SL (exit dini dinonaktifkan 8 Des 2026) — tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode.",
       "created": "9 Des 2026, 19:20 WIB"
     },
     {
