@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-10 04:10 WIB",
+  "generated_at_wib": "2026-12-10 04:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 74,
     "hit_tp": 18,
     "hit_sl": 21,
-    "invalid": 21,
+    "invalid": 22,
     "exit_dini": 10,
     "running": 2,
-    "waiting": 2,
+    "waiting": 1,
     "winrate": 46.2,
     "total_reward_pct": 38.22,
     "total_lose_pct": 16.52,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 50270.2,
-      "change_24h_pct": 5.97,
+      "last": 50184.1,
+      "change_24h_pct": 5.63,
       "high_24h": 51126.6,
       "low_24h": 46800.0
     },
     "ETHUSDT.P": {
-      "last": 1510.97,
-      "change_24h_pct": 5.46,
+      "last": 1508.89,
+      "change_24h_pct": 5.28,
       "high_24h": 1541.53,
       "low_24h": 1401.61
     },
     "BNBUSDT.P": {
-      "last": 456.53,
-      "change_24h_pct": 2.25,
+      "last": 455.86,
+      "change_24h_pct": 1.96,
       "high_24h": 466.74,
       "low_24h": 439.95
     },
     "SOLUSDT.P": {
-      "last": 62.1,
-      "change_24h_pct": 3.69,
+      "last": 61.98,
+      "change_24h_pct": 3.32,
       "high_24h": 63.22,
       "low_24h": 58.84
     },
     "XAUUSDT.P": {
-      "last": 3837.8,
-      "change_24h_pct": 1.98,
+      "last": 3834.6,
+      "change_24h_pct": 1.94,
       "high_24h": 3856.9,
       "low_24h": 3721.4
     },
     "LINKUSDT.P": {
-      "last": 7.455,
-      "change_24h_pct": 1.57,
+      "last": 7.449,
+      "change_24h_pct": 1.5,
       "high_24h": 7.692,
       "low_24h": 7.104
     },
     "HYPEUSDT.P": {
-      "last": 62.961,
-      "change_24h_pct": 5.83,
+      "last": 62.91,
+      "change_24h_pct": 5.75,
       "high_24h": 64.991,
       "low_24h": 58.338
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.6,
       "reward_pct": 7.64,
       "ratio": "1:12,75",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 04:09 WIB — BOS bullish candle 03:45 close 62,964 menembus LH 03:00 62,848 (displacement +0,18%, fresh) sebelum flip; tesis entry batal. Bukan HIT TP/SL dan tidak dihitung dalam winrate.",
       "created": "10 Des 2026, 02:37 WIB"
     },
     {
