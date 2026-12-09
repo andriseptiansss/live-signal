@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-09 17:40 WIB",
+  "generated_at_wib": "2026-12-09 17:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 48768.6,
-      "change_24h_pct": 2.73,
+      "last": 48575.1,
+      "change_24h_pct": 2.52,
       "high_24h": 49271.7,
       "low_24h": 46176.6
     },
     "ETHUSDT.P": {
-      "last": 1448.7,
-      "change_24h_pct": 0.35,
+      "last": 1444.68,
+      "change_24h_pct": 0.07,
       "high_24h": 1467.66,
       "low_24h": 1401.61
     },
     "BNBUSDT.P": {
-      "last": 450.46,
-      "change_24h_pct": 0.41,
+      "last": 449.46,
+      "change_24h_pct": 0.46,
       "high_24h": 454.95,
       "low_24h": 436.5
     },
     "SOLUSDT.P": {
-      "last": 60.52,
-      "change_24h_pct": 1.24,
+      "last": 60.42,
+      "change_24h_pct": 1.09,
       "high_24h": 61.22,
       "low_24h": 58.53
     },
     "XAUUSDT.P": {
-      "last": 3784.6,
-      "change_24h_pct": 0.05,
+      "last": 3787.0,
+      "change_24h_pct": 0.19,
       "high_24h": 3804.9,
       "low_24h": 3738.6
     },
     "LINKUSDT.P": {
-      "last": 7.328,
-      "change_24h_pct": -1.99,
+      "last": 7.314,
+      "change_24h_pct": -1.93,
       "high_24h": 7.585,
       "low_24h": 7.104
     },
     "HYPEUSDT.P": {
-      "last": 60.729,
-      "change_24h_pct": 2.09,
+      "last": 60.946,
+      "change_24h_pct": 2.54,
       "high_24h": 61.548,
       "low_24h": 57.675
     }
@@ -119,7 +119,7 @@
       "reward_pct": 1.68,
       "ratio": "1:2,11",
       "status": "HIT SL",
-      "note": "HIT SL 17:20 WIB — candle 5m 17:20 (OKX H 454,95 / L 449,43) menyentuh SL 452,17 (high 454,95, 2,78 di atas SL). Sinyal hidup BERJALAN ~20 menit sejak flip 17:00 WIB (lahir MENUNGGU 16:49 WIB). TP 439,95–442,21 tidak pernah tersentuh (low terendah sejak flip 447,58, 5,37 di atas tepi atas TP). Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 17:20 WIB — candle 5m 17:20 (OKX H 454,95 / L 449,43) menyentuh SL 452,17 (high 454,95, 2,78 di atas SL). Sinyal hidup BERJALAN ~20 menit sejak flip 17:00 WIB (lahir MENUNGGU 16:49 WIB). TP 439,95–442,21 tidak pernah tersentuh (low terendah sejak flip 447,58, 5,37 di atas tepi atas TP). TERKONFIRMASI Binance (candle 5m 17:20 O 449,87 / H 455,45 / L 449,87 / C 452,26 — high 3,28 di atas SL; OKX 454,95, selisih feed 0,50; low terendah sejak flip di Binance 448,06, 5,85 di atas tepi atas TP — kesimpulan sama, tidak ada sengketa). ALASAN: BOS bearish 16:30 terbentuk melawan struktur bullish intraday yang sama — BNB sudah membentuk BOS bullish 14:00 (close 449,5 menembus HH 13:15 447,03), jadi displacement bearish 16:30 (−0,098%, tipis di atas ambang 0,05%) adalah break melawan tren hari itu; harga tidak pernah bergerak ke arah TP setelah flip (low terendah sejak flip 447,58 OKX / 448,06 Binance, hanya ~1 di bawah tengah zona) lalu berbalik keras menyapu SL; pembalikan ini pasar-wide — BTC/ETH/LINK serentak membentuk BOS bullish 17:15. SL sudah benar tempatnya (di atas swing LH 15:30 451,72 + buffer 0,1%, aturan 11) — bukan kesalahan penempatan SL. PELAJARAN: BOS yang terbentuk melawan BOS berlawanan arah di hari yang sama adalah setup yang lebih lemah — displacement tipis melawan tren intraday; bila pasar serentak berbalik, Short melawan arus tidak punya ruang. Per aturan, sinyal BERJALAN tetap dibiarkan sampai TP/SL (exit dini dinonaktifkan 8 Des 2026) — tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode.",
       "created": "9 Des 2026, 16:49 WIB"
     },
     {
