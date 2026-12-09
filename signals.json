@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-09 06:50 WIB",
+  "generated_at_wib": "2026-12-09 07:00 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -16,8 +16,8 @@
     "hit_sl": 16,
     "invalid": 18,
     "exit_dini": 10,
-    "running": 1,
-    "waiting": 1,
+    "running": 2,
+    "waiting": 0,
     "winrate": 51.5,
     "total_reward_pct": 37.36,
     "total_lose_pct": 13.42,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47270.5,
-      "change_24h_pct": -0.57,
+      "last": 47329.9,
+      "change_24h_pct": -0.19,
       "high_24h": 48163.2,
       "low_24h": 46176.6
     },
     "ETHUSDT.P": {
-      "last": 1427.75,
-      "change_24h_pct": -1.41,
+      "last": 1428.94,
+      "change_24h_pct": -0.85,
       "high_24h": 1467.66,
       "low_24h": 1405.04
     },
     "BNBUSDT.P": {
-      "last": 446.3,
-      "change_24h_pct": -0.97,
+      "last": 446.32,
+      "change_24h_pct": -0.75,
       "high_24h": 453.99,
       "low_24h": 436.5
     },
     "SOLUSDT.P": {
-      "last": 59.68,
-      "change_24h_pct": 0.66,
+      "last": 59.69,
+      "change_24h_pct": 1.15,
       "high_24h": 61.11,
       "low_24h": 58.53
     },
     "XAUUSDT.P": {
-      "last": 3759.5,
-      "change_24h_pct": -0.56,
+      "last": 3758.1,
+      "change_24h_pct": -0.67,
       "high_24h": 3805.9,
       "low_24h": 3755.8
     },
     "LINKUSDT.P": {
-      "last": 7.269,
-      "change_24h_pct": -2.06,
+      "last": 7.257,
+      "change_24h_pct": -2.01,
       "high_24h": 7.585,
-      "low_24h": 7.255
+      "low_24h": 7.254
     },
     "HYPEUSDT.P": {
-      "last": 59.455,
-      "change_24h_pct": 2.99,
+      "last": 59.334,
+      "change_24h_pct": 2.84,
       "high_24h": 60.486,
       "low_24h": 57.356
     }
@@ -118,7 +118,7 @@
       "risk_pct": 0.57,
       "reward_pct": 1.58,
       "ratio": "1:2,78",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "9 Des 2026, 06:48 WIB"
     },
