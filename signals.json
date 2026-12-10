@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-10 22:10 WIB",
+  "generated_at_wib": "2026-12-10 22:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -12,16 +12,16 @@
   ],
   "stats": {
     "total": 79,
-    "hit_tp": 18,
-    "hit_sl": 22,
+    "hit_tp": 19,
+    "hit_sl": 23,
     "invalid": 26,
     "exit_dini": 10,
-    "running": 3,
+    "running": 1,
     "waiting": 0,
-    "winrate": 45.0,
-    "total_reward_pct": 38.22,
-    "total_lose_pct": 17.76,
-    "net_reward_pct": 20.46
+    "winrate": 45.2,
+    "total_reward_pct": 43.47,
+    "total_lose_pct": 20.17,
+    "net_reward_pct": 23.3
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47637.6,
-      "change_24h_pct": -5.72,
+      "last": 47711.2,
+      "change_24h_pct": -5.56,
       "high_24h": 51126.6,
       "low_24h": 47300.9
     },
     "ETHUSDT.P": {
-      "last": 1454.55,
-      "change_24h_pct": -4.76,
+      "last": 1459.02,
+      "change_24h_pct": -4.3,
       "high_24h": 1541.53,
       "low_24h": 1445.08
     },
     "BNBUSDT.P": {
-      "last": 444.44,
-      "change_24h_pct": -4.08,
+      "last": 444.42,
+      "change_24h_pct": -4.17,
       "high_24h": 466.74,
       "low_24h": 442.22
     },
     "SOLUSDT.P": {
-      "last": 59.45,
-      "change_24h_pct": -5.38,
+      "last": 59.44,
+      "change_24h_pct": -4.88,
       "high_24h": 62.89,
       "low_24h": 59.08
     },
     "XAUUSDT.P": {
-      "last": 3758.1,
-      "change_24h_pct": -1.39,
+      "last": 3759.2,
+      "change_24h_pct": -1.38,
       "high_24h": 3856.9,
       "low_24h": 3721.4
     },
     "LINKUSDT.P": {
-      "last": 7.264,
-      "change_24h_pct": -4.86,
+      "last": 7.296,
+      "change_24h_pct": -4.14,
       "high_24h": 7.654,
       "low_24h": 7.231
     },
     "HYPEUSDT.P": {
-      "last": 63.102,
-      "change_24h_pct": -1.43,
+      "last": 62.733,
+      "change_24h_pct": -1.66,
       "high_24h": 64.8,
       "low_24h": 61.403
     }
@@ -190,8 +190,8 @@
       "risk_pct": 2.41,
       "reward_pct": 2.61,
       "ratio": "1:1,08",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 22:00 WIB — candle 5m 22:00 (OKX H 7,329 / L 7,268) menyentuh SL 7,27 (low 7,268, 0,002 di bawah SL). Sinyal hidup BERJALAN ~17 jam 5 menit sejak flip 04:55 WIB (lahir MENUNGGU 04:50 WIB). TP 7,60–7,69 tidak pernah tersentuh selama BERJALAN (room mengunci HIT SL). ALASAN: tesis Long tidak pernah bergerak ke arah TP setelah flip — high tertinggi pasca-flip 7,459 hanya pada candle flip 04:50, setelah itu harga terjebak 7,33–7,46 dan sebagian besar waktu di bawah tengah zona 7,45; BOS bearish 21:15 (close 7,347 menembus swing low fraktal 20:30 7,359, −0,16%, fresh, terkonfirmasi Binance) adalah pembalikan struktur berlawanan arah sinyal yang sudah dicatat sebagai peringatan di cek 21:00; close 21:45 kembali di bawah 7,359 (7,324); aksi jual pasar-wide setelah 22:00 (BTC low 5m 47.300,9, SOL jatuh ke TP #72, XAU ke 3.752,7) menyapu SL 7,27 pada candle 5m 22:00 (low OKX 7,268, hanya 0,002 di bawah SL; Binance low 7,235 — kedua bursa mengonfirmasi sentuhan); TP 7,60–7,69 tidak pernah tersentuh selama BERJALAN. PELAJARAN: (1) BOS berlawanan 21:15 adalah peringatan yang tepat — 45 menit kemudian SL tersentuh; dengan exit dini dinonaktifkan (8 Des 2026) tidak ada tindakan yang bisa diambil saat itu, sinyal dibiarkan sampai TP/SL sesuai perintah — pelajaran ini untuk evaluasi metode, bukan kesalahan eksekusi; (2) Long yang tidak pernah bergerak ke arah TP setelah flip + harga bertahan di bawah tengah zona adalah tesis melemah, sama seperti #70; (3) SL sudah benar tempatnya (di bawah swing HL 03:15 7,277 + buffer 0,1%, aturan 11) — kekalahan datang dari pembalikan struktur + aksi jual pasar-wide, bukan penempatan SL; (4) sentuhan SL hanya 0,002 di bawah (sapuan wick satu candle, close 5m 22:00 kembali di atas SL 7,278) tapi kedua bursa mengonfirmasi sentuhan dan harga lanjut ke 7,232 pada candle 22:05 — HIT SL sah, bukan sengketa; (5) penurunan pasar-wide setelah 22:00 menutup dua sinyal sekaligus (#72 HIT TP, #76 HIT SL) — korelasi antar-pair saat aksi jual tajam.",
       "created": "10 Des 2026, 04:50 WIB"
     },
     {
@@ -286,7 +286,7 @@
       "risk_pct": 1.09,
       "reward_pct": 5.25,
       "ratio": "1:4,82",
-      "status": "BERJALAN",
+      "status": "HIT TP",
       "note": "",
       "created": "10 Des 2026, 02:37 WIB"
     },
