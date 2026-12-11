@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-11 21:40 WIB",
+  "generated_at_wib": "2026-12-11 21:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,46 +55,46 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46054.2,
-      "change_24h_pct": -4.45,
-      "high_24h": 48297.8,
-      "low_24h": 45920.0
+      "last": 45972.2,
+      "change_24h_pct": -4.52,
+      "high_24h": 48292.7,
+      "low_24h": 45821.6
     },
     "ETHUSDT.P": {
-      "last": 1422.84,
-      "change_24h_pct": -3.39,
+      "last": 1423.3,
+      "change_24h_pct": -3.2,
       "high_24h": 1478.75,
-      "low_24h": 1419.01
+      "low_24h": 1417.64
     },
     "BNBUSDT.P": {
-      "last": 435.96,
-      "change_24h_pct": -2.96,
-      "high_24h": 449.66,
-      "low_24h": 435.37
+      "last": 436.32,
+      "change_24h_pct": -2.76,
+      "high_24h": 449.54,
+      "low_24h": 434.76
     },
     "SOLUSDT.P": {
-      "last": 56.27,
-      "change_24h_pct": -6.78,
-      "high_24h": 60.42,
-      "low_24h": 56.18
+      "last": 56.32,
+      "change_24h_pct": -6.34,
+      "high_24h": 60.31,
+      "low_24h": 56.13
     },
     "XAUUSDT.P": {
-      "last": 3722.3,
-      "change_24h_pct": -1.49,
+      "last": 3708.4,
+      "change_24h_pct": -1.91,
       "high_24h": 3786.0,
       "low_24h": 3644.9
     },
     "LINKUSDT.P": {
-      "last": 6.959,
-      "change_24h_pct": -5.65,
-      "high_24h": 7.385,
-      "low_24h": 6.943
+      "last": 6.948,
+      "change_24h_pct": -5.53,
+      "high_24h": 7.377,
+      "low_24h": 6.924
     },
     "HYPEUSDT.P": {
-      "last": 57.712,
-      "change_24h_pct": -9.34,
+      "last": 57.942,
+      "change_24h_pct": -9.17,
       "high_24h": 64.066,
-      "low_24h": 57.581
+      "low_24h": 57.523
     }
   },
   "signals": [
@@ -239,7 +239,7 @@
       "reward_pct": 2.5,
       "ratio": "1:2,62",
       "status": "HIT SL",
-      "note": "HIT SL 21:30 WIB — harga menyentuh zona SL pada candle 5m 11 Des 21:30 WIB (high 56,92, low 56,55, SL 56,56). Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 21:30 WIB — harga menyentuh zona SL pada candle 5m 11 Des 21:30 WIB (high 56,92, low 56,55, SL 56,56 — sweep tipis hanya 0,01 di bawah SL, harga 21:43 sudah kembali 56,82). Alasan: Long lahir 17:19 / flip 17:35 dari BOS bullish 17:00, tapi harga tidak pernah lanjut ke TP 58,37–58,71 dan bertahan di bawah PDL 57,61; struktur berbalik BOS bearish 21:15 (close 56,82 menembus HL 19:45 57,06) seiring pasar kripto masuk DUMP (BTC/SOL/LINK/HYPE di bawah PDL, 4/6), lalu candle 21:30 menyapu SL. Pelajaran: pola sama dengan #82 HYPE Long malam ini — Long sore yang gagal merebut PDL rawan dibalik saat filter pasar berubah dump; BOS bearish 21:15 sudah mengonfirmasi pembalikan 15 menit sebelum SL tersentuh, tapi exit dini sedang dinonaktifkan (perintah 8 Des), jadi sinyal memang dibiarkan sampai SL; catat sebagai data counterfactual exit dini, bukan alasan mengubah metode tanpa perintah.",
       "created": "11 Des 2026, 17:19 WIB"
     },
     {
