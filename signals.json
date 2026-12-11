@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-11 20:30 WIB",
+  "generated_at_wib": "2026-12-11 20:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -16,8 +16,8 @@
     "hit_sl": 23,
     "invalid": 28,
     "exit_dini": 10,
-    "running": 3,
-    "waiting": 2,
+    "running": 4,
+    "waiting": 1,
     "winrate": 47.7,
     "total_reward_pct": 51.3,
     "total_lose_pct": 20.17,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46808.8,
-      "change_24h_pct": -2.69,
+      "last": 46702.8,
+      "change_24h_pct": -2.77,
       "high_24h": 48677.9,
       "low_24h": 46156.4
     },
     "ETHUSDT.P": {
-      "last": 1452.22,
-      "change_24h_pct": -0.93,
+      "last": 1448.66,
+      "change_24h_pct": -1.43,
       "high_24h": 1483.37,
       "low_24h": 1428.19
     },
     "BNBUSDT.P": {
-      "last": 442.4,
-      "change_24h_pct": -1.12,
+      "last": 442.38,
+      "change_24h_pct": -1.23,
       "high_24h": 451.86,
       "low_24h": 435.91
     },
     "SOLUSDT.P": {
-      "last": 57.51,
-      "change_24h_pct": -3.93,
+      "last": 57.24,
+      "change_24h_pct": -4.76,
       "high_24h": 60.66,
       "low_24h": 56.52
     },
     "XAUUSDT.P": {
-      "last": 3736.0,
-      "change_24h_pct": -1.69,
-      "high_24h": 3800.4,
+      "last": 3727.6,
+      "change_24h_pct": -1.81,
+      "high_24h": 3799.0,
       "low_24h": 3644.9
     },
     "LINKUSDT.P": {
-      "last": 7.082,
-      "change_24h_pct": -4.06,
-      "high_24h": 7.43,
+      "last": 7.063,
+      "change_24h_pct": -4.8,
+      "high_24h": 7.429,
       "low_24h": 6.963
     },
     "HYPEUSDT.P": {
-      "last": 59.133,
-      "change_24h_pct": -6.88,
+      "last": 58.964,
+      "change_24h_pct": -7.58,
       "high_24h": 64.104,
       "low_24h": 58.455
     }
@@ -142,7 +142,7 @@
       "risk_pct": 0.33,
       "reward_pct": 2.3,
       "ratio": "1:6,92",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "11 Des 2026, 19:48 WIB"
     },
