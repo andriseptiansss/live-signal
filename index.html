@@ -132,7 +132,7 @@
       <span class="lev-x" id="levX">100×</span>
     </div>
     <div class="lev-presets" id="levPresets"></div>
-    <div class="lev-note">ROI sinyal yang sedang berjalan mengikuti leverage ini — kecuali XAU yang menampilkan pips (1 pip = 0,01). Hanya tampilan di perangkatmu — tidak mengubah data sinyal.</div>
+    <div class="lev-note">ROI sinyal yang sedang berjalan mengikuti leverage ini — kecuali XAU yang menampilkan pips (selisih harga $1 = 10 pips). Hanya tampilan di perangkatmu — tidak mengubah data sinyal.</div>
   </div>
   <div id="signals"></div>
 
@@ -443,9 +443,9 @@ function roiPct(s) {
   return move * 100 * lev;
 }
 
-// Pips XAU — keputusan Bang Andri 29 Nov 2026 ~03:47 WIB: 1 pip = 0,01 (standar forex, $1 = 100 pips).
+// Pips XAU — diperbarui Bang Andri 11 Des 2026 ~22:29 WIB: selisih harga $1 = 10 pips (1 pip = 0,10).
 // Hanya untuk sinyal XAU yang BERJALAN; pair lain tetap ROI %. Pips tidak pakai leverage.
-const XAU_PIP = 0.01;
+const XAU_PIP = 0.1;
 function pipsXau(s) {
   if (s.status !== 'BERJALAN' || s.pair !== 'XAUUSDT.P') return null;
   const last = (s.pair === pair && ticker) ? ticker.last
