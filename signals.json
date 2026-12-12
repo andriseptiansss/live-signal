@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-13 06:00 WIB",
+  "generated_at_wib": "2026-12-13 06:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -13,15 +13,15 @@
   "stats": {
     "total": 102,
     "hit_tp": 22,
-    "hit_sl": 30,
+    "hit_sl": 31,
     "invalid": 36,
     "exit_dini": 10,
-    "running": 2,
-    "waiting": 2,
-    "winrate": 42.3,
+    "running": 3,
+    "waiting": 0,
+    "winrate": 41.5,
     "total_reward_pct": 52.8,
-    "total_lose_pct": 24.36,
-    "net_reward_pct": 28.44
+    "total_lose_pct": 24.52,
+    "net_reward_pct": 28.28
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47989.7,
-      "change_24h_pct": 2.57,
+      "last": 47765.5,
+      "change_24h_pct": 2.02,
       "high_24h": 48287.9,
-      "low_24h": 46714.1
+      "low_24h": 46814.2
     },
     "ETHUSDT.P": {
-      "last": 1467.88,
-      "change_24h_pct": 1.59,
+      "last": 1460.93,
+      "change_24h_pct": 1.07,
       "high_24h": 1479.0,
-      "low_24h": 1442.05
+      "low_24h": 1444.11
     },
     "BNBUSDT.P": {
-      "last": 451.73,
-      "change_24h_pct": 1.74,
+      "last": 450.29,
+      "change_24h_pct": 1.34,
       "high_24h": 453.36,
-      "low_24h": 443.27
+      "low_24h": 444.04
     },
     "SOLUSDT.P": {
-      "last": 57.6,
-      "change_24h_pct": 0.81,
+      "last": 57.32,
+      "change_24h_pct": 0.19,
       "high_24h": 58.33,
-      "low_24h": 56.99
+      "low_24h": 57.08
     },
     "XAUUSDT.P": {
-      "last": 3734.7,
-      "change_24h_pct": 0.09,
+      "last": 3733.9,
+      "change_24h_pct": 0.1,
       "high_24h": 3734.9,
       "low_24h": 3727.4
     },
     "LINKUSDT.P": {
-      "last": 7.166,
-      "change_24h_pct": -0.38,
+      "last": 7.137,
+      "change_24h_pct": -0.93,
       "high_24h": 7.29,
       "low_24h": 7.101
     },
     "HYPEUSDT.P": {
-      "last": 59.836,
-      "change_24h_pct": -0.24,
+      "last": 59.701,
+      "change_24h_pct": -1.02,
       "high_24h": 60.616,
       "low_24h": 59.077
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.16,
       "reward_pct": 1.31,
       "ratio": "1:8,11",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 06:00 WIB — candle 5m 06:00 (high 57,62, low 57,24) menyentuh SL 57,37; flip BERJALAN pada candle yang sama, enteredPrice tengah zona 57,47 (room 57,465). Terkonfirmasi Binance (TradingView m15 candle 06:00 berjalan low 57,36, live 57,32 — di bawah SL 57,37). Alasan: pullback turun serentak pasar pada candle 06:00 menembus OB demand 57,39–57,54 dan HL 03:30 57,43 sekaligus, tanpa rejection di zona. Pelajaran: zona sangat sempit (lebar 0,15) + SL hanya 0,10 di bawah tengah zona (Risk 0,16%) membuat Rasio 1 : 8,11 terlihat besar padahal SL mudah tersapu pullback normal — rasio tinggi dari risk yang terlalu tipis bukan kualitas setup.",
       "created": "13 Des 2026, 04:49 WIB"
     },
     {
@@ -142,7 +142,7 @@
       "risk_pct": 0.24,
       "reward_pct": 0.83,
       "ratio": "1:3,52",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "13 Des 2026, 04:49 WIB"
     },
