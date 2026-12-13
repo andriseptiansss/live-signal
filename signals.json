@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-13 07:10 WIB",
+  "generated_at_wib": "2026-12-13 07:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -13,86 +13,86 @@
   "stats": {
     "total": 102,
     "hit_tp": 22,
-    "hit_sl": 32,
+    "hit_sl": 33,
     "invalid": 36,
     "exit_dini": 10,
-    "running": 2,
+    "running": 1,
     "waiting": 0,
-    "winrate": 40.7,
+    "winrate": 40.0,
     "total_reward_pct": 52.8,
-    "total_lose_pct": 24.76,
-    "net_reward_pct": 28.04
+    "total_lose_pct": 25.52,
+    "net_reward_pct": 27.28
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
-      "pdh": 50402.6,
-      "pdl": 46650.3
+      "pdh": 48287.9,
+      "pdl": 46913.2
     },
     "ETHUSDT.P": {
-      "pdh": 1509.71,
-      "pdl": 1436.21
+      "pdh": 1479.0,
+      "pdl": 1448.63
     },
     "BNBUSDT.P": {
-      "pdh": 457.78,
-      "pdl": 437.09
+      "pdh": 453.36,
+      "pdl": 445.35
     },
     "SOLUSDT.P": {
-      "pdh": 62.38,
-      "pdl": 57.61
+      "pdh": 58.33,
+      "pdl": 56.79
     },
     "XAUUSDT.P": {
-      "pdh": 3840.0,
-      "pdl": 3668.8
+      "pdh": 3734.9,
+      "pdl": 3727.8
     },
     "LINKUSDT.P": {
-      "pdh": 7.562,
-      "pdl": 7.155
+      "pdh": 7.29,
+      "pdl": 7.094
     },
     "HYPEUSDT.P": {
-      "pdh": 64.7,
-      "pdl": 60.016
+      "pdh": 60.616,
+      "pdl": 59.077
     }
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47589.3,
-      "change_24h_pct": 0.97,
+      "last": 47780.0,
+      "change_24h_pct": 1.22,
       "high_24h": 48287.9,
-      "low_24h": 47053.9
+      "low_24h": 47116.8
     },
     "ETHUSDT.P": {
-      "last": 1458.45,
-      "change_24h_pct": 0.47,
+      "last": 1463.64,
+      "change_24h_pct": 0.8,
       "high_24h": 1479.0,
-      "low_24h": 1449.65
+      "low_24h": 1450.28
     },
     "BNBUSDT.P": {
-      "last": 450.01,
-      "change_24h_pct": 0.78,
+      "last": 451.2,
+      "change_24h_pct": 0.97,
       "high_24h": 453.36,
-      "low_24h": 445.84
+      "low_24h": 446.13
     },
     "SOLUSDT.P": {
-      "last": 57.12,
-      "change_24h_pct": -0.38,
+      "last": 57.46,
+      "change_24h_pct": -0.03,
       "high_24h": 58.33,
       "low_24h": 56.79
     },
     "XAUUSDT.P": {
-      "last": 3730.7,
-      "change_24h_pct": 0.01,
+      "last": 3731.6,
+      "change_24h_pct": 0.06,
       "high_24h": 3734.9,
       "low_24h": 3727.8
     },
     "LINKUSDT.P": {
-      "last": 7.126,
-      "change_24h_pct": -1.41,
+      "last": 7.163,
+      "change_24h_pct": -0.95,
       "high_24h": 7.29,
       "low_24h": 7.094
     },
     "HYPEUSDT.P": {
-      "last": 59.167,
-      "change_24h_pct": -1.47,
+      "last": 59.631,
+      "change_24h_pct": -0.68,
       "high_24h": 60.616,
       "low_24h": 59.023
     }
@@ -190,8 +190,8 @@
       "risk_pct": 0.76,
       "reward_pct": 1.48,
       "ratio": "1:1,96",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 07:05 WIB — candle 5m Binance low 59,011 menyentuh SL 59,02 (OKX low 59,023, selisih feed 0,012; Binance penentu sengketa TP/SL, room dikunci manual updatesignal statusLock HIT_SL + note). Alasan: BOS bearish candle 06:00 (close OKX 59,26 menembus HL 05:15 59,614) membalik struktur, harga tidak reclaim zona 59,36–59,58 dan terus turun menembus PDL baru 59,077/59,120 sampai SL tersapu di pergantian hari. Pelajaran: Long yang sudah kena BOS berlawanan m15 sebelum pergantian hari rawan tersapu SL di jam sepi Asia — exit dini yang nonaktif membuat sinyal menanggung penuh penurunan itu.",
       "created": "13 Des 2026, 04:19 WIB"
     },
     {
