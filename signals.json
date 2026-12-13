@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-13 19:00 WIB",
+  "generated_at_wib": "2026-12-13 19:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -12,16 +12,16 @@
   ],
   "stats": {
     "total": 107,
-    "hit_tp": 23,
+    "hit_tp": 24,
     "hit_sl": 33,
     "invalid": 38,
     "exit_dini": 10,
-    "running": 2,
+    "running": 1,
     "waiting": 1,
-    "winrate": 41.1,
-    "total_reward_pct": 54.07,
+    "winrate": 42.1,
+    "total_reward_pct": 55.25,
     "total_lose_pct": 25.52,
-    "net_reward_pct": 28.55
+    "net_reward_pct": 29.73
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,26 +55,26 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47602.9,
-      "change_24h_pct": -0.03,
+      "last": 47594.6,
+      "change_24h_pct": -0.11,
       "high_24h": 48733.5,
       "low_24h": 47375.0
     },
     "ETHUSDT.P": {
-      "last": 1472.17,
-      "change_24h_pct": 0.65,
+      "last": 1471.1,
+      "change_24h_pct": 0.49,
       "high_24h": 1497.46,
       "low_24h": 1450.67
     },
     "BNBUSDT.P": {
-      "last": 450.03,
-      "change_24h_pct": 0.14,
+      "last": 449.66,
+      "change_24h_pct": -0.02,
       "high_24h": 459.85,
       "low_24h": 447.53
     },
     "SOLUSDT.P": {
-      "last": 57.35,
-      "change_24h_pct": -1.05,
+      "last": 57.41,
+      "change_24h_pct": -0.86,
       "high_24h": 58.69,
       "low_24h": 56.79
     },
@@ -85,14 +85,14 @@
       "low_24h": 3728.8
     },
     "LINKUSDT.P": {
-      "last": 7.198,
-      "change_24h_pct": -0.15,
+      "last": 7.199,
+      "change_24h_pct": -0.18,
       "high_24h": 7.318,
       "low_24h": 7.094
     },
     "HYPEUSDT.P": {
-      "last": 60.648,
-      "change_24h_pct": 0.9,
+      "last": 60.807,
+      "change_24h_pct": 1.24,
       "high_24h": 62.234,
       "low_24h": 59.023
     }
@@ -166,7 +166,7 @@
       "risk_pct": 0.29,
       "reward_pct": 1.18,
       "ratio": "1:4,02",
-      "status": "BERJALAN",
+      "status": "HIT TP",
       "note": "",
       "created": "13 Des 2026, 16:07 WIB"
     },
