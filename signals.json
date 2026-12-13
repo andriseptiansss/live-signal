@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-14 00:00 WIB",
+  "generated_at_wib": "2026-12-14 00:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47590.6,
-      "change_24h_pct": -0.69,
+      "last": 47642.1,
+      "change_24h_pct": -0.37,
       "high_24h": 48733.5,
       "low_24h": 47375.0
     },
     "ETHUSDT.P": {
-      "last": 1467.49,
-      "change_24h_pct": 0.2,
+      "last": 1469.22,
+      "change_24h_pct": 0.52,
       "high_24h": 1497.46,
       "low_24h": 1450.67
     },
     "BNBUSDT.P": {
-      "last": 448.62,
-      "change_24h_pct": -0.47,
+      "last": 448.89,
+      "change_24h_pct": -0.23,
       "high_24h": 459.85,
       "low_24h": 447.13
     },
     "SOLUSDT.P": {
-      "last": 57.43,
-      "change_24h_pct": -0.67,
+      "last": 57.44,
+      "change_24h_pct": -0.5,
       "high_24h": 58.69,
       "low_24h": 56.79
     },
     "XAUUSDT.P": {
-      "last": 3733.7,
-      "change_24h_pct": 0.01,
+      "last": 3733.8,
+      "change_24h_pct": 0.02,
       "high_24h": 3738.1,
       "low_24h": 3730.2
     },
     "LINKUSDT.P": {
-      "last": 7.198,
-      "change_24h_pct": 0.1,
+      "last": 7.202,
+      "change_24h_pct": 0.24,
       "high_24h": 7.318,
       "low_24h": 7.094
     },
     "HYPEUSDT.P": {
-      "last": 60.954,
-      "change_24h_pct": 2.14,
+      "last": 61.151,
+      "change_24h_pct": 2.67,
       "high_24h": 62.234,
       "low_24h": 59.023
     }
@@ -119,7 +119,7 @@
       "reward_pct": 1.04,
       "ratio": "1:1,08",
       "status": "HIT SL",
-      "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 1.473,0, low 1.462,13) menyentuh SL 1.464,74; alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 1.473,0, low 1.462,13) menyentuh SL 1.464,74; flip BERJALAN 21:30 WIB, enteredPrice tengah zona 1.478,97. Terkonfirmasi Binance (low 5m 23:35 1.462,13, di bawah SL). Alasan: BOS bullish 21:00 (close 1.482,62, hanya 0,84 di atas LH 18:30 1.481,78) tidak punya follow-through ke TP 1.492,25–1.496,34; BOS bearish 23:15 close OKX 1.474,4 menembus HL 21:45 1.476,55 dan penurunan berlanjut menembus SL. Pelajaran: Rasio 1 : 1,08 nyaris di batas minimum 1 dengan Risk 0,96% terbesar di antara tiga Long malam itu — reward tipis untuk risiko paling besar; setup marjinal seperti ini yang pertama gugur saat pasar berbalik.",
       "created": "13 Des 2026, 21:18 WIB"
     },
     {
@@ -143,7 +143,7 @@
       "reward_pct": 1.19,
       "ratio": "1:3,00",
       "status": "HIT SL",
-      "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 7,206, low 7,157) menyentuh SL 7,17; alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 7,206, low 7,157) menyentuh SL 7,17; baru flip BERJALAN 23:25 WIB, enteredPrice tengah zona 7,20 — hanya 10 menit sebelum SL tersentuh. Terkonfirmasi Binance (low 5m 23:35 7,157, di bawah SL). Alasan: flip terjadi saat struktur sudah berbalik — BOS bearish 23:15 close OKX 7,20 menembus LL 22:15 7,21, lalu harga turun menembus zona 7,19–7,21 dan SL 7,17 tanpa rejection. Pelajaran: MENUNGGU yang lama tidak terisi lalu flip di tengah pembalikan adalah entry paling lemah — tengah zona tersentuh bukan karena pullback sehat, tapi karena harga sedang jatuh menembusnya; flip sesudah BOS berlawanan patut dicurigai, bukan dirayakan.",
       "created": "13 Des 2026, 20:48 WIB"
     },
     {
@@ -167,7 +167,7 @@
       "reward_pct": 1.87,
       "ratio": "1:2,90",
       "status": "HIT SL",
-      "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 47.700,1, low 47.407,4) menyentuh SL 47.436,92; alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 47.700,1, low 47.407,4) menyentuh SL 47.436,92; flip BERJALAN 21:15 WIB, enteredPrice tengah zona 47.744,75. Terkonfirmasi Binance (low 5m 23:35 47.412,8, di bawah SL). Alasan: BOS bullish 20:30 tidak berlanjut ke TP 48.600,9–48.676,4; pasar berbalik serentak — BOS bearish 23:30 close OKX 47.586,8 (Binance 47.591,2) menembus LL 22:45 47.680,5, dan candle yang sama menyapu SL. Pelajaran: Long dari leg reli malam yang sama dengan #110/#111 — tiga posisi searah dari satu gerakan pasar, satu pembalikan menyapu ketiganya dalam satu candle 5m; korelasi antar-sinyal membuat kerugian menumpuk, bukan tersebar.",
       "created": "13 Des 2026, 20:48 WIB"
     },
     {
