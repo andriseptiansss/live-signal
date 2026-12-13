@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-13 17:00 WIB",
+  "generated_at_wib": "2026-12-13 17:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 106,
     "hit_tp": 22,
     "hit_sl": 33,
-    "invalid": 36,
+    "invalid": 37,
     "exit_dini": 10,
     "running": 3,
-    "waiting": 2,
+    "waiting": 1,
     "winrate": 40.0,
     "total_reward_pct": 52.8,
     "total_lose_pct": 25.52,
@@ -55,43 +55,43 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 48191.2,
-      "change_24h_pct": 1.14,
+      "last": 47977.1,
+      "change_24h_pct": 0.75,
       "high_24h": 48733.5,
       "low_24h": 47375.0
     },
     "ETHUSDT.P": {
-      "last": 1486.0,
-      "change_24h_pct": 1.58,
+      "last": 1481.75,
+      "change_24h_pct": 1.37,
       "high_24h": 1497.46,
       "low_24h": 1450.67
     },
     "BNBUSDT.P": {
-      "last": 452.66,
-      "change_24h_pct": 0.69,
+      "last": 451.47,
+      "change_24h_pct": 0.53,
       "high_24h": 459.85,
       "low_24h": 447.53
     },
     "SOLUSDT.P": {
-      "last": 57.97,
-      "change_24h_pct": 0.28,
+      "last": 57.83,
+      "change_24h_pct": -0.12,
       "high_24h": 58.69,
       "low_24h": 56.79
     },
     "XAUUSDT.P": {
-      "last": 3733.4,
+      "last": 3733.3,
       "change_24h_pct": 0.09,
       "high_24h": 3738.1,
       "low_24h": 3728.8
     },
     "LINKUSDT.P": {
-      "last": 7.264,
-      "change_24h_pct": 0.62,
+      "last": 7.253,
+      "change_24h_pct": 0.58,
       "high_24h": 7.318,
       "low_24h": 7.094
     },
     "HYPEUSDT.P": {
-      "last": 60.979,
+      "last": 60.867,
       "change_24h_pct": 1.31,
       "high_24h": 62.234,
       "low_24h": 59.023
@@ -190,8 +190,8 @@
       "risk_pct": 0.27,
       "reward_pct": 1.28,
       "ratio": "1:4,74",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 17:05 WIB — area TP tersentuh lebih dulu pada candle 5m 13 Des 17:05 WIB (high 48.080, low 47.958) sebelum zona entry teruji; bukan HIT TP, di luar winrate",
       "created": "13 Des 2026, 16:06 WIB"
     },
     {
