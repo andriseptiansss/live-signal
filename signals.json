@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-14 15:20 WIB",
+  "generated_at_wib": "2026-12-14 15:30 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -13,15 +13,15 @@
   "stats": {
     "total": 115,
     "hit_tp": 25,
-    "hit_sl": 39,
+    "hit_sl": 40,
     "invalid": 39,
     "exit_dini": 10,
-    "running": 2,
+    "running": 1,
     "waiting": 0,
-    "winrate": 39.1,
+    "winrate": 38.5,
     "total_reward_pct": 57.4,
-    "total_lose_pct": 29.45,
-    "net_reward_pct": 27.95
+    "total_lose_pct": 29.94,
+    "net_reward_pct": 27.46
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47238.0,
-      "change_24h_pct": -2.52,
-      "high_24h": 48460.1,
-      "low_24h": 47101.1
+      "last": 47090.8,
+      "change_24h_pct": -2.69,
+      "high_24h": 48450.0,
+      "low_24h": 47031.7
     },
     "ETHUSDT.P": {
-      "last": 1483.73,
-      "change_24h_pct": -0.27,
+      "last": 1477.61,
+      "change_24h_pct": -0.61,
       "high_24h": 1489.94,
       "low_24h": 1456.36
     },
     "BNBUSDT.P": {
-      "last": 446.95,
-      "change_24h_pct": -1.89,
+      "last": 445.61,
+      "change_24h_pct": -2.18,
       "high_24h": 456.1,
       "low_24h": 444.02
     },
     "SOLUSDT.P": {
-      "last": 57.66,
-      "change_24h_pct": -0.6,
+      "last": 57.48,
+      "change_24h_pct": -0.73,
       "high_24h": 58.27,
       "low_24h": 56.79
     },
     "XAUUSDT.P": {
-      "last": 3694.5,
-      "change_24h_pct": -1.08,
+      "last": 3695.3,
+      "change_24h_pct": -1.06,
       "high_24h": 3751.8,
       "low_24h": 3692.9
     },
     "LINKUSDT.P": {
-      "last": 7.265,
-      "change_24h_pct": 0.11,
+      "last": 7.237,
+      "change_24h_pct": -0.21,
       "high_24h": 7.347,
       "low_24h": 7.157
     },
     "HYPEUSDT.P": {
-      "last": 61.533,
-      "change_24h_pct": -0.22,
+      "last": 61.308,
+      "change_24h_pct": -0.12,
       "high_24h": 62.026,
       "low_24h": 60.26
     }
@@ -142,8 +142,8 @@
       "risk_pct": 0.49,
       "reward_pct": 1.01,
       "ratio": "1:2,07",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 15:25 WIB — candle 5m 15:25 (high 47.176,1, low 47.031,7) menyentuh SL 47.066,89; flip BERJALAN 14:20 WIB, enteredPrice tengah zona 47.297,3. Alasan + pelajaran menyusul di cek per jam.",
       "created": "14 Des 2026, 13:37 WIB"
     },
     {
