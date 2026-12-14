@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-15 00:00 WIB",
+  "generated_at_wib": "2026-12-15 00:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46820.6,
-      "change_24h_pct": -1.64,
+      "last": 46678.2,
+      "change_24h_pct": -2.05,
       "high_24h": 48150.4,
       "low_24h": 46475.9
     },
     "ETHUSDT.P": {
-      "last": 1447.31,
-      "change_24h_pct": -1.41,
+      "last": 1444.12,
+      "change_24h_pct": -1.71,
       "high_24h": 1489.94,
       "low_24h": 1436.16
     },
     "BNBUSDT.P": {
-      "last": 444.66,
-      "change_24h_pct": -0.91,
+      "last": 444.14,
+      "change_24h_pct": -1.08,
       "high_24h": 452.06,
       "low_24h": 441.73
     },
     "SOLUSDT.P": {
-      "last": 57.13,
-      "change_24h_pct": -0.54,
+      "last": 56.91,
+      "change_24h_pct": -0.96,
       "high_24h": 58.27,
       "low_24h": 56.58
     },
     "XAUUSDT.P": {
-      "last": 3670.8,
-      "change_24h_pct": -1.69,
+      "last": 3669.1,
+      "change_24h_pct": -1.73,
       "high_24h": 3751.8,
       "low_24h": 3665.5
     },
     "LINKUSDT.P": {
-      "last": 7.124,
-      "change_24h_pct": -1.08,
+      "last": 7.109,
+      "change_24h_pct": -1.31,
       "high_24h": 7.347,
       "low_24h": 7.053
     },
     "HYPEUSDT.P": {
-      "last": 62.524,
-      "change_24h_pct": 2.54,
+      "last": 62.091,
+      "change_24h_pct": 1.55,
       "high_24h": 63.454,
       "low_24h": 60.26
     }
@@ -119,7 +119,7 @@
       "reward_pct": 1.88,
       "ratio": "1:3,22",
       "status": "HIT SL",
-      "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 1.451,5, low 1.447,39) menyentuh SL 1.447,83; flip BERJALAN 22:50 WIB, enteredPrice tengah zona 1.456,315. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 23:35 WIB — candle 5m OKX 23:35 (high 1.451,5, low 1.447,39) menyentuh SL 1.447,83; flip BERJALAN 22:50 WIB, enteredPrice tengah zona 1.456,315; terkonfirmasi Binance pada candle 5m 23:40 (low 1.446,38 menembus SL 1.447,83; candle 23:35 Binance low 1.448,49 masih di atas SL — selisih wick antar-bursa, status tidak disengketakan). Alasan: penurunan serentak kripto 23:30 — candle m15 23:30 close Binance 1.447,73 menembus swing low 22:45 1.453,37 (CHOCH bearish; detektor OKX: close 1.447,65 menembus HL 21:45 1.451,16), harga menembus zona entry 1.451,16–1.461,47 dan SL; TP 1.477,34–1.489,94 tidak pernah tersentuh. Pelajaran: sama seperti #118 — Long lahir/flip saat BTC/ETH/BNB sudah di bawah PDL (3/6, nyaris dump) lalu CHOCH bearish serentak 23:30 di BTC/ETH/BNB/SOL menyapu SL; exit dini dinonaktifkan sehingga tidak ada keluar lebih awal — data untuk evaluasi jeda exit dini, metode tidak diubah tanpa perintah.",
       "created": "14 Des 2026, 22:18 WIB"
     },
     {
@@ -143,7 +143,7 @@
       "reward_pct": 1.88,
       "ratio": "1:2,06",
       "status": "HIT SL",
-      "note": "HIT SL 23:40 WIB — candle 5m 23:40 (high 7,138, low 7,122) menyentuh SL 7,13; enteredPrice tengah zona 7,195. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 23:40 WIB — candle 5m OKX 23:40 (high 7,138, low 7,122) menyentuh SL 7,13; enteredPrice tengah zona 7,195; terkonfirmasi Binance (candle 5m 23:40 low 7,114 menembus SL 7,13). Alasan: struktur m15 berbalik bearish setelah flip — BOS bearish 23:15 (close OKX 7,16 menembus HL 21:15 7,196; Binance close 7,163 menembus swing low 22:45 7,176) lalu BOS lanjutan 23:30 (close Binance 7,122), harga turun menembus zona entry dan SL; TP 7,31–7,35 tidak pernah tersentuh. Pelajaran: Long yang flip saat 3 dari 6 pair kripto sudah di bawah PDL (satu pair lagi dari blokir dump) rawan sapuan turun serentak; BOS berlawanan m15 muncul 25 menit sebelum SL, tapi exit dini sedang dinonaktifkan atas perintah Bang Andri, jadi sinyal memang dibiarkan sampai SL — dicatat sebagai data jeda exit dini, bukan alasan mengubah metode.",
       "created": "14 Des 2026, 21:03 WIB"
     },
     {
