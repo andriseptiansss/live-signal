@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-14 09:00 WIB",
+  "generated_at_wib": "2026-12-14 09:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,46 +55,46 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47167.0,
-      "change_24h_pct": -1.34,
+      "last": 47243.8,
+      "change_24h_pct": -1.27,
       "high_24h": 48733.5,
-      "low_24h": 47115.7
+      "low_24h": 47101.1
     },
     "ETHUSDT.P": {
-      "last": 1458.15,
-      "change_24h_pct": -0.43,
+      "last": 1461.68,
+      "change_24h_pct": -0.29,
       "high_24h": 1497.46,
-      "low_24h": 1457.5
+      "low_24h": 1456.36
     },
     "BNBUSDT.P": {
-      "last": 446.28,
-      "change_24h_pct": -1.15,
+      "last": 446.63,
+      "change_24h_pct": -1.13,
       "high_24h": 459.85,
-      "low_24h": 445.85
+      "low_24h": 445.66
     },
     "SOLUSDT.P": {
-      "last": 56.94,
-      "change_24h_pct": -0.59,
+      "last": 57.01,
+      "change_24h_pct": -0.63,
       "high_24h": 58.69,
-      "low_24h": 56.92
+      "low_24h": 56.79
     },
     "XAUUSDT.P": {
-      "last": 3714.1,
-      "change_24h_pct": -0.47,
+      "last": 3708.7,
+      "change_24h_pct": -0.61,
       "high_24h": 3751.8,
-      "low_24h": 3713.7
+      "low_24h": 3708.0
     },
     "LINKUSDT.P": {
-      "last": 7.165,
-      "change_24h_pct": -0.24,
+      "last": 7.198,
+      "change_24h_pct": 0.15,
       "high_24h": 7.318,
       "low_24h": 7.157
     },
     "HYPEUSDT.P": {
-      "last": 60.684,
-      "change_24h_pct": 1.87,
+      "last": 60.353,
+      "change_24h_pct": 1.12,
       "high_24h": 62.234,
-      "low_24h": 59.572
+      "low_24h": 59.682
     }
   },
   "signals": [
@@ -143,7 +143,7 @@
       "reward_pct": 1.34,
       "ratio": "1:1,02",
       "status": "HIT SL",
-      "note": "HIT SL 08:45 WIB — candle 5m 08:45 (high 47.533,1, low 47.200,1) menyentuh SL 47.359,99; flip BERJALAN 01:50 WIB, enteredPrice tengah zona 47.993,7. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 08:45 WIB — candle 5m 08:45 (high 47.533,1, low 47.200,1) menyentuh SL 47.359,99; flip BERJALAN 01:50 WIB, enteredPrice tengah zona 47.993,7. Alasan (dilengkapi cek 09:00): BOS bullish 01:30 hanya menembus LH 22:15 48.037,9 sebesar 28,1 (close OKX 48.066,0, displacement ±0,06% — nyaris pas ambang 0,05%) tanpa follow-through ke TP 48.600,9–48.676,4 (high 15m Binance tertinggi sejak candle 01:45 hanya 48.084,1, TP tidak pernah tersentuh, selisih ≥516,8); harga berdrift turun di bawah zona entry sejak pagi (BOS bearish 08:00, reclaim 08:15, low 08:15 47.447,9 hanya 87,9 di atas SL), lalu BOS bearish serentak 08:45 di ketujuh pair menyapu SL dalam satu candle — close 15m BTC Binance 47.142,3 menembus swing low 08:30 47.435,0 (displacement 0,62%) sekaligus close di bawah PDL 47.407,4. Verifikasi Binance: low 5m 08:45 47.222,1 sudah di bawah SL (5m 08:50 L 47.200,3, 08:55 L 47.124,5) — HIT SL sah di kedua bursa, candle yang sama. Pelajaran: pola yang sama dengan #111/#113 — BOS displacement pas ambang + Rasio 1 : 1,02 nyaris minimum dengan Risk 1,32% paling lebar di antara Long malam itu; reward tipis untuk risiko terbesar, dan satu pembalikan serentak lintas pair langsung menyapu SL yang jauh sekalipun. Catatan saja, metode tidak diubah tanpa perintah Bang Andri.",
       "created": "14 Des 2026, 01:48 WIB"
     },
     {
