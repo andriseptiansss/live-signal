@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-16 01:30 WIB",
+  "generated_at_wib": "2026-12-16 01:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45420.2,
-      "change_24h_pct": -2.63,
+      "last": 45364.9,
+      "change_24h_pct": -2.96,
       "high_24h": 46868.9,
       "low_24h": 43651.9
     },
     "ETHUSDT.P": {
-      "last": 1405.0,
-      "change_24h_pct": -2.66,
+      "last": 1403.32,
+      "change_24h_pct": -3.04,
       "high_24h": 1449.65,
       "low_24h": 1350.01
     },
     "BNBUSDT.P": {
-      "last": 436.18,
-      "change_24h_pct": -1.71,
+      "last": 435.82,
+      "change_24h_pct": -1.94,
       "high_24h": 444.87,
       "low_24h": 417.47
     },
     "SOLUSDT.P": {
-      "last": 55.9,
-      "change_24h_pct": -1.77,
+      "last": 55.8,
+      "change_24h_pct": -2.17,
       "high_24h": 57.22,
       "low_24h": 54.57
     },
     "XAUUSDT.P": {
-      "last": 3720.3,
-      "change_24h_pct": 1.31,
+      "last": 3720.5,
+      "change_24h_pct": 1.23,
       "high_24h": 3731.9,
       "low_24h": 3656.1
     },
     "LINKUSDT.P": {
-      "last": 7.059,
-      "change_24h_pct": -0.58,
+      "last": 7.061,
+      "change_24h_pct": -0.98,
       "high_24h": 7.141,
       "low_24h": 6.734
     },
     "HYPEUSDT.P": {
-      "last": 64.262,
-      "change_24h_pct": 3.23,
+      "last": 63.887,
+      "change_24h_pct": 2.43,
       "high_24h": 64.574,
       "low_24h": 59.126
     }
@@ -119,7 +119,7 @@
       "reward_pct": 2.83,
       "ratio": "1:2,36",
       "status": "HIT SL",
-      "note": "HIT SL candle 5m 01:05 WIB 16 Des 2026 (high 7,126, low 7,022) menyentuh SL 7,06; flip BERJALAN 22:50 WIB 15 Des, enteredPrice 6,975. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL candle 5m 01:05 WIB 16 Des 2026 (high 7,126, low 7,022) menyentuh SL 7,06; flip BERJALAN 22:50 WIB 15 Des, enteredPrice 6,975. Alasan: OB supply 6,94–7,01 gagal menahan harga — sesudah flip harga berputar di sekitar entry tanpa follow-through ke TP 6,73–6,82 (A5 lolos tanpa exit, candle evaluasi 23:45 close 6,952 masih di sisi benar), lalu displacement bullish serentak pasar kripto candle 15m 01:00 (close OKX 7,08 / Binance 7,077 menembus LH 22:45 6,982) membalik struktur dan menyapu SL. Pelajaran: sama seperti #124 ETH Short di candle yang sama — dua Short flip di retest OB tanpa follow-through turun sama-sama kena sapu reversal serentak; korelasi antar-pair membuat risiko SL berkelompok, bukan per sinyal sendiri-sendiri.",
       "created": "15 Des 2026, 22:18 WIB"
     },
     {
@@ -143,7 +143,7 @@
       "reward_pct": 2.46,
       "ratio": "1:2,06",
       "status": "HIT SL",
-      "note": "HIT SL candle 5m 01:05 WIB 16 Des 2026 (high 1.422,55, low 1.401,44) menyentuh SL 1.407,50; flip BERJALAN 23:20 WIB 15 Des, enteredPrice 1.390,905. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL candle 5m 01:05 WIB 16 Des 2026 (high 1.422,55, low 1.401,44) menyentuh SL 1.407,50; flip BERJALAN 23:20 WIB 15 Des, enteredPrice 1.390,905. Alasan: OB supply 1.382,15–1.399,66 gagal menahan harga — sesudah flip harga berputar di sekitar entry tanpa follow-through ke TP 1.350,01–1.363,48 (A5 lolos tanpa exit, candle evaluasi 00:15 close 1.384,47 masih di sisi benar), lalu displacement bullish serentak pasar kripto candle 15m 01:00 (close OKX 1.411,38 / Binance 1.411,59 menembus LH 23:15 1.393,7) membalik struktur dan menyapu SL. Pelajaran: Short yang flip di retest OB tapi tidak bergerak turun berarti dalam ~1 jam pertama (close A5 hanya tipis di sisi benar) rentan dibalik displacement lawan; A5 yang lolos bukan tanda aman — sinyal tetap hidup sampai TP/SL dan reversal serentak antar-pair bisa menyapu SL dalam satu candle.",
       "created": "15 Des 2026, 22:18 WIB"
     },
     {
