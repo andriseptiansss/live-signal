@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-16 05:20 WIB",
+  "generated_at_wib": "2026-12-16 05:30 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -16,8 +16,8 @@
     "hit_sl": 44,
     "invalid": 44,
     "exit_dini": 10,
-    "running": 1,
-    "waiting": 3,
+    "running": 2,
+    "waiting": 2,
     "winrate": 37.1,
     "total_reward_pct": 58.6,
     "total_lose_pct": 33.82,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45241.1,
-      "change_24h_pct": -2.41,
-      "high_24h": 46387.1,
+      "last": 45299.7,
+      "change_24h_pct": -2.19,
+      "high_24h": 46324.6,
       "low_24h": 43651.9
     },
     "ETHUSDT.P": {
-      "last": 1403.15,
-      "change_24h_pct": -1.39,
-      "high_24h": 1423.8,
+      "last": 1405.87,
+      "change_24h_pct": -1.05,
+      "high_24h": 1422.55,
       "low_24h": 1350.01
     },
     "BNBUSDT.P": {
-      "last": 437.11,
-      "change_24h_pct": -0.69,
-      "high_24h": 440.31,
+      "last": 437.77,
+      "change_24h_pct": -0.41,
+      "high_24h": 439.89,
       "low_24h": 417.47
     },
     "SOLUSDT.P": {
-      "last": 55.61,
-      "change_24h_pct": -1.28,
+      "last": 55.76,
+      "change_24h_pct": -0.77,
       "high_24h": 56.67,
       "low_24h": 54.57
     },
     "XAUUSDT.P": {
-      "last": 3709.2,
-      "change_24h_pct": 1.01,
+      "last": 3709.1,
+      "change_24h_pct": 0.99,
       "high_24h": 3731.9,
       "low_24h": 3656.1
     },
     "LINKUSDT.P": {
-      "last": 7.051,
-      "change_24h_pct": 0.61,
+      "last": 7.06,
+      "change_24h_pct": 1.1,
       "high_24h": 7.188,
       "low_24h": 6.734
     },
     "HYPEUSDT.P": {
-      "last": 62.813,
-      "change_24h_pct": 1.99,
+      "last": 62.819,
+      "change_24h_pct": 2.45,
       "high_24h": 65.336,
       "low_24h": 59.126
     }
@@ -105,7 +105,7 @@
       "decimals": 3,
       "name": "LINK Short",
       "direction": "SHORT",
-      "entry": 7.05,
+      "entry": 7.055,
       "entry_zone": [
         7.04,
         7.07
@@ -118,8 +118,8 @@
       "risk_pct": 1.71,
       "reward_pct": 2.13,
       "ratio": "1:1,25",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "BERJALAN",
+      "note": "flip BERJALAN 05:20 WIB 16 Des 2026, enteredPrice 7,055 (tengah zona)",
       "created": "16 Des 2026, 05:18 WIB"
     },
     {
