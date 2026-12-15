@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-15 22:50 WIB",
+  "generated_at_wib": "2026-12-15 23:00 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -16,8 +16,8 @@
     "hit_sl": 42,
     "invalid": 44,
     "exit_dini": 10,
-    "running": 0,
-    "waiting": 3,
+    "running": 1,
+    "waiting": 2,
     "winrate": 38.2,
     "total_reward_pct": 58.6,
     "total_lose_pct": 31.43,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45149.5,
-      "change_24h_pct": -3.96,
+      "last": 44977.3,
+      "change_24h_pct": -4.26,
       "high_24h": 47257.9,
       "low_24h": 43651.9
     },
     "ETHUSDT.P": {
-      "last": 1386.27,
-      "change_24h_pct": -5.07,
+      "last": 1382.72,
+      "change_24h_pct": -5.13,
       "high_24h": 1465.0,
       "low_24h": 1350.01
     },
     "BNBUSDT.P": {
-      "last": 432.34,
-      "change_24h_pct": -3.39,
+      "last": 430.92,
+      "change_24h_pct": -3.68,
       "high_24h": 448.44,
       "low_24h": 417.47
     },
     "SOLUSDT.P": {
-      "last": 55.48,
-      "change_24h_pct": -3.91,
+      "last": 55.23,
+      "change_24h_pct": -4.01,
       "high_24h": 57.89,
       "low_24h": 54.57
     },
     "XAUUSDT.P": {
-      "last": 3705.0,
-      "change_24h_pct": 0.82,
+      "last": 3702.1,
+      "change_24h_pct": 0.76,
       "high_24h": 3717.9,
       "low_24h": 3656.1
     },
     "LINKUSDT.P": {
-      "last": 6.961,
-      "change_24h_pct": -3.29,
+      "last": 6.948,
+      "change_24h_pct": -3.33,
       "high_24h": 7.214,
       "low_24h": 6.734
     },
     "HYPEUSDT.P": {
-      "last": 61.688,
-      "change_24h_pct": -0.64,
+      "last": 61.244,
+      "change_24h_pct": -1.44,
       "high_24h": 62.968,
       "low_24h": 59.126
     }
@@ -118,7 +118,7 @@
       "risk_pct": 1.2,
       "reward_pct": 2.83,
       "ratio": "1:2,36",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "15 Des 2026, 22:18 WIB"
     },
