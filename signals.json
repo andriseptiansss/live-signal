@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-16 15:00 WIB",
+  "generated_at_wib": "2026-12-16 15:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 135,
     "hit_tp": 28,
     "hit_sl": 44,
-    "invalid": 52,
+    "invalid": 53,
     "exit_dini": 10,
     "running": 0,
-    "waiting": 1,
+    "waiting": 0,
     "winrate": 38.9,
     "total_reward_pct": 64.05,
     "total_lose_pct": 33.82,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 44511.4,
-      "change_24h_pct": 0.93,
+      "last": 44429.9,
+      "change_24h_pct": 0.9,
       "high_24h": 46150.0,
       "low_24h": 43745.0
     },
     "ETHUSDT.P": {
-      "last": 1393.69,
-      "change_24h_pct": 2.2,
+      "last": 1388.52,
+      "change_24h_pct": 1.89,
       "high_24h": 1422.55,
       "low_24h": 1350.01
     },
     "BNBUSDT.P": {
-      "last": 430.97,
-      "change_24h_pct": 2.47,
+      "last": 430.37,
+      "change_24h_pct": 2.49,
       "high_24h": 439.89,
       "low_24h": 417.47
     },
     "SOLUSDT.P": {
-      "last": 55.72,
-      "change_24h_pct": 1.18,
+      "last": 55.64,
+      "change_24h_pct": 1.04,
       "high_24h": 56.67,
       "low_24h": 54.7
     },
     "XAUUSDT.P": {
-      "last": 3682.6,
-      "change_24h_pct": -0.85,
+      "last": 3680.6,
+      "change_24h_pct": -0.72,
       "high_24h": 3731.9,
       "low_24h": 3677.2
     },
     "LINKUSDT.P": {
-      "last": 7.031,
-      "change_24h_pct": 3.5,
+      "last": 7.012,
+      "change_24h_pct": 3.13,
       "high_24h": 7.188,
       "low_24h": 6.752
     },
     "HYPEUSDT.P": {
-      "last": 64.144,
-      "change_24h_pct": 7.8,
+      "last": 63.951,
+      "change_24h_pct": 7.49,
       "high_24h": 65.336,
       "low_24h": 59.126
     }
@@ -142,8 +142,8 @@
       "risk_pct": 0.28,
       "reward_pct": 0.39,
       "ratio": "1:1,39",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 15:00 WIB (high 3.682,9, low 3.680,2) sebelum zona entry 3.688,0–3.698,7 teruji; bukan HIT TP, di luar winrate.",
       "created": "16 Des 2026, 13:18 WIB"
     },
     {
