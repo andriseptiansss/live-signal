@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-18 03:51 WIB",
+  "generated_at_wib": "2026-12-18 04:00 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46037.2,
-      "change_24h_pct": 5.1,
+      "last": 46102.4,
+      "change_24h_pct": 5.4,
       "high_24h": 46484.8,
       "low_24h": 43721.8
     },
     "ETHUSDT.P": {
-      "last": 1487.71,
-      "change_24h_pct": 9.9,
+      "last": 1490.12,
+      "change_24h_pct": 10.37,
       "high_24h": 1508.7,
       "low_24h": 1347.3
     },
     "BNBUSDT.P": {
-      "last": 446.14,
-      "change_24h_pct": 4.53,
+      "last": 447.09,
+      "change_24h_pct": 4.93,
       "high_24h": 447.54,
       "low_24h": 425.57
     },
     "SOLUSDT.P": {
-      "last": 57.89,
-      "change_24h_pct": 7.2,
+      "last": 58.01,
+      "change_24h_pct": 7.81,
       "high_24h": 58.64,
       "low_24h": 53.74
     },
     "XAUUSDT.P": {
-      "last": 3708.0,
-      "change_24h_pct": 1.27,
+      "last": 3709.3,
+      "change_24h_pct": 1.35,
       "high_24h": 3723.2,
       "low_24h": 3658.4
     },
     "LINKUSDT.P": {
-      "last": 7.622,
-      "change_24h_pct": 10.96,
+      "last": 7.642,
+      "change_24h_pct": 11.48,
       "high_24h": 7.671,
       "low_24h": 6.838
     },
     "HYPEUSDT.P": {
-      "last": 64.918,
-      "change_24h_pct": 3.04,
+      "last": 65.083,
+      "change_24h_pct": 3.74,
       "high_24h": 66.843,
       "low_24h": 61.54
     }
