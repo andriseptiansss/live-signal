@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-19 05:00 WIB",
+  "generated_at_wib": "2026-12-19 05:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,45 +55,45 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45963.1,
-      "change_24h_pct": 0.03,
+      "last": 45906.1,
+      "change_24h_pct": 0.23,
       "high_24h": 46216.1,
       "low_24h": 43806.0
     },
     "ETHUSDT.P": {
-      "last": 1527.92,
-      "change_24h_pct": 2.55,
+      "last": 1524.17,
+      "change_24h_pct": 2.48,
       "high_24h": 1540.0,
       "low_24h": 1413.9
     },
     "BNBUSDT.P": {
-      "last": 446.01,
-      "change_24h_pct": 0.13,
+      "last": 444.79,
+      "change_24h_pct": -0.0,
       "high_24h": 448.15,
       "low_24h": 428.02
     },
     "SOLUSDT.P": {
-      "last": 58.11,
-      "change_24h_pct": 0.43,
+      "last": 58.14,
+      "change_24h_pct": 0.76,
       "high_24h": 58.49,
       "low_24h": 54.62
     },
     "XAUUSDT.P": {
-      "last": 3663.9,
-      "change_24h_pct": -0.99,
+      "last": 3662.6,
+      "change_24h_pct": -1.06,
       "high_24h": 3717.8,
       "low_24h": 3633.2
     },
     "LINKUSDT.P": {
-      "last": 7.831,
+      "last": 7.828,
       "change_24h_pct": 2.39,
       "high_24h": 7.859,
       "low_24h": 7.414
     },
     "HYPEUSDT.P": {
-      "last": 66.196,
-      "change_24h_pct": 3.54,
-      "high_24h": 66.452,
+      "last": 66.161,
+      "change_24h_pct": 3.41,
+      "high_24h": 66.453,
       "low_24h": 62.201
     }
   },
@@ -119,7 +119,7 @@
       "reward_pct": 3.15,
       "ratio": "1:5,38",
       "status": "HIT SL",
-      "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 446,84 / low 442,51) menyentuh SL 445,42; flip BERJALAN 04:40 enteredPrice 442,835. Alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 446,84 / low 442,51) menyentuh SL 445,42; flip BERJALAN 04:40 enteredPrice 442,835. Alasan: displacement bullish serentak candle 5m 04:50 menembus jauh SL 445,42 (high 446,84); close 15m 04:45 Binance 446,66 di atas atap zona 443,90 dan mendekati PDH 447,65 — BOS bearish 04:00 gagal total, harga reclaim struktur. Pelajaran: sama seperti #158/#159 — satu gerakan pasar menyapu tiga Short sekaligus; exit A5 tidak sempat dievaluasi (HIT SL 10 menit sesudah flip, jauh sebelum evaluasi 1 jam) — observasi, tanpa perubahan metode",
       "created": "19 Des 2026, 04:19 WIB"
     },
     {
@@ -143,7 +143,7 @@
       "reward_pct": 4.89,
       "ratio": "1:4,87",
       "status": "HIT SL",
-      "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 58,15 / low 57,38) menyentuh SL 58,12; flip BERJALAN 04:45 enteredPrice 57,54. Alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 58,15 / low 57,38) menyentuh SL 58,12; flip BERJALAN 04:45 enteredPrice 57,54. Alasan: displacement bullish serentak candle 5m 04:50 menyapu SL 58,12 (high 58,15, tipis 0,03 di atas SL); close 15m 04:45 Binance 58,19 di atas atap zona 57,67 — reclaim penuh zona supply, bukan sekadar wick. Pelajaran: flip yang langsung disapu dalam 5 menit menunjukkan momentum berlawanan masih hidup; tiga Short korelasi (#158/#159/#160) HIT SL pada candle yang sama — observasi korelasi, tanpa perubahan metode",
       "created": "19 Des 2026, 04:02 WIB"
     },
     {
@@ -167,7 +167,7 @@
       "reward_pct": 3.42,
       "ratio": "1:10,50",
       "status": "HIT SL",
-      "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 7,842 / low 7,748) menyentuh SL 7,79; flip BERJALAN 04:50 enteredPrice 7,765. Alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 7,842 / low 7,748) menyentuh SL 7,79; flip BERJALAN 04:50 enteredPrice 7,765. Alasan: displacement bullish serentak candle 5m 04:50 menembus SL dalam candle yang sama dengan flip; close 15m 04:45 Binance 7,826 di atas atap zona 7,78 — LINK pair terkuat (satu-satunya di atas PDH 7,671, filter NETRAL 1/6 jadi tidak terblokir) dan BOS bearish 03:00-nya tipis (close 7,72 vs HL 7,732). Pelajaran: Short melawan pair yang masih di atas PDH berisiko reclaim cepat; tiga Short korelasi yang flip berdekatan adalah satu taruhan pasar yang sama — dicatat sebagai observasi, tanpa perubahan metode (perbaikan 1-1 hanya atas keputusan Bang Andri)",
       "created": "19 Des 2026, 03:22 WIB"
     },
     {
