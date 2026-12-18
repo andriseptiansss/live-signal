@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-18 17:11 WIB",
+  "generated_at_wib": "2026-12-18 17:21 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 44226.2,
-      "change_24h_pct": -2.0,
+      "last": 44256.8,
+      "change_24h_pct": -2.04,
       "high_24h": 46484.8,
       "low_24h": 44165.4
     },
     "ETHUSDT.P": {
-      "last": 1422.93,
-      "change_24h_pct": 0.74,
+      "last": 1425.99,
+      "change_24h_pct": 0.97,
       "high_24h": 1508.7,
-      "low_24h": 1410.49
+      "low_24h": 1412.2
     },
     "BNBUSDT.P": {
-      "last": 430.33,
-      "change_24h_pct": -0.69,
+      "last": 430.14,
+      "change_24h_pct": -0.89,
       "high_24h": 447.65,
       "low_24h": 429.18
     },
     "SOLUSDT.P": {
-      "last": 54.89,
-      "change_24h_pct": -2.8,
+      "last": 54.96,
+      "change_24h_pct": -2.76,
       "high_24h": 58.64,
       "low_24h": 54.86
     },
     "XAUUSDT.P": {
-      "last": 3651.9,
-      "change_24h_pct": -0.93,
+      "last": 3651.4,
+      "change_24h_pct": -1.01,
       "high_24h": 3723.2,
-      "low_24h": 3651.8
+      "low_24h": 3650.3
     },
     "LINKUSDT.P": {
-      "last": 7.511,
-      "change_24h_pct": 0.91,
+      "last": 7.514,
+      "change_24h_pct": 1.28,
       "high_24h": 7.671,
       "low_24h": 7.414
     },
     "HYPEUSDT.P": {
-      "last": 63.405,
-      "change_24h_pct": -2.97,
+      "last": 63.393,
+      "change_24h_pct": -3.19,
       "high_24h": 66.798,
       "low_24h": 62.201
     }
@@ -191,7 +191,7 @@
       "reward_pct": 1.65,
       "ratio": "1:2,01",
       "status": "HIT SL",
-      "note": "HIT SL candle 5m 17:00 WIB 18 Des 2026 (high 44.400,6, low 44.200,1) menyentuh SL 44.276,68; enteredPrice 44.643,85. Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL candle 5m 17:00 WIB 18 Des 2026 (OKX high 44.400,6, low 44.200,1; Binance low 44.203,3) menyentuh SL 44.276,68; enteredPrice 44.643,85. Alasan: sesudah flip 11:45 harga tidak pernah follow-through ke TP — BOS bearish 15:15 (close OKX 44.645,4 menembus HL 13:30 44.704,7) membalik struktur melawan Long, lalu BOS bearish lanjutan 16:45 (close OKX 44.393,0 / Binance 44.397,5 menembus LL 16:00 44.526,7) dan candle 5m 17:00 menembus SL. A5 sudah dievaluasi 12:40 di sisi benar entry (tidak exit, selesai) dan exit dini BOS nonaktif, jadi sinyal berjalan sampai SL sesuai aturan. Pelajaran: BOS berlawanan 15:15 adalah peringatan struktur yang nyata pada sinyal ini, tapi satu kasus tidak mengubah metode — exit dini BOS tetap nonaktif dan A5 tetap satu-satunya exit dini sampai Bang Andri memutuskan lain; catat sebagai data evaluasi, bukan aturan baru.",
       "created": "18 Des 2026, 11:17 WIB"
     },
     {
