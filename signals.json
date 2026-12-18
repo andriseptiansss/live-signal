@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-18 16:51 WIB",
+  "generated_at_wib": "2026-12-18 17:02 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -16,8 +16,8 @@
     "hit_sl": 45,
     "invalid": 67,
     "exit_dini": 11,
-    "running": 1,
-    "waiting": 1,
+    "running": 2,
+    "waiting": 0,
     "winrate": 38.4,
     "total_reward_pct": 64.05,
     "total_lose_pct": 34.87,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 44495.1,
-      "change_24h_pct": -1.11,
+      "last": 44302.8,
+      "change_24h_pct": -1.52,
       "high_24h": 46484.8,
-      "low_24h": 44321.0
+      "low_24h": 44200.1
     },
     "ETHUSDT.P": {
-      "last": 1429.6,
-      "change_24h_pct": 1.48,
+      "last": 1424.89,
+      "change_24h_pct": 1.1,
       "high_24h": 1508.7,
-      "low_24h": 1405.58
+      "low_24h": 1408.3
     },
     "BNBUSDT.P": {
-      "last": 432.48,
-      "change_24h_pct": 0.0,
+      "last": 430.88,
+      "change_24h_pct": -0.36,
       "high_24h": 447.65,
       "low_24h": 430.4
     },
     "SOLUSDT.P": {
-      "last": 55.17,
-      "change_24h_pct": -2.22,
+      "last": 54.95,
+      "change_24h_pct": -2.47,
       "high_24h": 58.64,
-      "low_24h": 55.09
+      "low_24h": 54.87
     },
     "XAUUSDT.P": {
-      "last": 3654.8,
-      "change_24h_pct": -0.79,
+      "last": 3655.8,
+      "change_24h_pct": -0.82,
       "high_24h": 3723.2,
-      "low_24h": 3654.1
+      "low_24h": 3653.6
     },
     "LINKUSDT.P": {
-      "last": 7.523,
-      "change_24h_pct": 1.39,
+      "last": 7.52,
+      "change_24h_pct": 1.17,
       "high_24h": 7.671,
       "low_24h": 7.414
     },
     "HYPEUSDT.P": {
-      "last": 63.649,
-      "change_24h_pct": -2.69,
+      "last": 63.453,
+      "change_24h_pct": -3.01,
       "high_24h": 66.798,
       "low_24h": 62.201
     }
@@ -166,7 +166,7 @@
       "risk_pct": 0.72,
       "reward_pct": 2.09,
       "ratio": "1:2,89",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "18 Des 2026, 12:49 WIB"
     },
