@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-20 09:30 WIB",
+  "generated_at_wib": "2026-12-20 09:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46682.4,
-      "change_24h_pct": -0.53,
+      "last": 46719.4,
+      "change_24h_pct": -0.39,
       "high_24h": 47470.0,
       "low_24h": 46555.0
     },
     "ETHUSDT.P": {
-      "last": 1550.71,
-      "change_24h_pct": -0.82,
+      "last": 1552.67,
+      "change_24h_pct": -0.84,
       "high_24h": 1589.54,
       "low_24h": 1530.07
     },
     "BNBUSDT.P": {
-      "last": 450.01,
-      "change_24h_pct": -0.51,
+      "last": 450.15,
+      "change_24h_pct": -0.48,
       "high_24h": 457.51,
       "low_24h": 448.73
     },
     "SOLUSDT.P": {
-      "last": 59.55,
-      "change_24h_pct": 0.19,
+      "last": 59.64,
+      "change_24h_pct": 0.37,
       "high_24h": 60.67,
       "low_24h": 59.11
     },
     "XAUUSDT.P": {
-      "last": 3663.0,
-      "change_24h_pct": -0.07,
+      "last": 3663.2,
+      "change_24h_pct": -0.08,
       "high_24h": 3666.0,
       "low_24h": 3661.6
     },
     "LINKUSDT.P": {
-      "last": 7.824,
-      "change_24h_pct": -2.38,
-      "high_24h": 8.033,
-      "low_24h": 7.821
+      "last": 7.841,
+      "change_24h_pct": -2.29,
+      "high_24h": 8.031,
+      "low_24h": 7.811
     },
     "HYPEUSDT.P": {
-      "last": 66.269,
-      "change_24h_pct": -0.67,
+      "last": 66.43,
+      "change_24h_pct": 0.32,
       "high_24h": 67.504,
       "low_24h": 65.131
     }
@@ -143,7 +143,7 @@
       "reward_pct": 0.93,
       "ratio": "1:2,13",
       "status": "HIT SL",
-      "note": "HIT SL 09:15 WIB — harga menyentuh zona SL pada candle 5m 20 Des 09:15 WIB (high 451,12, low 450,37, SL 450,71). Alasan + pelajaran menyusul di cek per jam.",
+      "note": "HIT SL 09:15 WIB — harga menyentuh zona SL pada candle 5m 20 Des 09:15 WIB (high 451,12, low 450,37, SL 450,71). Alasan: Long lahir MENUNGGU 04:18 WIB saat filter RALLY 5/6, flip BERJALAN tepat di pergantian hari 07:00 WIB bersamaan displacement bearish serentak BTC/ETH/BNB/SOL pada candle 07:00; harga tidak pernah follow-through ke TP 456,39–457,43 (high tertinggi sejak flip 454,74), evaluasi A5 lolos tipis (candle 5m 07:55 close 453,49, hanya +0,18% di atas entry 452,69), lalu drift turun menembus SL 09:15 (close 15m Binance 09:15 persis 450,71, low 450,53). Pelajaran: flip tepat di pergantian hari trading yang berbarengan displacement berlawanan serentak di pair kripto lain = follow-through lemah; A5 yang lolos sangat tipis bukan konfirmasi kekuatan — dicatat sebagai data, metode tidak diubah tanpa perintah Bang Andri.",
       "created": "20 Des 2026, 04:18 WIB"
     },
     {
