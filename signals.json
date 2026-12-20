@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-20 20:00 WIB",
+  "generated_at_wib": "2026-12-20 20:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 168,
     "hit_tp": 29,
     "hit_sl": 52,
-    "invalid": 72,
+    "invalid": 73,
     "exit_dini": 12,
     "running": 2,
-    "waiting": 1,
+    "waiting": 0,
     "winrate": 35.8,
     "total_reward_pct": 66.14,
     "total_lose_pct": 39.17,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46502.1,
-      "change_24h_pct": -1.44,
-      "high_24h": 47448.9,
+      "last": 47014.6,
+      "change_24h_pct": -0.63,
+      "high_24h": 47488.0,
       "low_24h": 46082.1
     },
     "ETHUSDT.P": {
-      "last": 1554.58,
-      "change_24h_pct": -0.45,
-      "high_24h": 1569.73,
+      "last": 1571.36,
+      "change_24h_pct": 0.53,
+      "high_24h": 1585.0,
       "low_24h": 1530.07
     },
     "BNBUSDT.P": {
-      "last": 450.35,
-      "change_24h_pct": -0.99,
+      "last": 454.14,
+      "change_24h_pct": -0.35,
       "high_24h": 457.43,
       "low_24h": 446.71
     },
     "SOLUSDT.P": {
-      "last": 60.05,
-      "change_24h_pct": -0.33,
-      "high_24h": 60.67,
+      "last": 60.85,
+      "change_24h_pct": 0.85,
+      "high_24h": 61.34,
       "low_24h": 58.82
     },
     "XAUUSDT.P": {
-      "last": 3660.7,
-      "change_24h_pct": -0.13,
+      "last": 3662.0,
+      "change_24h_pct": -0.09,
       "high_24h": 3665.4,
       "low_24h": 3655.0
     },
     "LINKUSDT.P": {
-      "last": 7.953,
-      "change_24h_pct": -0.53,
-      "high_24h": 8.026,
+      "last": 8.032,
+      "change_24h_pct": 0.49,
+      "high_24h": 8.082,
       "low_24h": 7.776
     },
     "HYPEUSDT.P": {
-      "last": 66.241,
-      "change_24h_pct": 0.87,
+      "last": 66.598,
+      "change_24h_pct": 1.25,
       "high_24h": 67.504,
       "low_24h": 65.2
     }
@@ -142,8 +142,8 @@
       "risk_pct": 0.4,
       "reward_pct": 1.7,
       "ratio": "1:4,20",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 20:05 WIB — TP tersentuh duluan pada candle 5m 20 Des 20:05 WIB (high 60,24 masuk area TP 60,16–60,29, low 60,09) sebelum flip (tengah zona 59,22 tidak tersentuh). Bukan HIT TP, tidak dihitung dalam winrate.",
       "created": "20 Des 2026, 13:18 WIB"
     },
     {
