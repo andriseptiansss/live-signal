@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-21 05:10 WIB",
+  "generated_at_wib": "2026-12-21 05:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 46341.3,
-      "change_24h_pct": -1.55,
+      "last": 46395.7,
+      "change_24h_pct": -1.47,
       "high_24h": 47488.0,
       "low_24h": 45845.0
     },
     "ETHUSDT.P": {
-      "last": 1537.42,
-      "change_24h_pct": -1.23,
+      "last": 1538.02,
+      "change_24h_pct": -1.3,
       "high_24h": 1585.0,
       "low_24h": 1513.27
     },
     "BNBUSDT.P": {
-      "last": 450.6,
-      "change_24h_pct": -0.82,
+      "last": 450.73,
+      "change_24h_pct": -0.79,
       "high_24h": 457.26,
       "low_24h": 445.2
     },
     "SOLUSDT.P": {
-      "last": 59.45,
-      "change_24h_pct": -1.11,
+      "last": 59.5,
+      "change_24h_pct": -1.0,
       "high_24h": 61.57,
       "low_24h": 58.82
     },
     "XAUUSDT.P": {
-      "last": 3663.7,
-      "change_24h_pct": 0.01,
+      "last": 3664.0,
+      "change_24h_pct": 0.02,
       "high_24h": 3665.1,
       "low_24h": 3655.0
     },
     "LINKUSDT.P": {
-      "last": 7.871,
+      "last": 7.877,
       "change_24h_pct": -0.14,
       "high_24h": 8.082,
       "low_24h": 7.776
     },
     "HYPEUSDT.P": {
-      "last": 66.755,
-      "change_24h_pct": 0.4,
+      "last": 67.007,
+      "change_24h_pct": 0.84,
       "high_24h": 67.95,
       "low_24h": 65.439
     }
@@ -167,7 +167,7 @@
       "reward_pct": 1.83,
       "ratio": "1:4,14",
       "status": "HIT SL",
-      "note": "HIT SL 04:35 WIB — SL 7,87 tersentuh pada candle 5m 21 Des 04:35 WIB (high 7,939, low 7,849); alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 04:35 WIB — SL 7,87 tersentuh pada candle 5m 21 Des 04:35 WIB (high 7,939, low 7,849). Alasan: Long lahir 00:31, flip 01:30 di tengah zona 7,905, lolos evaluasi A5 (candle evaluasi 5m 02:25 close 7,941 di sisi benar entry), tapi follow-through berhenti di bawah TP 8,02–8,08 (high tertinggi sejak flip 7,985 OKX / 7,986 Binance pada candle 03:15, hanya 0,034–0,035 di bawah tepi bawah TP), lalu displacement bearish serentak candle 15m 04:30 (BOS bearish BTC/ETH/BNB/LINK/SOL/HYPE; LINK close OKX 7,88 / Binance 7,879 menembus HL 02:30 7,932) menyapu SL 7,87 pada candle 5m 04:35. Pelajaran: sama seperti #161 — lolos A5 hanya membuktikan follow-through 1 jam pertama, bukan jaminan TP OB lawan tercapai; harga yang berhenti tepat di bawah tepi TP lalu berbalik dengan BOS berlawanan serentak adalah data counterfactual exit dini BOS (sedang dinonaktifkan perintah 8 Des) dan A5 yang sudah selesai dievaluasi — dicatat sebagai observasi, metode tidak diubah tanpa perintah Bang Andri",
       "created": "21 Des 2026, 00:31 WIB"
     },
     {
