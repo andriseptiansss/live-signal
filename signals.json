@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-20 07:00 WIB",
+  "generated_at_wib": "2026-12-20 07:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 164,
     "hit_tp": 29,
     "hit_sl": 51,
-    "invalid": 71,
+    "invalid": 72,
     "exit_dini": 11,
-    "running": 0,
-    "waiting": 2,
+    "running": 1,
+    "waiting": 0,
     "winrate": 36.2,
     "total_reward_pct": 66.14,
     "total_lose_pct": 38.39,
@@ -25,74 +25,74 @@
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
-      "pdh": 46216.1,
-      "pdl": 43806.0
+      "pdh": 47470.0,
+      "pdl": 45690.0
     },
     "ETHUSDT.P": {
-      "pdh": 1540.0,
-      "pdl": 1413.9
+      "pdh": 1589.54,
+      "pdl": 1513.64
     },
     "BNBUSDT.P": {
-      "pdh": 448.15,
-      "pdl": 428.02
+      "pdh": 457.51,
+      "pdl": 442.61
     },
     "SOLUSDT.P": {
-      "pdh": 58.49,
-      "pdl": 54.62
+      "pdh": 60.67,
+      "pdl": 57.67
     },
     "XAUUSDT.P": {
-      "pdh": 3717.8,
-      "pdl": 3633.2
+      "pdh": 3666.0,
+      "pdl": 3659.2
     },
     "LINKUSDT.P": {
-      "pdh": 7.865,
-      "pdl": 7.45
+      "pdh": 8.083,
+      "pdl": 7.828
     },
     "HYPEUSDT.P": {
-      "pdh": 66.833,
-      "pdl": 62.201
+      "pdh": 67.212,
+      "pdl": 65.131
     }
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47038.1,
-      "change_24h_pct": 2.8,
+      "last": 46915.9,
+      "change_24h_pct": 2.37,
       "high_24h": 47470.0,
       "low_24h": 45690.0
     },
     "ETHUSDT.P": {
-      "last": 1563.56,
-      "change_24h_pct": 3.15,
+      "last": 1559.63,
+      "change_24h_pct": 2.41,
       "high_24h": 1589.54,
-      "low_24h": 1515.24
+      "low_24h": 1518.01
     },
     "BNBUSDT.P": {
-      "last": 454.05,
-      "change_24h_pct": 2.51,
+      "last": 452.95,
+      "change_24h_pct": 2.03,
       "high_24h": 457.51,
-      "low_24h": 442.81
+      "low_24h": 443.37
     },
     "SOLUSDT.P": {
-      "last": 60.25,
-      "change_24h_pct": 4.2,
+      "last": 60.08,
+      "change_24h_pct": 3.48,
       "high_24h": 60.67,
-      "low_24h": 57.8
+      "low_24h": 57.98
     },
     "XAUUSDT.P": {
-      "last": 3663.4,
-      "change_24h_pct": 0.06,
+      "last": 3663.5,
+      "change_24h_pct": 0.07,
       "high_24h": 3666.0,
       "low_24h": 3659.2
     },
     "LINKUSDT.P": {
-      "last": 7.895,
-      "change_24h_pct": 0.65,
+      "last": 7.889,
+      "change_24h_pct": 0.22,
       "high_24h": 8.083,
       "low_24h": 7.828
     },
     "HYPEUSDT.P": {
-      "last": 66.451,
-      "change_24h_pct": -0.02,
+      "last": 66.534,
+      "change_24h_pct": -0.07,
       "high_24h": 67.212,
       "low_24h": 65.131
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.62,
       "reward_pct": 1.16,
       "ratio": "1:1,88",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID kadaluarsa 07:00 WIB — MENUNGGU sejak 04:18 WIB tidak terisi (tengah zona 59,88 tidak tersentuh, TP 60,48–60,67 juga belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, tidak dihitung dalam winrate",
       "created": "20 Des 2026, 04:18 WIB"
     },
     {
@@ -142,7 +142,7 @@
       "risk_pct": 0.44,
       "reward_pct": 0.93,
       "ratio": "1:2,13",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "20 Des 2026, 04:18 WIB"
     },
