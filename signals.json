@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-23 05:40 WIB",
+  "generated_at_wib": "2026-12-23 05:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 188,
     "hit_tp": 33,
     "hit_sl": 55,
-    "invalid": 84,
+    "invalid": 85,
     "exit_dini": 15,
     "running": 0,
-    "waiting": 1,
+    "waiting": 0,
     "winrate": 37.5,
     "total_reward_pct": 71.77,
     "total_lose_pct": 41.71,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 48415.2,
-      "change_24h_pct": 7.39,
+      "last": 48685.6,
+      "change_24h_pct": 7.92,
       "high_24h": 49577.9,
       "low_24h": 44609.0
     },
     "ETHUSDT.P": {
-      "last": 1552.7,
-      "change_24h_pct": 4.41,
+      "last": 1562.13,
+      "change_24h_pct": 5.0,
       "high_24h": 1584.62,
       "low_24h": 1444.0
     },
     "BNBUSDT.P": {
-      "last": 464.77,
-      "change_24h_pct": 5.3,
+      "last": 466.62,
+      "change_24h_pct": 5.61,
       "high_24h": 472.05,
       "low_24h": 435.86
     },
     "SOLUSDT.P": {
-      "last": 61.34,
-      "change_24h_pct": 5.78,
+      "last": 61.6,
+      "change_24h_pct": 6.19,
       "high_24h": 62.47,
       "low_24h": 56.44
     },
     "XAUUSDT.P": {
-      "last": 3610.2,
-      "change_24h_pct": -0.52,
+      "last": 3611.7,
+      "change_24h_pct": -0.45,
       "high_24h": 3636.2,
       "low_24h": 3574.0
     },
     "LINKUSDT.P": {
-      "last": 7.954,
-      "change_24h_pct": 3.31,
+      "last": 7.983,
+      "change_24h_pct": 3.69,
       "high_24h": 8.117,
       "low_24h": 7.474
     },
     "HYPEUSDT.P": {
-      "last": 68.581,
-      "change_24h_pct": 4.84,
+      "last": 69.119,
+      "change_24h_pct": 5.8,
       "high_24h": 69.529,
       "low_24h": 63.38
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.23,
       "reward_pct": 0.53,
       "ratio": "1:2,34",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 05:25 WIB — TP tersentuh duluan pada candle 5m Binance 23 Des 05:25 WIB (high 3.611,50 masuk area TP 3.611,3–3.627,0) sebelum zona entry teruji; low terendah sejak lahir 3.603,23 (candle 5m 04:30), tengah zona 3.600,0 tidak pernah tersentuh; bukan HIT TP, tidak dihitung dalam winrate (OKX high maks 3.611,2, sengketa diputuskan Binance)",
       "created": "23 Des 2026, 04:03 WIB"
     },
     {
@@ -143,7 +143,7 @@
       "reward_pct": 2.7,
       "ratio": "1:2,71",
       "status": "HIT SL",
-      "note": "HIT SL 03:00 WIB — SL 65,97 tersentuh pada candle 5m 23 Des 03:00 WIB (high 66,156 saat room mengunci, high final candle 66,33, low 65,575); flip 02:50 WIB di tengah zona 65,32. Alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 03:00 WIB — SL 65,97 tersentuh pada candle 5m 23 Des 03:00 WIB (high 66,156 saat room mengunci, high final candle 66,33, low 65,575); flip 02:50 WIB di tengah zona 65,32. Alasan: flip terjadi justru pada displacement bullish candle 5m 02:50 (close 65,325, high 65,481) sesudah CHOCH bullish m15 02:45 (close OKX 65,606 menembus HH 02:00 64,919) — harga tidak pernah turun mendekati TP 63,38–63,73 sesudah flip (low 5m terendah 65,048 pada candle 02:55), lalu lanjut naik menembus zona entry sampai SL di atas swing LH 65,903 + buffer 0,1% tersentuh 03:00; SL kena sebelum candle evaluasi A5 (03:45) sehingga TP/SL yang berlaku. Pelajaran: MENUNGGU Short yang flip-nya dipicu displacement bullish berlawanan arah = tesis Short sudah gugur saat entry terisi; dicatat, metode tidak diubah (perbaikan 1-1 hanya atas perintah Bang Andri)",
       "created": "22 Des 2026, 22:57 WIB"
     },
     {
