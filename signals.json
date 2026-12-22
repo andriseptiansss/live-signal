@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-23 00:20 WIB",
+  "generated_at_wib": "2026-12-23 00:30 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -12,16 +12,16 @@
   ],
   "stats": {
     "total": 187,
-    "hit_tp": 32,
+    "hit_tp": 33,
     "hit_sl": 54,
     "invalid": 84,
     "exit_dini": 15,
-    "running": 1,
+    "running": 0,
     "waiting": 1,
-    "winrate": 37.2,
-    "total_reward_pct": 70.46,
+    "winrate": 37.9,
+    "total_reward_pct": 71.77,
     "total_lose_pct": 40.71,
-    "net_reward_pct": 29.75
+    "net_reward_pct": 31.06
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45100.6,
-      "change_24h_pct": 0.22,
+      "last": 45013.4,
+      "change_24h_pct": -0.05,
       "high_24h": 45888.8,
       "low_24h": 44423.0
     },
     "ETHUSDT.P": {
-      "last": 1464.46,
-      "change_24h_pct": -0.9,
+      "last": 1459.22,
+      "change_24h_pct": -1.38,
       "high_24h": 1514.99,
       "low_24h": 1444.0
     },
     "BNBUSDT.P": {
-      "last": 440.38,
-      "change_24h_pct": 0.26,
+      "last": 439.5,
+      "change_24h_pct": -0.06,
       "high_24h": 447.56,
       "low_24h": 434.8
     },
     "SOLUSDT.P": {
-      "last": 57.18,
-      "change_24h_pct": -0.1,
+      "last": 56.92,
+      "change_24h_pct": -0.7,
       "high_24h": 58.31,
       "low_24h": 56.44
     },
     "XAUUSDT.P": {
-      "last": 3596.4,
-      "change_24h_pct": -0.87,
+      "last": 3594.4,
+      "change_24h_pct": -0.91,
       "high_24h": 3636.2,
       "low_24h": 3574.0
     },
     "LINKUSDT.P": {
-      "last": 7.531,
-      "change_24h_pct": -1.56,
+      "last": 7.491,
+      "change_24h_pct": -1.96,
       "high_24h": 7.762,
       "low_24h": 7.474
     },
     "HYPEUSDT.P": {
-      "last": 64.429,
-      "change_24h_pct": -2.25,
+      "last": 64.39,
+      "change_24h_pct": -2.15,
       "high_24h": 66.466,
       "low_24h": 63.38
     }
@@ -142,7 +142,7 @@
       "risk_pct": 0.62,
       "reward_pct": 1.31,
       "ratio": "1:2,11",
-      "status": "BERJALAN",
+      "status": "HIT TP",
       "note": "",
       "created": "22 Des 2026, 22:19 WIB"
     },
