@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-22 21:40 WIB",
+  "generated_at_wib": "2026-12-22 21:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45342.4,
-      "change_24h_pct": 1.17,
+      "last": 45353.3,
+      "change_24h_pct": 1.2,
       "high_24h": 45888.8,
       "low_24h": 44423.0
     },
     "ETHUSDT.P": {
-      "last": 1473.34,
+      "last": 1473.74,
       "change_24h_pct": -0.17,
       "high_24h": 1514.99,
       "low_24h": 1444.0
     },
     "BNBUSDT.P": {
-      "last": 443.14,
-      "change_24h_pct": 1.3,
+      "last": 443.0,
+      "change_24h_pct": 1.24,
       "high_24h": 447.56,
       "low_24h": 434.8
     },
     "SOLUSDT.P": {
-      "last": 57.44,
-      "change_24h_pct": -0.07,
+      "last": 57.48,
+      "change_24h_pct": -0.02,
       "high_24h": 58.31,
       "low_24h": 56.44
     },
     "XAUUSDT.P": {
-      "last": 3603.5,
-      "change_24h_pct": -0.93,
+      "last": 3618.2,
+      "change_24h_pct": -0.58,
       "high_24h": 3641.8,
       "low_24h": 3574.0
     },
     "LINKUSDT.P": {
-      "last": 7.591,
-      "change_24h_pct": -1.15,
+      "last": 7.588,
+      "change_24h_pct": -1.13,
       "high_24h": 7.762,
       "low_24h": 7.474
     },
     "HYPEUSDT.P": {
-      "last": 65.493,
-      "change_24h_pct": -0.91,
+      "last": 65.46,
+      "change_24h_pct": -0.77,
       "high_24h": 67.408,
       "low_24h": 63.38
     }
@@ -119,7 +119,7 @@
       "reward_pct": 1.13,
       "ratio": "1:2,37",
       "status": "HIT SL",
-      "note": "HIT SL 21:30 WIB — SL 57,58 tersentuh pada candle 5m 22 Des 21:30 WIB (high 57,63, low 57,25). Alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 21:30 WIB — SL 57,58 tersentuh pada candle 5m 22 Des 21:30 WIB (high 57,63, low 57,25). Alasan: sesudah flip 20:35 harga hanya turun ke low 57,07 (TP 56,44–56,88 tidak pernah didekati), lalu rebound bullish serentak mulai candle 21:00 membawa SOL kembali di atas zona entry 57,09–57,52 (high 5m 21:05 57,56 nyaris SL) sampai SL di atas swing LH 57,52 + buffer 0,1% tersentuh 21:30 — follow-through BOS bearish 20:00 gagal; SL kena sebelum candle evaluasi A5 (tutup 21:35) sehingga TP/SL yang berlaku. Pelajaran: follow-through yang berhenti jauh dari TP lalu berbalik menembus zona entry = tesis Short gugur; dicatat, metode tidak diubah (perbaikan 1-1 hanya atas perintah Bang Andri)",
       "created": "22 Des 2026, 20:23 WIB"
     },
     {
