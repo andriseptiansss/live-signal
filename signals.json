@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-22 21:30 WIB",
+  "generated_at_wib": "2026-12-22 21:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -13,15 +13,15 @@
   "stats": {
     "total": 185,
     "hit_tp": 32,
-    "hit_sl": 53,
+    "hit_sl": 54,
     "invalid": 84,
     "exit_dini": 14,
-    "running": 2,
+    "running": 1,
     "waiting": 0,
-    "winrate": 37.6,
+    "winrate": 37.2,
     "total_reward_pct": 70.46,
-    "total_lose_pct": 40.1,
-    "net_reward_pct": 30.36
+    "total_lose_pct": 40.58,
+    "net_reward_pct": 29.88
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45412.3,
-      "change_24h_pct": 1.03,
+      "last": 45342.4,
+      "change_24h_pct": 1.17,
       "high_24h": 45888.8,
       "low_24h": 44423.0
     },
     "ETHUSDT.P": {
-      "last": 1477.54,
-      "change_24h_pct": -0.09,
+      "last": 1473.34,
+      "change_24h_pct": -0.17,
       "high_24h": 1514.99,
       "low_24h": 1444.0
     },
     "BNBUSDT.P": {
-      "last": 443.8,
+      "last": 443.14,
       "change_24h_pct": 1.3,
       "high_24h": 447.56,
       "low_24h": 434.8
     },
     "SOLUSDT.P": {
-      "last": 57.55,
-      "change_24h_pct": 0.09,
+      "last": 57.44,
+      "change_24h_pct": -0.07,
       "high_24h": 58.31,
       "low_24h": 56.44
     },
     "XAUUSDT.P": {
       "last": 3603.5,
-      "change_24h_pct": -0.73,
+      "change_24h_pct": -0.93,
       "high_24h": 3641.8,
       "low_24h": 3574.0
     },
     "LINKUSDT.P": {
-      "last": 7.619,
-      "change_24h_pct": -1.12,
+      "last": 7.591,
+      "change_24h_pct": -1.15,
       "high_24h": 7.762,
       "low_24h": 7.474
     },
     "HYPEUSDT.P": {
-      "last": 65.742,
-      "change_24h_pct": -0.51,
+      "last": 65.493,
+      "change_24h_pct": -0.91,
       "high_24h": 67.408,
       "low_24h": 63.38
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.48,
       "reward_pct": 1.13,
       "ratio": "1:2,37",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 21:30 WIB — SL 57,58 tersentuh pada candle 5m 22 Des 21:30 WIB (high 57,63, low 57,25). Alasan + pelajaran menyusul di cek per jam",
       "created": "22 Des 2026, 20:23 WIB"
     },
     {
