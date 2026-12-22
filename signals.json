@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-22 20:30 WIB",
+  "generated_at_wib": "2026-12-22 20:40 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -16,8 +16,8 @@
     "hit_sl": 53,
     "invalid": 84,
     "exit_dini": 13,
-    "running": 1,
-    "waiting": 2,
+    "running": 2,
+    "waiting": 1,
     "winrate": 37.6,
     "total_reward_pct": 70.46,
     "total_lose_pct": 39.7,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 45199.5,
-      "change_24h_pct": 0.54,
+      "last": 45179.2,
+      "change_24h_pct": 0.38,
       "high_24h": 45888.8,
       "low_24h": 44423.0
     },
     "ETHUSDT.P": {
-      "last": 1467.89,
-      "change_24h_pct": -0.94,
+      "last": 1466.82,
+      "change_24h_pct": -1.02,
       "high_24h": 1514.99,
       "low_24h": 1444.0
     },
     "BNBUSDT.P": {
-      "last": 442.35,
-      "change_24h_pct": 0.93,
+      "last": 441.92,
+      "change_24h_pct": 0.96,
       "high_24h": 447.56,
       "low_24h": 434.8
     },
     "SOLUSDT.P": {
-      "last": 57.14,
-      "change_24h_pct": -0.85,
+      "last": 57.18,
+      "change_24h_pct": -0.78,
       "high_24h": 58.31,
       "low_24h": 56.44
     },
     "XAUUSDT.P": {
-      "last": 3585.6,
-      "change_24h_pct": -1.67,
-      "high_24h": 3646.4,
+      "last": 3587.9,
+      "change_24h_pct": -1.53,
+      "high_24h": 3643.5,
       "low_24h": 3574.0
     },
     "LINKUSDT.P": {
-      "last": 7.591,
-      "change_24h_pct": -1.57,
+      "last": 7.589,
+      "change_24h_pct": -1.4,
       "high_24h": 7.762,
       "low_24h": 7.474
     },
     "HYPEUSDT.P": {
-      "last": 65.156,
-      "change_24h_pct": -0.88,
+      "last": 65.191,
+      "change_24h_pct": -0.74,
       "high_24h": 67.408,
       "low_24h": 63.38
     }
@@ -118,7 +118,7 @@
       "risk_pct": 0.48,
       "reward_pct": 1.13,
       "ratio": "1:2,37",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "22 Des 2026, 20:23 WIB"
     },
