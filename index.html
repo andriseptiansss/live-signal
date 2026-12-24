@@ -123,6 +123,9 @@
   <h2 class="sec">Statistik Backtest (24 Nov – 1 Des 2026)</h2>
   <div class="stats" id="stats"></div>
 
+  <h2 class="sec">Statistik Pattern Triangle/Flag — Binance Futures 5m/15m</h2>
+  <div class="stats" id="patternStats"></div>
+
   <h2 class="sec">Daftar Sinyal <span class="meta" style="font-weight:400">— terbaru di atas</span></h2>
   <div class="lev-panel">
     <div class="lev-title">Simulasi Leverage</div>
@@ -365,7 +368,24 @@ function getLiveSignal(s) {
   try { return evalSignalLive(s); } catch (e) { return s; }
 }
 
+function renderPatternStats() {
+  const p = data.pattern_stats || {};
+  const wr = (p.winrate_pct === null || p.winrate_pct === undefined) ? '—' : (Math.round(p.winrate_pct * 100) / 100).toFixed(2).replace('.', ',') + '%';
+  const items = [
+    ['Total setup', p.total ?? '—', ''],
+    ['HIT TP', p.hit_tp ?? '—', 'green'],
+    ['HIT SL', p.hit_sl ?? '—', 'red'],
+    ['Tidak valid', p.tidak_valid ?? '—', ''],
+    ['Berjalan', p.berjalan ?? '—', 'blue'],
+    ['Menunggu entry', p.menunggu_entry ?? '—', ''],
+    ['Winrate pattern', wr, 'green'],
+  ];
+  $('patternStats').innerHTML = items.map(([k, v, c]) =>
+    '<div class="stat"><div class="k">' + k + '</div><div class="v ' + c + '">' + v + '</div></div>').join('');
+}
+
 function renderStats() {
+  renderPatternStats();
   // Statistik dihitung dari status LIVE (evaluasi otomatis) supaya cocok dengan daftar sinyal.
   const liveList = (data.signals || []).map(getLiveSignal);
   const s = {
