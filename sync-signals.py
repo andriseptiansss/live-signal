@@ -259,6 +259,7 @@ def main():
         "pdh_pdl": pdh_pdl,
         "prices": prices,
         "signals": signals,
+        "pattern_stats": json.loads((HERE.parent / "goals/btcusdt-daily-analysis/hidden_files/pattern-winrate.json").read_text(encoding="utf-8")) if (HERE.parent / "goals/btcusdt-daily-analysis/hidden_files/pattern-winrate.json").exists() else {},
     }
     tmp = OUT.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
