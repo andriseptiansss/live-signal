@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-24 21:40 WIB",
+  "generated_at_wib": "2026-12-24 21:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,46 +55,46 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 48444.7,
-      "change_24h_pct": 4.55,
-      "high_24h": 48754.4,
+      "last": 48932.0,
+      "change_24h_pct": 5.16,
+      "high_24h": 48987.6,
       "low_24h": 46106.4
     },
     "ETHUSDT.P": {
-      "last": 1564.34,
-      "change_24h_pct": 5.17,
-      "high_24h": 1578.61,
+      "last": 1576.47,
+      "change_24h_pct": 5.46,
+      "high_24h": 1579.99,
       "low_24h": 1481.01
     },
     "BNBUSDT.P": {
-      "last": 462.48,
-      "change_24h_pct": 3.69,
-      "high_24h": 465.21,
+      "last": 465.09,
+      "change_24h_pct": 3.99,
+      "high_24h": 465.45,
       "low_24h": 444.88
     },
     "SOLUSDT.P": {
-      "last": 60.42,
-      "change_24h_pct": 3.78,
-      "high_24h": 60.89,
+      "last": 61.0,
+      "change_24h_pct": 4.4,
+      "high_24h": 61.08,
       "low_24h": 57.88
     },
     "XAUUSDT.P": {
-      "last": 3641.0,
-      "change_24h_pct": 1.34,
+      "last": 3643.0,
+      "change_24h_pct": 1.42,
       "high_24h": 3667.7,
       "low_24h": 3575.4
     },
     "LINKUSDT.P": {
-      "last": 7.871,
-      "change_24h_pct": 4.09,
+      "last": 7.914,
+      "change_24h_pct": 4.35,
       "high_24h": 7.934,
       "low_24h": 7.528
     },
     "HYPEUSDT.P": {
-      "last": 68.964,
-      "change_24h_pct": 5.65,
+      "last": 69.327,
+      "change_24h_pct": 5.53,
       "high_24h": 69.977,
-      "low_24h": 65.268
+      "low_24h": 65.301
     }
   },
   "signals": [
@@ -167,7 +167,7 @@
       "reward_pct": 2.27,
       "ratio": "1:8,79",
       "status": "HIT SL",
-      "note": "HIT SL 20:00 WIB — SL 464,46 tersentuh pada candle 5m 24 Des 20:00 WIB (high 464,94, low 463,69; flip 19:35, enteredPrice 463,265). Alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 20:00 WIB — SL 464,46 tersentuh pada candle 5m 24 Des 20:00 WIB (high 464,94, low 463,69; flip 19:35, enteredPrice 463,265). Alasan: Short lahir 18:03 saat filter NETRAL (3/6 di atas PDH) dari BOS bearish 17:15, tetapi pasar berbalik RELI — saat flip 19:35 filter sudah 5/6 di atas PDH, BNB reclaim di atas PDH 462,36, close 15m 19:45 Binance 464,16 di atas atap zona 464,0 (zona rusak), candle 5m 20:00 high OKX 464,94 / Binance 465,45 menembus SL — terkonfirmasi kedua bursa. Pelajaran: retest zona Short lama di tengah reli yang menguat rawan disapu; BOS 17:15 sudah basi saat flip dan tidak ada follow-through turun. Dicatat sebagai pelajaran saja, metode tidak diubah",
       "created": "24 Des 2026, 18:03 WIB"
     },
     {
@@ -4972,8 +4972,8 @@
     }
   ],
   "pattern_stats": {
-    "total": 1,
-    "menunggu_entry": 0,
+    "total": 3,
+    "menunggu_entry": 2,
     "berjalan": 1,
     "hit_tp": 0,
     "hit_sl": 0,
