@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-24 22:40 WIB",
+  "generated_at_wib": "2026-12-24 22:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,46 +55,46 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 49352.2,
-      "change_24h_pct": 6.52,
+      "last": 49225.8,
+      "change_24h_pct": 5.91,
       "high_24h": 49899.0,
-      "low_24h": 46303.7
+      "low_24h": 46444.5
     },
     "ETHUSDT.P": {
-      "last": 1579.35,
-      "change_24h_pct": 6.07,
+      "last": 1574.01,
+      "change_24h_pct": 5.28,
       "high_24h": 1603.87,
-      "low_24h": 1487.76
+      "low_24h": 1494.2
     },
     "BNBUSDT.P": {
-      "last": 466.5,
-      "change_24h_pct": 4.4,
+      "last": 466.01,
+      "change_24h_pct": 4.01,
       "high_24h": 471.79,
-      "low_24h": 446.71
+      "low_24h": 447.88
     },
     "SOLUSDT.P": {
-      "last": 61.38,
-      "change_24h_pct": 5.65,
+      "last": 61.24,
+      "change_24h_pct": 4.9,
       "high_24h": 62.24,
-      "low_24h": 58.09
+      "low_24h": 58.33
     },
     "XAUUSDT.P": {
-      "last": 3644.7,
-      "change_24h_pct": 1.67,
+      "last": 3643.4,
+      "change_24h_pct": 1.53,
       "high_24h": 3667.7,
       "low_24h": 3582.8
     },
     "LINKUSDT.P": {
-      "last": 7.997,
-      "change_24h_pct": 5.57,
+      "last": 7.998,
+      "change_24h_pct": 5.21,
       "high_24h": 8.102,
-      "low_24h": 7.568
+      "low_24h": 7.598
     },
     "HYPEUSDT.P": {
-      "last": 69.186,
-      "change_24h_pct": 5.02,
+      "last": 68.94,
+      "change_24h_pct": 4.31,
       "high_24h": 69.977,
-      "low_24h": 65.828
+      "low_24h": 66.072
     }
   },
   "signals": [
@@ -4973,11 +4973,11 @@
   ],
   "pattern_stats": {
     "total": 12,
-    "menunggu_entry": 8,
-    "berjalan": 4,
-    "hit_tp": 0,
+    "menunggu_entry": 4,
+    "berjalan": 7,
+    "hit_tp": 1,
     "hit_sl": 0,
     "tidak_valid": 0,
-    "winrate_pct": null
+    "winrate_pct": 100.0
   }
 }
