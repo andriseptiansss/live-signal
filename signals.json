@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-24 22:10 WIB",
+  "generated_at_wib": "2026-12-24 22:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -13,15 +13,15 @@
   "stats": {
     "total": 203,
     "hit_tp": 35,
-    "hit_sl": 59,
+    "hit_sl": 60,
     "invalid": 92,
     "exit_dini": 15,
-    "running": 1,
+    "running": 0,
     "waiting": 1,
-    "winrate": 37.2,
+    "winrate": 36.8,
     "total_reward_pct": 73.24,
-    "total_lose_pct": 44.13,
-    "net_reward_pct": 29.11
+    "total_lose_pct": 44.94,
+    "net_reward_pct": 28.3
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,46 +55,46 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 49629.2,
-      "change_24h_pct": 6.49,
-      "high_24h": 49780.0,
-      "low_24h": 46106.4
+      "last": 49359.8,
+      "change_24h_pct": 6.94,
+      "high_24h": 49899.0,
+      "low_24h": 46155.0
     },
     "ETHUSDT.P": {
-      "last": 1593.48,
-      "change_24h_pct": 6.35,
-      "high_24h": 1596.69,
-      "low_24h": 1481.01
+      "last": 1582.33,
+      "change_24h_pct": 6.42,
+      "high_24h": 1603.87,
+      "low_24h": 1486.69
     },
     "BNBUSDT.P": {
-      "last": 469.44,
-      "change_24h_pct": 4.8,
-      "high_24h": 470.1,
-      "low_24h": 444.88
+      "last": 468.02,
+      "change_24h_pct": 5.1,
+      "high_24h": 471.79,
+      "low_24h": 445.27
     },
     "SOLUSDT.P": {
-      "last": 61.79,
-      "change_24h_pct": 5.82,
-      "high_24h": 61.92,
-      "low_24h": 57.88
+      "last": 61.7,
+      "change_24h_pct": 6.31,
+      "high_24h": 62.24,
+      "low_24h": 58.02
     },
     "XAUUSDT.P": {
-      "last": 3652.3,
-      "change_24h_pct": 1.92,
+      "last": 3652.8,
+      "change_24h_pct": 2.07,
       "high_24h": 3667.7,
-      "low_24h": 3575.4
+      "low_24h": 3578.6
     },
     "LINKUSDT.P": {
-      "last": 8.028,
-      "change_24h_pct": 5.92,
-      "high_24h": 8.043,
-      "low_24h": 7.528
+      "last": 8.01,
+      "change_24h_pct": 6.19,
+      "high_24h": 8.102,
+      "low_24h": 7.541
     },
     "HYPEUSDT.P": {
-      "last": 69.736,
-      "change_24h_pct": 6.13,
+      "last": 69.234,
+      "change_24h_pct": 5.73,
       "high_24h": 69.977,
-      "low_24h": 65.301
+      "low_24h": 65.473
     }
   },
   "signals": [
@@ -118,8 +118,8 @@
       "risk_pct": 0.81,
       "reward_pct": 1.71,
       "ratio": "1:2,10",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "HIT SL",
+      "note": "HIT SL 22:10 WIB — SL 69,93 tersentuh pada candle 5m 24 Des 22:10 WIB (high 69,939, low 69,67; flip 21:50, enteredPrice 69,36). Alasan + pelajaran menyusul di cek per jam",
       "created": "24 Des 2026, 21:03 WIB"
     },
     {
@@ -143,7 +143,7 @@
       "reward_pct": 2.01,
       "ratio": "1:4,30",
       "status": "HIT SL",
-      "note": "HIT SL 21:50 WIB — SL 7,94 tersentuh pada candle 5m 24 Des 21:50 WIB (high 7,943, low 7,889; flip 21:50, enteredPrice 7,90). Alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 21:50 WIB — SL 7,94 tersentuh pada candle 5m 24 Des 21:50 WIB (high 7,943, low 7,889; flip 21:50, enteredPrice 7,90). Alasan: Short lahir 21:03 saat filter NETRAL (3/6 di atas PDH) dari BOS bearish 20:45, tetapi pasar berbalik RELI — saat flip 21:50 filter sudah 5/6 di atas PDH (BTC/ETH/BNB/SOL/LINK), LINK reclaim di atas PDH 7,885, candle 5m 21:50 high OKX 7,943 / Binance 7,945 menembus SL 7,94 pada candle yang sama dengan flip, close 15m 21:45 Binance 7,926 di atas atap zona 7,92 (zona rusak) — terkonfirmasi kedua bursa. Pelajaran: retest zona Short lama di tengah reli yang menguat rawan disapu sampai SL; BOS bearish lanjutan 21:30 (close 7,861) tidak ada follow-through turun dan langsung dibalik candle 21:45. Dicatat sebagai pelajaran saja, metode tidak diubah",
       "created": "24 Des 2026, 21:03 WIB"
     },
     {
@@ -4972,8 +4972,8 @@
     }
   ],
   "pattern_stats": {
-    "total": 3,
-    "menunggu_entry": 1,
+    "total": 8,
+    "menunggu_entry": 6,
     "berjalan": 2,
     "hit_tp": 0,
     "hit_sl": 0,
