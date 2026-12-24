@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-24 19:40 WIB",
+  "generated_at_wib": "2026-12-24 19:50 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -16,8 +16,8 @@
     "hit_sl": 57,
     "invalid": 92,
     "exit_dini": 15,
-    "running": 0,
-    "waiting": 2,
+    "running": 1,
+    "waiting": 1,
     "winrate": 38.0,
     "total_reward_pct": 73.24,
     "total_lose_pct": 43.4,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 48466.6,
-      "change_24h_pct": 2.42,
+      "last": 48412.1,
+      "change_24h_pct": 2.32,
       "high_24h": 48529.8,
       "low_24h": 46106.4
     },
     "ETHUSDT.P": {
-      "last": 1567.16,
-      "change_24h_pct": 2.93,
+      "last": 1566.12,
+      "change_24h_pct": 2.84,
       "high_24h": 1576.34,
       "low_24h": 1481.01
     },
     "BNBUSDT.P": {
-      "last": 463.27,
-      "change_24h_pct": 2.48,
+      "last": 462.96,
+      "change_24h_pct": 2.38,
       "high_24h": 464.89,
       "low_24h": 444.82
     },
     "SOLUSDT.P": {
-      "last": 60.55,
-      "change_24h_pct": 2.18,
+      "last": 60.56,
+      "change_24h_pct": 2.3,
       "high_24h": 60.64,
       "low_24h": 57.88
     },
     "XAUUSDT.P": {
-      "last": 3645.1,
-      "change_24h_pct": 1.11,
+      "last": 3643.0,
+      "change_24h_pct": 0.96,
       "high_24h": 3667.7,
       "low_24h": 3575.4
     },
     "LINKUSDT.P": {
-      "last": 7.909,
-      "change_24h_pct": 2.63,
+      "last": 7.882,
+      "change_24h_pct": 2.02,
       "high_24h": 7.934,
       "low_24h": 7.528
     },
     "HYPEUSDT.P": {
-      "last": 69.261,
-      "change_24h_pct": 3.87,
+      "last": 69.1,
+      "change_24h_pct": 3.69,
       "high_24h": 69.977,
       "low_24h": 65.123
     }
@@ -118,7 +118,7 @@
       "risk_pct": 0.26,
       "reward_pct": 2.27,
       "ratio": "1:8,79",
-      "status": "MENUNGGU",
+      "status": "BERJALAN",
       "note": "",
       "created": "24 Des 2026, 18:03 WIB"
     },
@@ -4924,12 +4924,12 @@
     }
   ],
   "pattern_stats": {
-    "total": 4,
-    "menunggu_entry": 3,
+    "total": 8,
+    "menunggu_entry": 6,
     "berjalan": 1,
     "hit_tp": 0,
-    "hit_sl": 0,
+    "hit_sl": 1,
     "tidak_valid": 0,
-    "winrate_pct": null
+    "winrate_pct": 0.0
   }
 }
