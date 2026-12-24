@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-24 09:00 WIB",
+  "generated_at_wib": "2026-12-24 09:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 47103.0,
-      "change_24h_pct": -0.28,
+      "last": 47203.1,
+      "change_24h_pct": 0.72,
       "high_24h": 47538.6,
       "low_24h": 46106.4
     },
     "ETHUSDT.P": {
-      "last": 1531.18,
-      "change_24h_pct": 0.45,
+      "last": 1534.37,
+      "change_24h_pct": 1.6,
       "high_24h": 1538.8,
       "low_24h": 1481.01
     },
     "BNBUSDT.P": {
-      "last": 453.63,
-      "change_24h_pct": -0.04,
+      "last": 454.31,
+      "change_24h_pct": 0.89,
       "high_24h": 456.4,
       "low_24h": 444.82
     },
     "SOLUSDT.P": {
-      "last": 59.06,
-      "change_24h_pct": 0.37,
+      "last": 59.21,
+      "change_24h_pct": 1.61,
       "high_24h": 59.85,
       "low_24h": 57.88
     },
     "XAUUSDT.P": {
-      "last": 3630.6,
-      "change_24h_pct": 0.72,
+      "last": 3628.5,
+      "change_24h_pct": 0.45,
       "high_24h": 3634.7,
       "low_24h": 3575.4
     },
     "LINKUSDT.P": {
-      "last": 7.769,
-      "change_24h_pct": 0.77,
-      "high_24h": 7.774,
+      "last": 7.788,
+      "change_24h_pct": 1.78,
+      "high_24h": 7.79,
       "low_24h": 7.528
     },
     "HYPEUSDT.P": {
-      "last": 68.324,
-      "change_24h_pct": 2.03,
+      "last": 68.436,
+      "change_24h_pct": 3.35,
       "high_24h": 69.45,
       "low_24h": 65.123
     }
@@ -119,7 +119,7 @@
       "reward_pct": 1.69,
       "ratio": "1:1,98",
       "status": "HIT SL",
-      "note": "HIT SL 08:50 WIB — SL 7,75 tersentuh pada candle 5m 24 Des 08:50 WIB (high 7,756, low 7,746); alasan + pelajaran menyusul di cek per jam",
+      "note": "HIT SL 08:50 WIB — SL 7,75 tersentuh pada candle 5m 24 Des 08:50 WIB (high 7,756, low 7,746; flip 05:00, enteredPrice 7,68). Alasan: struktur berbalik bullish pagi hari — close 15m Binance 08:30 7,748 menembus swing high lokal 7,741 (BOS bullish), close 08:45 7,764 tutup di atas SL 7,75, high 08:45 7,776; TP 7,53–7,58 tidak tercapai. Pelajaran: Short yang bertahan melewati pergantian hari lalu sideways Asia rawan dibalik BOS berlawanan sebelum SL — BOS bullish 08:30 sudah memberi peringatan struktur, tapi exit dini BOS sedang dinonaktifkan (perintah 8 Des 2026) sehingga sinyal tetap berjalan sampai SL sesuai aturan; catat sebagai biaya jeda exit dini, bukan alasan mengubah metode tanpa perintah Bang Andri",
       "created": "24 Des 2026, 04:48 WIB"
     },
     {
