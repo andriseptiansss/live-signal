@@ -18,12 +18,15 @@ def main():
     hist = json.load(open(HF / "trendline-history.json")) if (HF / "trendline-history.json").exists() else []
     req = urllib.request.Request("https://www.binance.com/fapi/v1/ticker/price",
                                  headers={"User-Agent": "Mozilla/5.0"})
-    prices = {t["symbol"]: float(t["price"]) for t in json.load(urllib.request.urlopen(req, timeout=20))}
+    try:
+        prices = {t["symbol"]: float(t["price"]) for t in json.load(urllib.request.urlopen(req, timeout=20))}
+    except Exception:
+        prices = {}  # Binance 418/rate limit: pakai harga kandidat baseline
     now_ms = int(time.time() * 1000)
     menunggu, berjalan = [], []
     for cand in base["candidates"]:
         sym = cand["symbol"]
-        price = prices.get(sym)
+        price = prices.get(sym) or cand.get("price")
         if not price:
             continue
         a = cand.get("line_anchors") or cand["anchors"]
