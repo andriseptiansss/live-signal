@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-25 22:10 WIB",
+  "generated_at_wib": "2026-12-25 22:20 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 215,
     "hit_tp": 35,
     "hit_sl": 61,
-    "invalid": 102,
+    "invalid": 104,
     "exit_dini": 15,
     "running": 0,
-    "waiting": 2,
+    "waiting": 0,
     "winrate": 36.5,
     "total_reward_pct": 73.24,
     "total_lose_pct": 45.43,
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 49300.0,
-      "change_24h_pct": -0.7,
+      "last": 49307.6,
+      "change_24h_pct": -0.11,
       "high_24h": 50686.0,
       "low_24h": 48171.0
     },
     "ETHUSDT.P": {
-      "last": 1569.78,
-      "change_24h_pct": -1.48,
+      "last": 1569.01,
+      "change_24h_pct": -0.89,
       "high_24h": 1624.99,
       "low_24h": 1525.0
     },
     "BNBUSDT.P": {
-      "last": 464.44,
-      "change_24h_pct": -1.08,
+      "last": 465.13,
+      "change_24h_pct": -0.64,
       "high_24h": 475.74,
       "low_24h": 456.07
     },
     "SOLUSDT.P": {
-      "last": 60.89,
-      "change_24h_pct": -1.55,
+      "last": 60.94,
+      "change_24h_pct": -1.3,
       "high_24h": 62.65,
       "low_24h": 59.54
     },
     "XAUUSDT.P": {
-      "last": 3644.8,
-      "change_24h_pct": -0.25,
-      "high_24h": 3654.8,
+      "last": 3645.1,
+      "change_24h_pct": -0.19,
+      "high_24h": 3654.0,
       "low_24h": 3631.9
     },
     "LINKUSDT.P": {
-      "last": 7.827,
-      "change_24h_pct": -2.54,
-      "high_24h": 8.102,
+      "last": 7.845,
+      "change_24h_pct": -2.1,
+      "high_24h": 8.077,
       "low_24h": 7.734
     },
     "HYPEUSDT.P": {
-      "last": 68.803,
-      "change_24h_pct": -1.34,
+      "last": 68.814,
+      "change_24h_pct": -0.64,
       "high_24h": 70.97,
       "low_24h": 68.104
     }
@@ -142,8 +142,8 @@
       "risk_pct": 0.24,
       "reward_pct": 1.91,
       "ratio": "1:8,04",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 22:05 WIB — TP tersentuh duluan candle 5m 22:05 (low 463,73 masuk TP 462,33–464,02, high 465,84) sebelum tengah zona 472,20 tersentuh; bukan HIT TP, di luar winrate",
       "created": "25 Des 2026, 20:18 WIB"
     },
     {
@@ -190,8 +190,8 @@
       "risk_pct": 0.33,
       "reward_pct": 2.19,
       "ratio": "1:6,66",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID 22:10 WIB — TP tersentuh duluan candle 5m 22:10 (low 49.200,4 masuk TP 49.159,7–49.229,6, high 49.320,6) sebelum tengah zona 50.294,7 tersentuh; bukan HIT TP, di luar winrate",
       "created": "25 Des 2026, 20:18 WIB"
     },
     {
@@ -5260,12 +5260,12 @@
     }
   ],
   "pattern_stats": {
-    "total": 25,
-    "menunggu_entry": 0,
-    "berjalan": 4,
+    "total": 26,
+    "menunggu_entry": 1,
+    "berjalan": 3,
     "hit_tp": 4,
-    "hit_sl": 11,
+    "hit_sl": 12,
     "tidak_valid": 6,
-    "winrate_pct": 26.666666666666668
+    "winrate_pct": 25.0
   }
 }
