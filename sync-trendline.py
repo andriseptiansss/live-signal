@@ -51,8 +51,19 @@ def main():
                                  dist_pct=round(dist, 2), touches=cand["touches"],
                                  slope_pct_day=cand["slope_pct_day"], status="MENUNGGU"))
     menunggu.sort(key=lambda r: r["dist_pct"])
+    bt = {}
+    btp = HF / "trendline-sentuhan-backtest.json"
+    if btp.exists():
+        bt = json.load(open(btp)).get("backtest_sentuhan3_sebulan", {})
+    # progres live dari riwayat selesai
+    tp_n = sum(1 for r in hist if r.get("status") == "HIT TP")
+    sl_n = sum(1 for r in hist if r.get("status") == "HIT SL")
+    live = dict(setup=len(hist), hit_tp=tp_n, hit_sl=sl_n,
+                winrate_pct=round(tp_n/(tp_n+sl_n)*100, 2) if tp_n+sl_n else None,
+                profit_r=tp_n-sl_n)
     out = dict(updated=datetime.now(WIB).isoformat(timespec="seconds"),
-               menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1])
+               menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1],
+               backtest=bt, live=live)
     json.dump(out, open(HERE / "trendline.json", "w"))
     print(f"trendline.json: menunggu {len(menunggu)}, berjalan {len(berjalan)}, selesai {len(out['selesai'])}")
 
