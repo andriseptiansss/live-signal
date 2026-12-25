@@ -28,7 +28,7 @@ def main():
             continue
         a = cand.get("line_anchors") or cand["anchors"]
         (t0, y0), (t1, y1) = (a[0]["t"], a[0]["price"]), (a[-1]["t"], a[-1]["price"])
-        lv = math.exp(math.log(y0) + (math.log(y1) - math.log(y0)) * (now_ms - t0) / (t1 - t0))
+        lv = y0 + (y1 - y0) * (now_ms - t0) / (t1 - t0)  # linear seperti Binance
         bull = cand["direction"] == "bullish"
         dist = (price - lv) / lv * 100 if bull else (lv - price) / lv * 100
         st = state.get(sym, {})
