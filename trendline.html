@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Trendline 4h — Liquidity Hunter</title>
+<style>
+  body{background:#0e1117;color:#e6edf3;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:20px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:#8b949e;font-size:13px;margin-bottom:18px}
+  h2{font-size:16px;margin:24px 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px}
+  .sym{font-weight:700;font-size:16px}
+  .bull{color:#26a69a}.bear{color:#ef5350}
+  .row{display:flex;justify-content:space-between;font-size:13px;padding:2px 0;color:#c9d1d9}
+  .row b{color:#e6edf3;font-weight:600}
+  .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+  .menunggu{background:#3d2e00;color:#ffd54f}.berjalan{background:#003d33;color:#26a69a}
+  .hit-tp{background:#003d33;color:#26a69a}.hit-sl{background:#3d0000;color:#ef5350}
+  .empty{color:#8b949e;font-size:13px}
+  a{color:#42a5f5}
+</style>
+</head>
+<body>
+<h1>Dashboard Trendline 4h</h1>
+<div class="sub">Incar sentuhan ke-3 rejection candle 4h · SL di titik rejection · TP 1:1 · <span id="updated">memuat…</span> · <a href="./">Live Signal SMC</a></div>
+<h2>▶️ BERJALAN (<span id="nBerjalan">0</span>)</h2>
+<div class="grid" id="berjalan"></div>
+<h2>⏳ MENUNGGU (<span id="nMenunggu">0</span>)</h2>
+<div class="grid" id="menunggu"></div>
+<h2>✅ SELESAI</h2>
+<div class="grid" id="selesai"></div>
+<script>
+const fmt=p=>p==null?'—':(p>=1000?p.toLocaleString('id-ID',{maximumFractionDigits:1}):p>=1?p.toFixed(4):p.toPrecision(4));
+function card(s){
+  const dir=s.direction==='bullish';
+  const badge=s.status==='BERJALAN'?'berjalan':s.status==='MENUNGGU'?'menunggu':s.status==='HIT TP'?'hit-tp':'hit-sl';
+  let rows=`<div class="row"><span>1. Setup</span><b>${s.setup||''}</b></div>
+  <div class="row"><span>2. Entry</span><b>${fmt(s.entry)}</b></div>
+  <div class="row"><span>3. SL</span><b>${fmt(s.sl)}</b></div>
+  <div class="row"><span>4. TP</span><b>${fmt(s.tp)}</b></div>
+  <div class="row"><span>Harga sekarang</span><b>${fmt(s.price)}</b></div>`;
+  if(s.dist_pct!==undefined&&s.dist_pct!==null)rows+=`<div class="row"><span>Jarak ke trendline</span><b>${s.dist_pct.toFixed(2).replace('.',',')}%</b></div>`;
+  if(s.pnl_pct!==undefined&&s.pnl_pct!==null)rows+=`<div class="row"><span>PnL berjalan</span><b class="${s.pnl_pct>=0?'bull':'bear'}">${s.pnl_pct>=0?'+':''}${s.pnl_pct.toFixed(2).replace('.',',')}%</b></div>`;
+  return `<div class="card"><div class="sym ${dir?'bull':'bear'}">${dir?'🟢':'🔴'} ${s.symbol} ${s.direction.toUpperCase()} <span class="badge ${badge}">${s.status}</span></div>${rows}</div>`;
+}
+async function load(){
+  const d=await (await fetch('trendline.json?t='+Date.now())).json();
+  document.getElementById('updated').textContent='update '+new Date(d.updated).toLocaleString('id-ID');
+  document.getElementById('nBerjalan').textContent=d.berjalan.length;
+  document.getElementById('nMenunggu').textContent=d.menunggu.length;
+  document.getElementById('berjalan').innerHTML=d.berjalan.length?d.berjalan.map(card).join(''):'<div class="empty">Tidak ada sinyal berjalan.</div>';
+  document.getElementById('menunggu').innerHTML=d.menunggu.length?d.menunggu.map(card).join(''):'<div class="empty">Tidak ada kandidat menunggu.</div>';
+  document.getElementById('selesai').innerHTML=d.selesai.length?d.selesai.map(card).join(''):'<div class="empty">Belum ada sinyal selesai.</div>';
+}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
