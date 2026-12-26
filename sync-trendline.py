@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Sync dashboard trendline 4h -> trendline.json.
-Sumber: baseline + state monitor trendline di hidden_files goal
-btcusdt-daily-analysis. MENUNGGU = kandidat mendekati garis (incar
-sentuhan ke-3/4), BERJALAN = setup rejection aktif, SELESAI = riwayat
-HIT TP/SL dari trendline-history.json."""
+"""Sync dashboard trendline 4h -> trendline.json + payload dashboard ruang.
+SUMBER KEBENARAN MENUNGGU (Andri 26 Des 2026 23:50 WIB): MENUNGGU HANYA
+kandidat baseline lolos filter lawan, tanpa setup aktif — daftar yang sama
+di alert monitor, dashboard ruang, dan website. Kandidat watchlist gugur
+lawan bukan MENUNGGU (hanya pantau breakout->pattern 15m, diringkas di
+field pantau_breakout). BERJALAN = setup rejection aktif dari state,
+SELESAI = riwayat HIT TP/SL. Payload syncdashboard ditulis ke
+hidden_files/dashboard-trendline-payload.json supaya worker hook menyync
+dashboard ruang dari sumber yang persis sama, bukan menyusun manual."""
 import json, math, time, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -25,6 +29,8 @@ def main():
     now_ms = int(time.time() * 1000)
     menunggu, berjalan = [], []
     for cand in base["candidates"]:
+        if not cand.get("lolos_lawan"):
+            continue  # gugur lawan = watchlist breakout, bukan MENUNGGU
         sym = cand["symbol"]
         price = prices.get(sym) or cand.get("price")
         if not price:
@@ -59,6 +65,7 @@ def main():
                              setup=("Buy" if aktif["direction"] == "bullish" else "Sell") +
                                    " — sentuhan ke-3 rejection candle 4h",
                              entry=aktif["entry"], sl=aktif["sl"], tp=aktif["tp"],
+                             margin=7, max_leverage=aktif.get("max_leverage"),
                              price=price, pnl_pct=round(pnl, 2), status="BERJALAN"))
     menunggu.sort(key=lambda r: r["dist_pct"])
     bt = {}
@@ -71,11 +78,35 @@ def main():
     live = dict(setup=len(hist), hit_tp=tp_n, hit_sl=sl_n,
                 winrate_pct=round(tp_n/(tp_n+sl_n)*100, 2) if tp_n+sl_n else None,
                 profit_r=tp_n-sl_n)
-    out = dict(updated=datetime.now(WIB).isoformat(timespec="seconds"),
+    # Watchlist gugur lawan: ringkasan saja, BUKAN MENUNGGU.
+    pantau = []
+    wp = HF / "trendline-breakout-watchlist.json"
+    if wp.exists():
+        for cand in json.load(open(wp)).get("candidates", []):
+            if state.get(cand["symbol"], {}).get("setup_aktif"):
+                continue
+            pantau.append(dict(symbol=cand["symbol"], direction=cand["direction"],
+                               dist_pct=cand.get("dist_pct"),
+                               lawan_touches=cand.get("lawan_touches"),
+                               status="PANTAU BREAKOUT"))
+        pantau.sort(key=lambda r: abs(r["dist_pct"] or 99))
+    now = datetime.now(WIB)
+    out = dict(updated=now.isoformat(timespec="seconds"),
                menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1],
-               backtest=bt, live=live)
+               pantau_breakout=pantau, backtest=bt, live=live)
     json.dump(out, open(HERE / "trendline.json", "w"))
-    print(f"trendline.json: menunggu {len(menunggu)}, berjalan {len(berjalan)}, selesai {len(out['selesai'])}")
+    # Payload dashboard ruang dari sumber yang sama persis.
+    live_dash = dict(daftar=berjalan, setup=len(berjalan) + len(hist),
+                     hit_tp=tp_n, hit_sl=sl_n, profit_r=tp_n - sl_n,
+                     winrate_pct=live["winrate_pct"], modal_awal=100,
+                     margin_per_entry=7, mode="cross", leverage="maksimum",
+                     mulai="2026-12-26")
+    payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"),
+                   menunggu=menunggu, berjalan=berjalan,
+                   selesai=out["selesai"], backtest=bt, live=live_dash)
+    json.dump(payload, open(HF / "dashboard-trendline-payload.json", "w"))
+    print(f"trendline.json: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
+          f"berjalan {len(berjalan)}, pantau_breakout {len(pantau)}, selesai {len(out['selesai'])}")
 
 if __name__ == "__main__":
     main()
