@@ -16,12 +16,12 @@ def main():
     base = json.load(open(HF / "trendline-1h-baseline.json"))
     state = json.load(open(HF / "trendline-1h-state.json")) if (HF / "trendline-1h-state.json").exists() else {}
     hist = json.load(open(HF / "trendline-history.json")) if (HF / "trendline-history.json").exists() else []
-    req = urllib.request.Request("https://www.binance.com/fapi/v1/ticker/price",
-                                 headers={"User-Agent": "Mozilla/5.0"})
     try:
-        prices = {t["symbol"]: float(t["price"]) for t in json.load(urllib.request.urlopen(req, timeout=20))}
+        import sys; sys.path.insert(0, str(HF))
+        from api_guard import binance_get
+        prices = {t["symbol"]: float(t["price"]) for t in binance_get("/ticker/price")}
     except Exception:
-        prices = {}  # Binance 418/rate limit: pakai harga kandidat baseline
+        prices = {}  # cooldown/rate limit: pakai harga kandidat baseline
     now_ms = int(time.time() * 1000)
     menunggu, berjalan = [], []
     for cand in base["candidates"]:
@@ -35,16 +35,8 @@ def main():
         bull = cand["direction"] == "bullish"
         dist = (price - lv) / lv * 100 if bull else (lv - price) / lv * 100
         st = state.get(sym, {})
-        aktif = st.get("setup_aktif")
-        if aktif:
-            pnl = (price - aktif["entry"]) / aktif["entry"] * 100
-            if aktif["direction"] == "bearish":
-                pnl = -pnl
-            berjalan.append(dict(symbol=sym, direction=aktif["direction"],
-                                 setup=("Buy" if aktif["direction"] == "bullish" else "Sell") +
-                                       " — sentuhan ke-3 rejection candle 4h",
-                                 entry=aktif["entry"], sl=aktif["sl"], tp=aktif["tp"],
-                                 price=price, pnl_pct=round(pnl, 2), status="BERJALAN"))
+        if st.get("setup_aktif"):
+            continue  # setup BERJALAN tidak tampil sebagai MENUNGGU (SNX/SOL/ALICE dobel)
         else:
             menunggu.append(dict(symbol=sym, direction=cand["direction"],
                                  setup=("Buy" if bull else "Sell") +
@@ -53,6 +45,21 @@ def main():
                                  price=price, line=round(lv, 8),
                                  dist_pct=round(dist, 2), touches=cand["touches"],
                                  slope_pct_day=cand["slope_pct_day"], status="MENUNGGU"))
+    # BERJALAN dari state setup_aktif, walau pair keluar baseline (kasus SPELL)
+    cand_price = {c["symbol"]: c.get("price") for c in base["candidates"]}
+    for sym, st in state.items():
+        aktif = st.get("setup_aktif")
+        if not aktif:
+            continue
+        price = prices.get(sym) or cand_price.get(sym) or aktif["entry"]
+        pnl = (price - aktif["entry"]) / aktif["entry"] * 100
+        if aktif["direction"] == "bearish":
+            pnl = -pnl
+        berjalan.append(dict(symbol=sym, direction=aktif["direction"],
+                             setup=("Buy" if aktif["direction"] == "bullish" else "Sell") +
+                                   " — sentuhan ke-3 rejection candle 4h",
+                             entry=aktif["entry"], sl=aktif["sl"], tp=aktif["tp"],
+                             price=price, pnl_pct=round(pnl, 2), status="BERJALAN"))
     menunggu.sort(key=lambda r: r["dist_pct"])
     bt = {}
     btp = HF / "trendline-sentuhan-backtest.json"
