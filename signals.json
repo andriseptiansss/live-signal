@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-26 07:00 WIB",
+  "generated_at_wib": "2026-12-26 07:10 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -14,10 +14,10 @@
     "total": 216,
     "hit_tp": 35,
     "hit_sl": 61,
-    "invalid": 104,
+    "invalid": 105,
     "exit_dini": 15,
     "running": 0,
-    "waiting": 1,
+    "waiting": 0,
     "winrate": 36.5,
     "total_reward_pct": 73.24,
     "total_lose_pct": 45.43,
@@ -55,26 +55,26 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 49879.9,
-      "change_24h_pct": 1.48,
+      "last": 49842.5,
+      "change_24h_pct": 1.27,
       "high_24h": 50686.0,
       "low_24h": 49059.3
     },
     "ETHUSDT.P": {
-      "last": 1588.32,
-      "change_24h_pct": 1.87,
+      "last": 1586.64,
+      "change_24h_pct": 1.78,
       "high_24h": 1624.99,
       "low_24h": 1554.47
     },
     "BNBUSDT.P": {
-      "last": 467.39,
-      "change_24h_pct": 0.87,
+      "last": 467.06,
+      "change_24h_pct": 0.81,
       "high_24h": 475.74,
       "low_24h": 461.89
     },
     "SOLUSDT.P": {
-      "last": 61.3,
-      "change_24h_pct": 0.2,
+      "last": 61.26,
+      "change_24h_pct": 0.21,
       "high_24h": 62.65,
       "low_24h": 60.54
     },
@@ -85,14 +85,14 @@
       "low_24h": 3641.0
     },
     "LINKUSDT.P": {
-      "last": 7.938,
-      "change_24h_pct": 0.27,
+      "last": 7.939,
+      "change_24h_pct": 0.29,
       "high_24h": 8.077,
       "low_24h": 7.781
     },
     "HYPEUSDT.P": {
-      "last": 69.879,
-      "change_24h_pct": -0.67,
+      "last": 69.897,
+      "change_24h_pct": -0.56,
       "high_24h": 70.928,
       "low_24h": 68.61
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.34,
       "reward_pct": 2.84,
       "ratio": "1:8,35",
-      "status": "MENUNGGU",
-      "note": "",
+      "status": "TIDAK VALID",
+      "note": "TIDAK VALID kadaluarsa 07:00 WIB 26 Des — MENUNGGU sejak 01:33 WIB tidak terisi sampai pergantian hari trading (tengah zona 68,79 tidak tersentuh, low 5m terendah 68,955; TP 70,56–70,93 belum tersentuh, high tertinggi 70,50); bukan HIT TP/SL, di luar winrate",
       "created": "26 Des 2026, 01:33 WIB"
     },
     {
