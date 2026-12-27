@@ -22,10 +22,12 @@ def main():
     hist = json.load(open(HF / "trendline-history.json")) if (HF / "trendline-history.json").exists() else []
     try:
         import sys; sys.path.insert(0, str(HF))
-        from api_guard import binance_get
+        from market_data import get as binance_get, source_label
         prices = {t["symbol"]: float(t["price"]) for t in binance_get("/ticker/price")}
+        data_source = source_label()  # Binance utama, fallback OKX saat cooldown
     except Exception:
-        prices = {}  # cooldown/rate limit: pakai harga kandidat baseline
+        prices = {}  # kedua sumber gagal: pakai harga kandidat baseline
+        data_source = "cache baseline (Binance+OKX gagal)"
     now_ms = int(time.time() * 1000)
     menunggu, berjalan = [], []
     for cand in base["candidates"]:
@@ -91,7 +93,7 @@ def main():
                                status="PANTAU BREAKOUT"))
         pantau.sort(key=lambda r: abs(r["dist_pct"] or 99))
     now = datetime.now(WIB)
-    out = dict(updated=now.isoformat(timespec="seconds"),
+    out = dict(updated=now.isoformat(timespec="seconds"), data_source=data_source,
                menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1],
                pantau_breakout=pantau, backtest=bt, live=live)
     json.dump(out, open(HERE / "trendline.json", "w"))
@@ -101,11 +103,11 @@ def main():
                      winrate_pct=live["winrate_pct"], modal_awal=100,
                      margin_per_entry=7, mode="cross", leverage="maksimum",
                      mulai="2026-12-26")
-    payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"),
+    payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), data_source=data_source,
                    menunggu=menunggu, berjalan=berjalan,
                    selesai=out["selesai"], backtest=bt, live=live_dash)
     json.dump(payload, open(HF / "dashboard-trendline-payload.json", "w"))
-    print(f"trendline.json: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
+    print(f"trendline.json [{data_source}]: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
           f"berjalan {len(berjalan)}, pantau_breakout {len(pantau)}, selesai {len(out['selesai'])}")
 
 if __name__ == "__main__":
