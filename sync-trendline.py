@@ -8,13 +8,68 @@ field pantau_breakout). BERJALAN = setup rejection aktif dari state,
 SELESAI = riwayat HIT TP/SL. Payload syncdashboard ditulis ke
 hidden_files/dashboard-trendline-payload.json supaya worker hook menyync
 dashboard ruang dari sumber yang persis sama, bukan menyusun manual."""
-import json, math, time, urllib.request
+import json, math, shutil, subprocess, sys, time, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HF = Path.home() / "workspace/goals/btcusdt-daily-analysis/hidden_files"
 WIB = timezone(timedelta(hours=7))
+
+
+CHART_BASE = "https://andriseptiansss.github.io/live-signal/charts/"
+def chart_url(src_name, gen_symbol=None):
+    """Salin gambar analisa ke charts/ website, return URL publiknya.
+    Bila file belum ada dan gen_symbol diberi, generate chart trendline dulu."""
+    src = Path.home() / "workspace/your_files" / src_name
+    if not src.exists() and gen_symbol:
+        try:
+            subprocess.run([sys.executable, str(HF / "trendline_1h_chart.py"), gen_symbol],
+                           timeout=120, capture_output=True)
+        except Exception:
+            pass
+    if not src.exists():
+        return None
+    dst = HERE / "charts" / src_name
+    dst.parent.mkdir(exist_ok=True)
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+        shutil.copy2(src, dst)
+    return CHART_BASE + src_name
+
+def qm_setups(prices):
+    """Setup QM untuk dashboard: setup terposting/terpantau (qm-setups.json)
+    + kandidat scan QM 1h/15m terakhir yang belum ada di daftar itu."""
+    out, seen = [], set()
+    sp = HF / "qm-setups.json"
+    rows = json.load(open(sp)) if sp.exists() else []
+    for tf in ("1h", "15m"):
+        fp = HF / f"qm-{tf}-scan.json"
+        if fp.exists():
+            for c in json.load(open(fp)).get("candidates", []):
+                c = dict(c); c.setdefault("tf", tf)
+                c.setdefault("chart", f"{c['symbol'].lower()}-{tf}-qm-scan.png")
+                c.setdefault("status", "REJECTION" if c.get("rejection") else "MENUNGGU")
+                rows.append(c)
+    for r in rows:
+        key = (r["symbol"], r.get("tf"), r.get("entry"))
+        if key in seen:
+            continue
+        seen.add(key)
+        price = prices.get(r["symbol"]) or r.get("price")
+        bull = r.get("direction") == "bullish"
+        pnl = None
+        if price and r.get("entry"):
+            pnl = (price - r["entry"]) / r["entry"] * 100
+            if not bull: pnl = -pnl
+        out.append(dict(symbol=r["symbol"], tf=r.get("tf"), direction=r.get("direction"),
+                        setup=r.get("setup") or (("Buy" if bull else "Sell") +
+                            f" — QM {r.get('direction','').title()} mayor TF {r.get('tf')}"),
+                        zone_lo=r.get("zone_lo"), zone_hi=r.get("zone_hi"),
+                        entry=r.get("entry"), sl=r.get("sl"), tp=r.get("tp"), tp2=r.get("tp2"),
+                        price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
+                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"),
+                        chart_url=chart_url(r["chart"]) if r.get("chart") else None))
+    return out
 
 def main():
     base = json.load(open(HF / "trendline-1h-baseline.json"))
@@ -52,7 +107,8 @@ def main():
                                  entry=round(lv, 8), sl=None, tp=None,
                                  price=price, line=round(lv, 8),
                                  dist_pct=round(dist, 2), touches=cand["touches"],
-                                 slope_pct_day=cand["slope_pct_day"], status="MENUNGGU"))
+                                 slope_pct_day=cand["slope_pct_day"], status="MENUNGGU",
+                                 chart_url=chart_url(f"{sym.lower()}-4h-trendline-log.png", sym)))
     # BERJALAN dari state setup_aktif, walau pair keluar baseline (kasus SPELL)
     cand_price = {c["symbol"]: c.get("price") for c in base["candidates"]}
     for sym, st in state.items():
@@ -68,7 +124,8 @@ def main():
                                    " — sentuhan ke-3 rejection candle 4h",
                              entry=aktif["entry"], sl=aktif["sl"], tp=aktif["tp"],
                              margin=7, max_leverage=aktif.get("max_leverage"),
-                             price=price, pnl_pct=round(pnl, 2), status="BERJALAN"))
+                             price=price, pnl_pct=round(pnl, 2), status="BERJALAN",
+                             chart_url=chart_url(f"{sym.lower()}-4h-trendline-log.png", sym)))
     menunggu.sort(key=lambda r: r["dist_pct"])
     bt = {}
     btp = HF / "trendline-sentuhan-backtest.json"
@@ -95,7 +152,7 @@ def main():
     now = datetime.now(WIB)
     out = dict(updated=now.isoformat(timespec="seconds"), data_source=data_source,
                menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1],
-               pantau_breakout=pantau, backtest=bt, live=live)
+               pantau_breakout=pantau, qm=qm_setups(prices), backtest=bt, live=live)
     json.dump(out, open(HERE / "trendline.json", "w"))
     # Payload dashboard ruang dari sumber yang sama persis.
     live_dash = dict(daftar=berjalan, setup=len(berjalan) + len(hist),
@@ -105,7 +162,7 @@ def main():
                      mulai="2026-12-26")
     payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), data_source=data_source,
                    menunggu=menunggu, berjalan=berjalan,
-                   selesai=out["selesai"], backtest=bt, live=live_dash)
+                   selesai=out["selesai"], qm=out["qm"], backtest=bt, live=live_dash)
     json.dump(payload, open(HF / "dashboard-trendline-payload.json", "w"))
     print(f"trendline.json [{data_source}]: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
           f"berjalan {len(berjalan)}, pantau_breakout {len(pantau)}, selesai {len(out['selesai'])}")
