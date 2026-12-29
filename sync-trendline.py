@@ -21,6 +21,7 @@ CHART_BASE = "https://andriseptiansss.github.io/live-signal/charts/"
 def chart_url(src_name, gen_symbol=None):
     """Salin gambar analisa ke charts/ website, return URL publiknya.
     Bila file belum ada dan gen_symbol diberi, generate chart trendline dulu."""
+    src_name = Path(src_name).name
     src = Path.home() / "workspace/your_files" / src_name
     if not src.exists() and gen_symbol:
         try:
@@ -42,11 +43,25 @@ def qm_setups(prices):
     out, seen = [], set()
     sp = HF / "qm-setups.json"
     rows = json.load(open(sp)) if sp.exists() else []
+    known = {(r["symbol"], r.get("tf")) for r in rows}
     for tf in ("1h", "15m"):
         fp = HF / f"qm-{tf}-scan.json"
         if fp.exists():
             for c in json.load(open(fp)).get("candidates", []):
+                if (c["symbol"], tf) in known:
+                    continue  # sudah tercatat di qm-setups.json, jangan dobel
                 c = dict(c); c.setdefault("tf", tf)
+                # aturan agresif: entry bahu kanan, SL bahu kiri
+                if c.get("entry_aggressive"):
+                    c["entry"] = c["entry_aggressive"]
+                if c.get("sl_aggressive"):
+                    c["sl"] = c["sl_aggressive"]
+                if c.get("zone"):
+                    c.setdefault("zone_lo", c["zone"][0])
+                    c.setdefault("zone_hi", c["zone"][1])
+                c.setdefault("tp", c.get("tp1"))
+                if c.get("chart"):
+                    c["chart"] = Path(c["chart"]).name
                 c.setdefault("chart", f"{c['symbol'].lower()}-{tf}-qm-scan.png")
                 c.setdefault("status", "REJECTION" if c.get("rejection") else "MENUNGGU")
                 rows.append(c)
