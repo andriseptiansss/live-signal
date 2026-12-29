@@ -86,6 +86,33 @@ def qm_setups(prices):
                         chart_url=chart_url(r["chart"]) if r.get("chart") else None))
     return out
 
+def golden_zone_sniper(prices):
+    """Setup Golden Zone Sniper (nama publik; internal tap2 agresif) untuk
+    tab tersendiri dashboard, tidak dicampur statistik trendline/QM."""
+    sp = HF / "tap2-agresif-live.json"
+    if not sp.exists():
+        return []
+    data = json.load(open(sp))
+    out = []
+    for r in data.get("setups", []):
+        price = prices.get(r["symbol"]) or r.get("price_born")
+        bull = r.get("direction") == "bullish"
+        pnl = None
+        if price and r.get("entry"):
+            pnl = (price - r["entry"]) / r["entry"] * 100
+            if not bull: pnl = -pnl
+        chart = Path(r["chart"]).name if r.get("chart") else None
+        out.append(dict(symbol=r["symbol"], direction=r.get("direction"),
+                        setup=("Buy" if bull else "Sell") + " — Golden Zone Sniper TF 4h",
+                        entry=r.get("entry"), sl=r.get("sl"),
+                        tp1=r.get("tp1", r.get("tp")), tp_max=r.get("tp_max"),
+                        rr_max=r.get("rr_max"), risk_pct=r.get("risk_pct"),
+                        price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
+                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"),
+                        chart_url=chart_url(chart) if chart else None))
+    return out
+
+
 def main():
     base = json.load(open(HF / "trendline-1h-baseline.json"))
     state = json.load(open(HF / "trendline-1h-state.json")) if (HF / "trendline-1h-state.json").exists() else {}
@@ -167,7 +194,7 @@ def main():
     now = datetime.now(WIB)
     out = dict(updated=now.isoformat(timespec="seconds"), data_source=data_source,
                menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1],
-               pantau_breakout=pantau, qm=qm_setups(prices), backtest=bt, live=live)
+               pantau_breakout=pantau, qm=qm_setups(prices), golden_zone_sniper=golden_zone_sniper(prices), tap2_agresif=golden_zone_sniper(prices), backtest=bt, live=live)
     json.dump(out, open(HERE / "trendline.json", "w"))
     # Payload dashboard ruang dari sumber yang sama persis.
     live_dash = dict(daftar=berjalan, setup=len(berjalan) + len(hist),
@@ -177,7 +204,7 @@ def main():
                      mulai="2026-12-26")
     payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), data_source=data_source,
                    menunggu=menunggu, berjalan=berjalan,
-                   selesai=out["selesai"], qm=out["qm"], backtest=bt, live=live_dash)
+                   selesai=out["selesai"], qm=out["qm"], golden_zone_sniper=out["golden_zone_sniper"], tap2_agresif=out["tap2_agresif"], backtest=bt, live=live_dash)
     json.dump(payload, open(HF / "dashboard-trendline-payload.json", "w"))
     print(f"trendline.json [{data_source}]: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
           f"berjalan {len(berjalan)}, pantau_breakout {len(pantau)}, selesai {len(out['selesai'])}")
