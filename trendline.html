@@ -51,6 +51,7 @@ function card(s){
   if(s.pnl_pct!==undefined&&s.pnl_pct!==null)rows+=`<div class="row"><span>PnL berjalan</span><b class="${s.pnl_pct>=0?'bull':'bear'}">${s.pnl_pct>=0?'+':''}${s.pnl_pct.toFixed(2).replace('.',',')}%</b></div>`;
   if(s.roi_pct!==undefined&&s.roi_pct!==null)rows+=`<div class="row"><span>ROI (lev maks ${s.max_leverage||''}x)</span><b class="${s.roi_pct>=0?'bull':'bear'}">${s.roi_pct>=0?'+':''}${s.roi_pct.toFixed(2).replace('.',',')}%</b></div>`;
   if(s.pnl_usd!==undefined&&s.pnl_usd!==null)rows+=`<div class="row"><span>PnL $ (rugi maks $7)</span><b class="${s.pnl_usd>=0?'bull':'bear'}">${s.pnl_usd>=0?'+':''}$${s.pnl_usd.toFixed(2)}</b></div>`;
+  rows+=`<div class="row"><span>Max leverage</span><b>${s.max_leverage?s.max_leverage+'x':'belum tercatat'}</b></div>`;
   if(s.margin_usd)rows+=`<div class="row"><span>Margin simulasi</span><b>$${s.margin_usd.toFixed(2)}</b></div>`;
   if(s.liquidation_warning)rows+=`<div class="row"><span>Peringatan</span><b class="bear">ROI melewati -100% margin</b></div>`;
   if(!s.chart_url)rows+=`<div class="row"><span>Analisa</span><b>gambar belum ada</b></div>`;
