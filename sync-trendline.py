@@ -730,7 +730,7 @@ def main():
     # Profit bersih terealisasi (history final) dipisah tegas dari profit
     # bersih total yang masih memuat floating BERJALAN, supaya angka ±$123
     # (realized+floating live) tidak terbaca sebagai realized history.
-    eq["total"]=dict(realized_usd=tot_real,floating_usd=tot_float,kontribusi_usd=round(tot_real+tot_float,4),equity_usd=round(100+tot_real+tot_float,4),modal_awal=100,
+    eq["total"]=dict(realized_usd=tot_real,floating_usd=tot_float,kontribusi_usd=round(tot_real+tot_float,4),equity_usd=round(STAGE2_EQUITY_AWAL_USD+tot_real+tot_float,4),modal_awal=STAGE2_EQUITY_AWAL_USD,equity_awal_usd=STAGE2_EQUITY_AWAL_USD,margin_per_entry_usd=STAGE2_MARGIN_CAP_USD,max_loss_usd=STAGE2_MARGIN_CAP_USD,
                      profit_bersih_realized_usd=tot_real,
                      profit_bersih_total_usd=round(tot_real+tot_float,4),
                      profit_bersih_label="Profit bersih terealisasi (history final)",
@@ -753,8 +753,11 @@ def main():
     # Payload dashboard ruang dari sumber yang sama persis.
     live_dash = dict(daftar=out["berjalan_all"], all_setups=out["all_setups"], equity=out["equity"], counts=out["counts"], setup=len(out["berjalan_all"]) + len(hist),
                      hit_tp=tp_n, hit_sl=sl_n, profit_r=tp_n - sl_n,
-                     winrate_pct=live["winrate_pct"], modal_awal=100,
-                     margin_per_entry=7, mode="cross", leverage="maksimum",
+                     winrate_pct=live["winrate_pct"], modal_awal=STAGE2_EQUITY_AWAL_USD,
+                     equity_awal_usd=STAGE2_EQUITY_AWAL_USD,
+                     margin_per_entry=STAGE2_MARGIN_CAP_USD,
+                     max_loss_usd=STAGE2_MARGIN_CAP_USD,
+                     mode="cross", leverage="maksimum",
                      mulai="2027-01-01", backtest_stage=2)
     payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), updated_epoch_ms=now_ms, data_source=data_source,
                    menunggu=menunggu, berjalan=berjalan, tembus=out["tembus"], pattern=out["pattern"], smc=out["smc"], pantau_breakout=pantau, all_setups=out["all_setups"],
