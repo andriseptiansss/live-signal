@@ -83,12 +83,62 @@ def canon_status(raw):
     if u.startswith("PANTAU"): return "PANTAU_BREAKOUT"
     return u.replace(" ","_") or "UNKNOWN"
 FINAL={"HIT_TP","HIT_SL","TP1_TERCAPAI","TP2_TERCAPAI","EXIT_DINI"}
+_MONTHS={"jan":1,"feb":2,"mar":3,"apr":4,"mei":5,"may":5,"jun":6,"jul":7,
+         "agu":8,"aug":8,"sep":9,"okt":10,"oct":10,"nov":11,"des":12,"dec":12}
+_MONTH_LABEL=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"]
+def parse_time_ms(value):
+    """Normalisasi waktu sumber (epoch, ISO, teks Indonesia) ke epoch ms.
+    Return None bila tidak ada tanggal yang bisa dibuktikan dari sumber."""
+    if value is None or value=="": return None
+    if isinstance(value,(int,float)):
+        v=float(value)
+        if v>1e12: return int(v)
+        if v>1e9: return int(v*1000)
+        return None
+    s=str(value).strip()
+    if re.fullmatch(r"\d{10,13}",s): return parse_time_ms(int(s))
+    try:
+        dt=datetime.fromisoformat(s.replace("Z","+00:00"))
+        if dt.tzinfo is None: dt=dt.replace(tzinfo=WIB)
+        return int(dt.timestamp()*1000)
+    except Exception: pass
+    hits=re.findall(r"(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)[a-z]*\s*,?\s*(\d{4})?(?:,?\s*(\d{1,2}):(\d{2}))?",s,re.I)
+    if not hits: return None
+    day,mon,year,hh,mm=hits[-1]
+    now=datetime.now(WIB)
+    year=int(year) if year else now.year
+    try: dt=datetime(year,_MONTHS[mon.lower()[:3]],int(day),int(hh or 0),int(mm or 0),tzinfo=WIB)
+    except Exception: return None
+    # Teks tanpa tahun (mis. pattern "29 Dec 22:00") yang terbaca di masa
+    # depan sesudah pergantian tahun berarti tahun sebelumnya.
+    if not hits[-1][2] and dt>now+timedelta(days=1):
+        dt=dt.replace(year=year-1)
+    return int(dt.timestamp()*1000)
+def time_label(ms):
+    if not ms: return None
+    dt=datetime.fromtimestamp(ms/1000,WIB)
+    return f"{dt.day} {_MONTH_LABEL[dt.month-1]} {dt.year} {dt:%H:%M} WIB"
+def money_label(v):
+    if v is None: return None
+    return f"{'+' if v>=0 else '-' }${abs(v):.2f}".replace(".",",")
 def enrich(r, prices, source, category):
     r=dict(r); r["category"]=category; r["data_source"]=source
     kind,method=METHOD.get(category,(category,category))
     r["kind"]=kind; r["method"]=method; r["method_detail"]=METHOD_DETAIL.get(category,method)
     r["status_raw"]=r.get("status"); st=canon_status(r.get("status")); r["status_canonical"]=st
     r["status"]={"HIT_TP":"HIT TP","HIT_SL":"HIT SL","TP1_TERCAPAI":"TP1 TERCAPAI","TP2_TERCAPAI":"TP2 TERCAPAI","MENUNGGU_AREA":"MENUNGGU AREA","CALON_TEMBUS":"CALON TEMBUS","TIDAK_VALID":"TIDAK VALID","EXIT_DINI":"EXIT DINI","PANTAU_BREAKOUT":"PANTAU BREAKOUT"}.get(st,st)
+    # Waktu ternormalisasi untuk urutan History terbaru. hit_time hanya dari
+    # field hit/last_checked atau tanggal eksplisit di status final; jangan
+    # memakai last_candle_t sebagai waktu hit karena itu bukan buktinya.
+    created_ms=parse_time_ms(r.get("created_time") or r.get("created") or r.get("born_t"))
+    hit_ms=parse_time_ms(r.get("hit_time") or r.get("hit_t") or r.get("last_checked"))
+    if hit_ms is None and st in FINAL:
+        hit_ms=parse_time_ms(r.get("status_raw")) or parse_time_ms(r.get("setup"))
+    r["created_time_ms"]=created_ms; r["created_time_label"]=time_label(created_ms)
+    r["hit_time_ms"]=hit_ms; r["hit_time"]=hit_ms
+    r["hit_time_label"]=time_label(hit_ms) or ("waktu hit belum tercatat" if st in FINAL else None)
+    r["history_sort_ms"]=hit_ms or created_ms or 0
+    r["history_time_basis"]="hit_time" if hit_ms else ("created_time" if created_ms else "belum_tercatat")
     if not r.get("posted"):
         r["posted"]=POSTED.get(f"{r.get('symbol')}|{kind}") or POSTED.get(str(r.get("symbol")))
     bull=r.get("direction") in ("bullish","long","Long") or r.get("side")=="Long"
@@ -205,6 +255,11 @@ def enrich(r, prices, source, category):
             r["roi_pct"]=None; r["pnl_usd"]=None; r["roi_on_7usd_pct"]=None; r["liquidation_warning"]=False
     else:
         r["pnl_pct"]=None; r["roi_pct"]=None; r["pnl_usd"]=None; r["roi_on_7usd_pct"]=None
+    # Alias profit eksplisit: dashboard membaca profit_usd/profit_label,
+    # bukan menebak dari pnl_*; nilainya persis pnl_usd/pnl_pct hasil hitung.
+    r["profit_usd"]=r.get("pnl_usd"); r["profit_pct"]=r.get("pnl_pct")
+    r["profit_label"]=money_label(r.get("pnl_usd"))
+    r["profit_readable"]=r.get("pnl_usd") is not None
     cu=r.get("chart_url")
     r["chart_status"]="ok" if cu and (HERE/"charts"/Path(cu).name).exists() else ("missing_file" if cu else "missing")
     r["chart_key"]=f"{r.get('symbol')}|{kind}|{entry}"
@@ -255,11 +310,20 @@ def smc_history(source):
         if exit_ and r.get("entry"):
             pnl=(exit_-r["entry"])/r["entry"]*100
             if not bull: pnl=-pnl
+        # Waktu hit SMC dari bukti note ("HIT SL 21:05 WIB — ... candle
+        # 5m 31 Des 21:05 WIB") digabung tanggal created; tanpa bukti jam
+        # di note, hit_time dibiarkan kosong, tidak dikarang.
+        _note=r.get("note") or ""; _hit=None
+        _full=re.search(r"(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)[a-z]*\s+\d{4},?\s*\d{1,2}:\d{2})",_note,re.I)
+        _tm=re.search(r"(?:HIT TP|HIT SL|EXIT DINI(?:\s*\(A5\))?|TIDAK VALID)\s+(\d{1,2}:\d{2})\s*WIB",_note,re.I)
+        if _full: _hit=_full.group(1)
+        elif _tm and r.get("created"):
+            _hit=re.sub(r"\d{1,2}:\d{2}",_tm.group(1),str(r["created"]),count=1)
         out.append(enrich(dict(symbol=(r.get("pair") or "").replace(".P",""),tf="15m",
             direction="bullish" if bull else "bearish",
             setup=f"{'Buy' if bull else 'Sell'} — SMC m15 #{r.get('id')} {r.get('name','')}",
             entry=r.get("entry"),sl=r.get("sl"),tp=tp,pnl_pct=round(pnl,2) if pnl is not None else None,
-            risk_pct=r.get("risk_pct"),exit_price=_exit,status=r.get("status"),
+            risk_pct=r.get("risk_pct"),exit_price=_exit,status=r.get("status"),hit_time=_hit,
             status_note=r.get("note") or None,created=r.get("created"),roi100_locked=r.get("roi100_locked"),max_roi_pct=r.get("max_roi_pct"),max_leverage=r.get("max_leverage"),
             chart_url=None),{},source,"smc"))
     return out
@@ -338,7 +402,7 @@ def golden_zone_sniper(prices):
                         tp1=r.get("tp1", r.get("tp")), tp_max=r.get("tp_max"),
                         rr_max=r.get("rr_max"), risk_pct=r.get("risk_pct"),
                         price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
-                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_time=r.get("last_candle_t") or r.get("hit_t"), created_time=r.get("born_t"),
+                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_time=r.get("hit_t"), created_time=r.get("born_t"),
                         chart_url=chart_url(chart) if chart else None))
     return out
 
@@ -448,8 +512,11 @@ def main():
         key=(r.get("kind"),r.get("symbol"),r.get("entry"),r.get("status_canonical"),str(r.get("created_time") or r.get("created") or r.get("hit_time") or r.get("t") or ""))
         if key in seen: continue
         seen.add(key); hist.append(r)
+    # History terbaru dulu: hit_time terbukti, fallback waktu setup dibuat;
+    # baris tanpa waktu sama sekali di akhir dan ditandai jujur di labelnya.
+    hist.sort(key=lambda r:(r.get("history_sort_ms") or 0),reverse=True)
     out["history"]=hist; out["history_hit"]=hist
-    out["history_all"]=[r for r in out["all_setups"]+out["smc"] if r.get("status_canonical") in FINAL|{"TIDAK_VALID","INVALID","BATAL","EXPIRED"}]
+    out["history_all"]=sorted([r for r in out["all_setups"]+out["smc"] if r.get("status_canonical") in FINAL|{"TIDAK_VALID","INVALID","BATAL","EXPIRED"}],key=lambda r:(r.get("history_sort_ms") or 0),reverse=True)
     # BERJALAN/MENUNGGU gabungan semua metode (valid saja; area/calon terpisah)
     out["berjalan_all"]=[r for r in out["all_setups"] if r.get("status_canonical")=="BERJALAN"]
     out["menunggu_all"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU"]
@@ -470,13 +537,26 @@ def main():
         realized=round(sum(r.get("pnl_usd") or 0 for r in fin),4); floating=round(sum(r.get("pnl_usd") or 0 for r in run),4)
         eq[kind]=dict(hit_tp=tp,hit_sl=sl,tp1=sum(1 for r in fin if r.get("status_canonical")=="TP1_TERCAPAI"),tp2=sum(1 for r in fin if r.get("status_canonical")=="TP2_TERCAPAI"),winrate_pct=round(tp/(tp+sl)*100,2) if tp+sl else None,realized_usd=realized,floating_usd=floating,kontribusi_usd=round(realized+floating,4))
     tot_real=round(sum(v["realized_usd"] for v in eq.values()),4); tot_float=round(sum(v["floating_usd"] for v in eq.values()),4)
-    eq["total"]=dict(realized_usd=tot_real,floating_usd=tot_float,kontribusi_usd=round(tot_real+tot_float,4),equity_usd=round(100+tot_real+tot_float,4),modal_awal=100)
+    # Profit bersih terealisasi (history final) dipisah tegas dari profit
+    # bersih total yang masih memuat floating BERJALAN, supaya angka ±$123
+    # (realized+floating live) tidak terbaca sebagai realized history.
+    eq["total"]=dict(realized_usd=tot_real,floating_usd=tot_float,kontribusi_usd=round(tot_real+tot_float,4),equity_usd=round(100+tot_real+tot_float,4),modal_awal=100,
+                     profit_bersih_realized_usd=tot_real,
+                     profit_bersih_total_usd=round(tot_real+tot_float,4),
+                     profit_bersih_label="Profit bersih terealisasi (history final)",
+                     profit_total_label="Profit bersih total (realized + floating berjalan)")
     out["equity"]=eq
     out["reconciliation"]=dict(posted_total=sum(1 for r in out["all_setups"] if r.get("posted")),
       posted_missing_active=[dict(symbol=r.get("symbol"),kind=r.get("kind"),status=r.get("status")) for r in out["all_setups"] if r.get("status_canonical") in ("BERJALAN","MENUNGGU") and not r.get("posted")],
       leverage_missing=[dict(symbol=r.get("symbol"),kind=r.get("kind"),status=r.get("status")) for r in out["all_setups"]+hist if not r.get("max_leverage")],
       chart_missing=sum(1 for r in out["all_setups"]+hist if r.get("chart_status")!="ok"),
       chart_shared=sum(1 for r in out["all_setups"]+hist if r.get("chart_shared")),
+      history_rows=len(hist),
+      history_profit_sum_usd=round(sum(r.get("profit_usd") or 0 for r in hist),4),
+      history_profit_unreadable=sum(1 for r in hist if not r.get("profit_readable")),
+      history_hit_time_missing=sum(1 for r in hist if not r.get("hit_time_ms")),
+      history_hit_time_missing_by_method=dict(Counter(r.get("method") for r in hist if not r.get("hit_time_ms"))),
+      history_latest=(dict(symbol=hist[0].get("symbol"),method=hist[0].get("method"),status=hist[0].get("status"),profit_usd=hist[0].get("profit_usd"),profit_label=hist[0].get("profit_label"),hit_time_label=hist[0].get("hit_time_label")) if hist else None),
       generated_at=now.isoformat(timespec="seconds"),snapshot_age_sec=0)
     json.dump(ROI100_STATE, open(HF / "roi100-state.json", "w"))
     json.dump(out, open(HERE / "trendline.json", "w"))
