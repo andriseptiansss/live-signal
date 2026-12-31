@@ -296,7 +296,7 @@ def pattern_setups(prices, source):
         out.append(enrich(dict(symbol=r["symbol"],tf=r.get("tf","15m"),direction=trade,setup=f"{r.get('side')} — pattern {r.get('type','')} {r.get('kind','')} TF {r.get('tf','15m')}",entry=r.get("entry"),sl=r.get("sl"),tp=r.get("tp"),status=r.get("status"),created=r.get("breakout_candle"),posted=r.get("posted"),roi100_locked=r.get("roi100_locked"),max_roi_pct=r.get("max_roi_pct"),max_leverage=r.get("max_leverage"),chart_url=chart_url(f"{r['symbol'].lower()}-15m-setup-log.png") or chart_url(f"{r['symbol'].lower()}-15m-pattern.png") or chart_url(f"{r['symbol'].lower()}-15m-short-linear.png"),hit_time=r.get("last_checked")),prices,source,"pattern"))
     return sorted(out,key=lambda x:x["symbol"])
 
-def smc_history(source):
+def smc_history(prices, source):
     sp=HERE/"signals.json"; out=[]
     if not sp.exists(): return out
     try: rows=json.load(open(sp)).get("signals",[])
@@ -322,10 +322,10 @@ def smc_history(source):
         out.append(enrich(dict(symbol=(r.get("pair") or "").replace(".P",""),tf="15m",
             direction="bullish" if bull else "bearish",
             setup=f"{'Buy' if bull else 'Sell'} — SMC m15 #{r.get('id')} {r.get('name','')}",
-            entry=r.get("entry"),sl=r.get("sl"),tp=tp,pnl_pct=round(pnl,2) if pnl is not None else None,
+            entry=r.get("entry"),sl=r.get("sl"),tp=tp,tp_zone=r.get("tp_zone"),zone_lo=(r.get("entry_zone") or [None,None])[0],zone_hi=(r.get("entry_zone") or [None,None])[1],price=prices.get((r.get("pair") or "").replace(".P","")),pnl_pct=round(pnl,2) if pnl is not None else None,
             risk_pct=r.get("risk_pct"),exit_price=_exit,status=r.get("status"),hit_time=_hit,
             status_note=r.get("note") or None,created=r.get("created"),roi100_locked=r.get("roi100_locked"),max_roi_pct=r.get("max_roi_pct"),max_leverage=r.get("max_leverage"),
-            chart_url=None),{},source,"smc"))
+            chart_url=None),prices,source,"smc"))
     return out
 
 def qm_setups(prices):
@@ -593,13 +593,13 @@ def main():
     now = datetime.now(WIB)
     out = dict(updated=now.isoformat(timespec="seconds"), data_source=data_source,
                menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1],
-               pantau_breakout=pantau, tembus=tembus_setups(state,prices,data_source), pattern=pattern_setups(prices,data_source), smc=smc_history(data_source), qm=[enrich(r,prices,data_source,"qm") for r in qm_setups(prices)], golden_zone_sniper=[enrich(r,prices,data_source,"golden_zone") for r in golden_zone_sniper(prices)], backtest=bt, live=live)
+               pantau_breakout=pantau, tembus=tembus_setups(state,prices,data_source), pattern=pattern_setups(prices,data_source), smc=smc_history(prices,data_source), qm=[enrich(r,prices,data_source,"qm") for r in qm_setups(prices)], golden_zone_sniper=[enrich(r,prices,data_source,"golden_zone") for r in golden_zone_sniper(prices)], backtest=bt, live=live)
     out["tap2_agresif"]=out["golden_zone_sniper"]
     menunggu=[enrich(r,prices,data_source,"trendline_menunggu") for r in menunggu]
     berjalan=[enrich(r,prices,data_source,"trendline_rejection") for r in berjalan]
     out["menunggu"]=menunggu; out["berjalan"]=berjalan
     out["selesai"]=[enrich(dict(r, chart_url=r.get("chart_url") or chart_url(f"{r['symbol'].lower()}-4h-trendline-log.png")),prices,data_source,"trendline_rejection") for r in out["selesai"]]
-    out["all_setups"]=berjalan+menunggu+out["tembus"]+out["qm"]+out["golden_zone_sniper"]+out["pattern"]
+    out["all_setups"]=berjalan+menunggu+out["tembus"]+out["qm"]+out["golden_zone_sniper"]+out["pattern"]+[r for r in out["smc"] if r.get("status_canonical") in ("BERJALAN","MENUNGGU")]  # XAU SMC aktif tahap 2 masuk gabungan/equity
     out["updated_epoch_ms"]=now_ms
     # chart audit: URL sama dipakai entry berbeda = tandai jujur
     from collections import Counter, defaultdict
@@ -652,7 +652,7 @@ def main():
     stage2_summary=_stage_summary(hist)
     stage2=dict(stage=2,label="Backtest Tahap 2",periode="1 Jan 2027–31 Jan 2027",
       mulai="2027-01-01",selesai="2027-01-31",modal_awal_usd=100,
-      summary=stage2_summary,history=hist,berjalan=out["berjalan_all"],menunggu=out["menunggu_all"])
+      summary=stage2_summary,history=hist,berjalan=out["berjalan_all"],menunggu=out["menunggu_all"],xau=dict(symbol="XAUUSDT",max_leverage=LEV.get("XAUUSDT"),max_leverage_label=(f"{LEV.get('XAUUSDT')}x" if LEV.get("XAUUSDT") else None),leverage_source="Binance bracket resmi",margin_formula="min($7, $7/(risk% x max_leverage))",roi_formula="PnL% x max_leverage"))
     out["backtest_stage1"]=stage1; out["backtest_stage2"]=stage2
     out["backtest_stages"]=dict(active_stage=2,stage1=stage1,stage2=stage2)
     # hitungan konsisten satu definisi
@@ -701,7 +701,7 @@ def main():
                      mulai="2027-01-01", backtest_stage=2)
     payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), updated_epoch_ms=now_ms, data_source=data_source,
                    menunggu=menunggu, berjalan=berjalan, tembus=out["tembus"], pattern=out["pattern"], smc=out["smc"], pantau_breakout=pantau, all_setups=out["all_setups"],
-                   selesai=out["selesai"], history=out["history"], history_hit=out["history"], history_all=out["history_all"], berjalan_all=out["berjalan_all"], menunggu_all=out["menunggu_all"], menunggu_area=out["menunggu_area"], calon=out["calon"], counts=out["counts"], equity=out["equity"], reconciliation=out["reconciliation"], qm=out["qm"], golden_zone_sniper=out["golden_zone_sniper"], tap2_agresif=out["tap2_agresif"], backtest=bt, backtest_stage1=stage1, backtest_stage2=stage2, backtest_stages=out["backtest_stages"], live=live_dash)
+                   selesai=out["selesai"], history=out["history"], history_hit=out["history"], history_all=out["history_all"], berjalan_all=out["berjalan_all"], menunggu_all=out["menunggu_all"], menunggu_area=out["menunggu_area"], calon=out["calon"], counts=out["counts"], equity=out["equity"], reconciliation=out["reconciliation"], qm=out["qm"], golden_zone_sniper=out["golden_zone_sniper"], tap2_agresif=out["tap2_agresif"], backtest=bt, backtest_stage1=stage1, backtest_stage2=stage2, backtest_stages=out["backtest_stages"], xau_stage2=stage2.get("xau"), live=live_dash)
     json.dump(payload, open(HF / "dashboard-trendline-payload.json", "w"))
     print(f"trendline.json [{data_source}]: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
           f"berjalan {len(berjalan)}, pantau_breakout {len(pantau)}, selesai {len(out['selesai'])}")
