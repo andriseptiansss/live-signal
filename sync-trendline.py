@@ -447,6 +447,7 @@ def build_stage1(hist, running, waiting, now):
     if STAGE1_PATH.exists():
         try: return json.load(open(STAGE1_PATH))
         except Exception: pass
+    waiting=[r for r in waiting if not (r.get("created_time_ms") and r["created_time_ms"]>=STAGE2_START_MS)]
     closed=[]
     for r in running:
         x=dict(r)
