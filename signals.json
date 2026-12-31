@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2027-01-01 02:48 WIB",
+  "generated_at_wib": "2027-01-01 03:33 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 49329.8,
-      "change_24h_pct": 2.04,
+      "last": 49237.0,
+      "change_24h_pct": 1.89,
       "high_24h": 51724.4,
       "low_24h": 48208.0
     },
     "ETHUSDT.P": {
-      "last": 1588.78,
-      "change_24h_pct": 2.0,
+      "last": 1586.0,
+      "change_24h_pct": 1.43,
       "high_24h": 1660.21,
       "low_24h": 1555.6
     },
     "BNBUSDT.P": {
-      "last": 461.68,
-      "change_24h_pct": 1.52,
+      "last": 459.84,
+      "change_24h_pct": 0.92,
       "high_24h": 478.72,
       "low_24h": 454.55
     },
     "SOLUSDT.P": {
-      "last": 59.39,
-      "change_24h_pct": 1.23,
+      "last": 59.3,
+      "change_24h_pct": 0.66,
       "high_24h": 63.07,
       "low_24h": 58.64
     },
     "XAUUSDT.P": {
-      "last": 3582.2,
-      "change_24h_pct": 1.36,
+      "last": 3582.1,
+      "change_24h_pct": 1.39,
       "high_24h": 3599.5,
       "low_24h": 3516.2
     },
     "LINKUSDT.P": {
-      "last": 7.422,
-      "change_24h_pct": 0.97,
+      "last": 7.396,
+      "change_24h_pct": 0.07,
       "high_24h": 7.944,
       "low_24h": 7.313
     },
     "HYPEUSDT.P": {
-      "last": 70.61,
-      "change_24h_pct": 8.94,
+      "last": 70.803,
+      "change_24h_pct": 9.09,
       "high_24h": 71.833,
       "low_24h": 64.446
     }
@@ -120,7 +120,9 @@
       "ratio": "1:1,91",
       "status": "HIT SL",
       "note": "HIT SL 21:05 WIB — SL 3.583,08 tersentuh pada candle 5m 31 Des 21:05 WIB (high 3.591,9, low 3.578,2; flip 18:15, enteredPrice 3.562,9). Alasan + pelajaran menyusul di cek per jam",
-      "created": "31 Des 2026, 17:59 WIB"
+      "created": "31 Des 2026, 17:59 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 2,
@@ -144,7 +146,9 @@
       "ratio": "1:5,41",
       "status": "EXIT DINI",
       "note": "EXIT DINI (A5) 16:59 WIB — flip 15:30, candle 5m 16:25 close 3.578,5 di sisi salah entry 3.573,5; exit 3.578,5; hasil terealisasi -0,55R (-0,14%)",
-      "created": "31 Des 2026, 14:58 WIB"
+      "created": "31 Des 2026, 14:58 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 3,
@@ -168,7 +172,9 @@
       "ratio": "1:1,08",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 14:50 WIB — TP tersentuh duluan candle 5m 14:50 (low 3.594,4 masuk TP 3.591,4–3.598,0, high 3.600) sebelum tengah zona 3.607,4 tersentuh; bukan HIT TP, di luar winrate",
-      "created": "28 Des 2026, 14:49 WIB"
+      "created": "28 Des 2026, 14:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 4,
@@ -192,7 +198,9 @@
       "ratio": "1:8,35",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 26 Des — MENUNGGU sejak 01:33 WIB tidak terisi sampai pergantian hari trading (tengah zona 68,79 tidak tersentuh, low 5m terendah 68,955; TP 70,56–70,93 belum tersentuh, high tertinggi 70,50); bukan HIT TP/SL, di luar winrate",
-      "created": "26 Des 2026, 01:33 WIB"
+      "created": "26 Des 2026, 01:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 5,
@@ -216,7 +224,9 @@
       "ratio": "1:6,14",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:35 WIB — TP tersentuh duluan candle 5m 21:35 (low 1.573,87 masuk TP 1.564,04–1.576,68, high 1.585) sebelum tengah zona 1.609,49 tersentuh; bukan HIT TP, di luar winrate",
-      "created": "25 Des 2026, 20:18 WIB"
+      "created": "25 Des 2026, 20:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 6,
@@ -240,7 +250,9 @@
       "ratio": "1:8,04",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 22:05 WIB — TP tersentuh duluan candle 5m 22:05 (low 463,73 masuk TP 462,33–464,02, high 465,84) sebelum tengah zona 472,20 tersentuh; bukan HIT TP, di luar winrate",
-      "created": "25 Des 2026, 20:18 WIB"
+      "created": "25 Des 2026, 20:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 7,
@@ -264,7 +276,9 @@
       "ratio": "1:3,94",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:35 WIB — TP tersentuh duluan candle 5m 21:35 (low 61,07 masuk TP 61,14–61,24, high 61,53) sebelum tengah zona 62,25 tersentuh; bukan HIT TP, di luar winrate",
-      "created": "25 Des 2026, 20:18 WIB"
+      "created": "25 Des 2026, 20:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 8,
@@ -288,7 +302,9 @@
       "ratio": "1:6,66",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 22:10 WIB — TP tersentuh duluan candle 5m 22:10 (low 49.200,4 masuk TP 49.159,7–49.229,6, high 49.320,6) sebelum tengah zona 50.294,7 tersentuh; bukan HIT TP, di luar winrate",
-      "created": "25 Des 2026, 20:18 WIB"
+      "created": "25 Des 2026, 20:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 9,
@@ -312,7 +328,9 @@
       "ratio": "1:3,38",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 20:05 WIB — TP tersentuh duluan candle 5m 20:05 (low 7,918 masuk TP 7,87–7,94, high 7,938) sebelum tengah zona 8,015 tersentuh; bukan HIT TP, di luar winrate",
-      "created": "25 Des 2026, 20:03 WIB"
+      "created": "25 Des 2026, 20:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 10,
@@ -336,7 +354,9 @@
       "ratio": "1:1,89",
       "status": "HIT SL",
       "note": "HIT SL 14:50 WIB — SL 1.581,10 tersentuh pada candle 5m 25 Des 14:50 WIB (high 1.586,47, low 1.572,00; flip 14:45, enteredPrice 1.573,39). Alasan: BOS bearish 14:15 hanya displacement kecil (−0,19% dari HL 1.570,41) di tengah range, lalu candle 14:45 spike naik serentak kripto (BTC sweep PDH) menyapu zona OB 1.571,00–1.575,78 — flip 14:45 di tengah zona langsung lanjut menembus SL 1.581,10 pada candle 5m 14:50 (high OKX 1.586,47; Binance high 15m 1.585,83, close 1.576,48 kembali di bawah swing high 12:30 1.581,52 = sweep, bukan BOS bullish) sebelum harga sempat bergerak ke TP. Pelajaran: Short dari BOS bearish kecil melawan dorongan likuiditas atas (PDH BTC belum tersentuh saat lahir, swing high 12:30 di semua pair kripto jadi magnet) rawan sapuan likuiditas — dicatat sebagai konteks, metode tidak diubah tanpa perintah Bang Andri",
-      "created": "25 Des 2026, 14:33 WIB"
+      "created": "25 Des 2026, 14:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 11,
@@ -360,7 +380,9 @@
       "ratio": "1:3,39",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 12:22 WIB — TP tersentuh duluan candle 5m 12:20 (high 7,949 masuk TP 7,94–7,97) sebelum tengah zona 7,90 tersentuh; bukan HIT TP, di luar winrate",
-      "created": "25 Des 2026, 12:18 WIB"
+      "created": "25 Des 2026, 12:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 12,
@@ -384,7 +406,9 @@
       "ratio": "1:2,25",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 25 Des 2026 — MENUNGGU tidak terisi (tengah zona 60,27 tidak tersentuh, TP 61,85–62,24 belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, di luar winrate",
-      "created": "25 Des 2026, 05:18 WIB"
+      "created": "25 Des 2026, 05:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 13,
@@ -408,7 +432,9 @@
       "ratio": "1:9,64",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 25 Des 2026 — MENUNGGU tidak terisi (tengah zona 458,90 tidak tersentuh, TP 469,21–471,79 belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, di luar winrate",
-      "created": "25 Des 2026, 05:18 WIB"
+      "created": "25 Des 2026, 05:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 14,
@@ -432,7 +458,9 @@
       "ratio": "1:3,58",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 25 Des 2026 — MENUNGGU tidak terisi (tengah zona 48.487,7 tidak tersentuh, TP 49.620,8–49.970,0 belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, di luar winrate",
-      "created": "25 Des 2026, 05:18 WIB"
+      "created": "25 Des 2026, 05:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 15,
@@ -456,7 +484,9 @@
       "ratio": "1:4,52",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 04:40 WIB — TP 69,38–69,94 tersentuh duluan pada candle 5m 25 Des 04:40 WIB (high 69,492, low 69,17) sebelum zona entry 68,15–68,59 teruji; bukan HIT TP, di luar winrate",
-      "created": "25 Des 2026, 03:48 WIB"
+      "created": "25 Des 2026, 03:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 16,
@@ -480,7 +510,9 @@
       "ratio": "1:4,14",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 25 Des 2026 — MENUNGGU tidak terisi (tengah zona 3.635,25 tidak tersentuh, TP 3.660,6–3.667,7 belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, di luar winrate",
-      "created": "25 Des 2026, 01:36 WIB"
+      "created": "25 Des 2026, 01:36 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 17,
@@ -504,7 +536,9 @@
       "ratio": "1:2,10",
       "status": "HIT SL",
       "note": "HIT SL 22:10 WIB — SL 69,93 tersentuh pada candle 5m 24 Des 22:10 WIB (high 69,939, low 69,67; flip 21:50, enteredPrice 69,36). Alasan: Short lahir 21:03 saat filter belum RELI, lalu pasar berbalik RELI 5/6 di atas PDH (close 21:45) dan 6/6 (close 22:00); HYPE reclaim PDH 69,45, BOS bullish 22:00 close OKX 69,73 menembus LH 20:30 69,549 dan atap zona 69,63, lalu SL tersapu candle 5m 22:10. Pelajaran: tiga Short malam ini (#201 BNB, #202 LINK, #203 HYPE) semuanya HIT SL saat pasar berbalik reli — retest Short di tengah reli yang menguat rawan disapu sampai SL; metode tidak diubah (perubahan hanya atas perintah Bang Andri)",
-      "created": "24 Des 2026, 21:03 WIB"
+      "created": "24 Des 2026, 21:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 18,
@@ -528,7 +562,9 @@
       "ratio": "1:4,30",
       "status": "HIT SL",
       "note": "HIT SL 21:50 WIB — SL 7,94 tersentuh pada candle 5m 24 Des 21:50 WIB (high 7,943, low 7,889; flip 21:50, enteredPrice 7,90). Alasan: Short lahir 21:03 saat filter NETRAL (3/6 di atas PDH) dari BOS bearish 20:45, tetapi pasar berbalik RELI — saat flip 21:50 filter sudah 5/6 di atas PDH (BTC/ETH/BNB/SOL/LINK), LINK reclaim di atas PDH 7,885, candle 5m 21:50 high OKX 7,943 / Binance 7,945 menembus SL 7,94 pada candle yang sama dengan flip, close 15m 21:45 Binance 7,926 di atas atap zona 7,92 (zona rusak) — terkonfirmasi kedua bursa. Pelajaran: retest zona Short lama di tengah reli yang menguat rawan disapu sampai SL; BOS bearish lanjutan 21:30 (close 7,861) tidak ada follow-through turun dan langsung dibalik candle 21:45. Dicatat sebagai pelajaran saja, metode tidak diubah",
-      "created": "24 Des 2026, 21:03 WIB"
+      "created": "24 Des 2026, 21:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 19,
@@ -552,7 +588,9 @@
       "ratio": "1:8,79",
       "status": "HIT SL",
       "note": "HIT SL 20:00 WIB — SL 464,46 tersentuh pada candle 5m 24 Des 20:00 WIB (high 464,94, low 463,69; flip 19:35, enteredPrice 463,265). Alasan: Short lahir 18:03 saat filter NETRAL (3/6 di atas PDH) dari BOS bearish 17:15, tetapi pasar berbalik RELI — saat flip 19:35 filter sudah 5/6 di atas PDH, BNB reclaim di atas PDH 462,36, close 15m 19:45 Binance 464,16 di atas atap zona 464,0 (zona rusak), candle 5m 20:00 high OKX 464,94 / Binance 465,45 menembus SL — terkonfirmasi kedua bursa. Pelajaran: retest zona Short lama di tengah reli yang menguat rawan disapu; BOS 17:15 sudah basi saat flip dan tidak ada follow-through turun. Dicatat sebagai pelajaran saja, metode tidak diubah",
-      "created": "24 Des 2026, 18:03 WIB"
+      "created": "24 Des 2026, 18:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 20,
@@ -576,7 +614,9 @@
       "ratio": "1:3,31",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 01:32 WIB 25 Des 2026 — BOS berlawanan candle 01:15 close 3.644,4 menembus LH 3.640,5 sebelum flip",
-      "created": "24 Des 2026, 17:33 WIB"
+      "created": "24 Des 2026, 17:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 21,
@@ -600,7 +640,9 @@
       "ratio": "1:1,98",
       "status": "HIT SL",
       "note": "HIT SL 08:50 WIB — SL 7,75 tersentuh pada candle 5m 24 Des 08:50 WIB (high 7,756, low 7,746; flip 05:00, enteredPrice 7,68). Alasan: struktur berbalik bullish pagi hari — close 15m Binance 08:30 7,748 menembus swing high lokal 7,741 (BOS bullish), close 08:45 7,764 tutup di atas SL 7,75, high 08:45 7,776; TP 7,53–7,58 tidak tercapai. Pelajaran: Short yang bertahan melewati pergantian hari lalu sideways Asia rawan dibalik BOS berlawanan sebelum SL — BOS bullish 08:30 sudah memberi peringatan struktur, tapi exit dini BOS sedang dinonaktifkan (perintah 8 Des 2026) sehingga sinyal tetap berjalan sampai SL sesuai aturan; catat sebagai biaya jeda exit dini, bukan alasan mengubah metode tanpa perintah Bang Andri",
-      "created": "24 Des 2026, 04:48 WIB"
+      "created": "24 Des 2026, 04:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 22,
@@ -624,7 +666,9 @@
       "ratio": "1:1,95",
       "status": "HIT SL",
       "note": "HIT SL 12:30 WIB — SL 59,54 tersentuh pada candle 5m 24 Des 12:30 WIB (high 59,60, low 59,44; flip 05:00, enteredPrice 59,045). Alasan: struktur berbalik bullish siang hari — candle m15 Binance 12:15 close 59,46 (high 59,52) displacement bullish serentak di semua pair kripto, lalu candle 12:30 menembus SL; TP 57,88–58,28 tidak tercapai. Pelajaran: Short yang bertahan melewati pergantian hari lalu sideways pagi rawan disapu displacement bullish serentak sebelum TP — peringatan struktur ada, tapi exit dini BOS sedang dinonaktifkan (perintah 8 Des 2026) sehingga sinyal tetap berjalan sampai SL sesuai aturan; catat sebagai biaya jeda exit dini, bukan alasan mengubah metode tanpa perintah Bang Andri",
-      "created": "24 Des 2026, 04:31 WIB"
+      "created": "24 Des 2026, 04:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 23,
@@ -648,7 +692,9 @@
       "ratio": "1:3,76",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB — MENUNGGU sejak 03:33 WIB tidak terisi (tengah zona 68,66 tidak tersentuh, TP 65,12–65,70 belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, di luar winrate",
-      "created": "24 Des 2026, 03:33 WIB"
+      "created": "24 Des 2026, 03:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 24,
@@ -672,7 +718,9 @@
       "ratio": "1:1,93",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 01:25 WIB — TP 59,32–59,41 tersentuh duluan pada candle 5m 01:25 WIB (high 59,43, low 59,16) sebelum zona entry 58,55–59,03 teruji; bukan HIT TP, di luar winrate",
-      "created": "24 Des 2026, 00:48 WIB"
+      "created": "24 Des 2026, 00:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 25,
@@ -696,7 +744,9 @@
       "ratio": "1:2,13",
       "status": "HIT TP",
       "note": "",
-      "created": "24 Des 2026, 00:48 WIB"
+      "created": "24 Des 2026, 00:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 26,
@@ -720,7 +770,9 @@
       "ratio": "1:1,99",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 00:20 WIB — TP tersentuh duluan pada candle 5m 24 Des 00:20 WIB (high 3.612,6, low 3.605,9, masuk area TP 3.611,1–3.620,7) sebelum zona entry teruji; tengah zona 3.586,55 tidak pernah tersentuh; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "23 Des 2026, 23:31 WIB"
+      "created": "23 Des 2026, 23:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 27,
@@ -744,7 +796,9 @@
       "ratio": "1:1,63",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 03:40 WIB — TP 7,73–7,76 tersentuh duluan pada candle 5m 03:40 WIB (high 7,732, low 7,720) sebelum zona entry 7,57–7,64 teruji; bukan HIT TP, di luar winrate",
-      "created": "23 Des 2026, 23:31 WIB"
+      "created": "23 Des 2026, 23:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 28,
@@ -768,7 +822,9 @@
       "ratio": "1:2,53",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 23:15 WIB — TP tersentuh duluan (candle 5m 23:15, high 66,717, low 66,291 masuk TP 66,66–66,88) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "23 Des 2026, 23:03 WIB"
+      "created": "23 Des 2026, 23:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 29,
@@ -792,7 +848,9 @@
       "ratio": "1:1,35",
       "status": "HIT TP",
       "note": "",
-      "created": "23 Des 2026, 19:48 WIB"
+      "created": "23 Des 2026, 19:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 30,
@@ -816,7 +874,9 @@
       "ratio": "1:2,16",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 19:25 WIB — TP tersentuh duluan pada candle 5m 23 Des 19:25 WIB (high 1.527,0, low 1.524,01, masuk area TP 1.526,91–1.530,68) sebelum zona entry teruji; tengah zona 1.517,05 tidak pernah tersentuh; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "23 Des 2026, 19:18 WIB"
+      "created": "23 Des 2026, 19:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 31,
@@ -840,7 +900,9 @@
       "ratio": "1:1,93",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 19:25 WIB — TP tersentuh duluan pada candle 5m 23 Des 19:25 WIB (high 47.399,9, low 47.334,8, masuk area TP 47.380,9–47.480,0) sebelum zona entry teruji; tengah zona 47.174,0 tidak pernah tersentuh; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "23 Des 2026, 19:18 WIB"
+      "created": "23 Des 2026, 19:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 32,
@@ -864,7 +926,9 @@
       "ratio": "1:2,34",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 05:25 WIB — TP tersentuh duluan pada candle 5m Binance 23 Des 05:25 WIB (high 3.611,50 masuk area TP 3.611,3–3.627,0) sebelum zona entry teruji; low terendah sejak lahir 3.603,23 (candle 5m 04:30), tengah zona 3.600,0 tidak pernah tersentuh; bukan HIT TP, tidak dihitung dalam winrate (OKX high maks 3.611,2, sengketa diputuskan Binance)",
-      "created": "23 Des 2026, 04:03 WIB"
+      "created": "23 Des 2026, 04:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 33,
@@ -888,7 +952,9 @@
       "ratio": "1:2,71",
       "status": "HIT SL",
       "note": "HIT SL 03:00 WIB — SL 65,97 tersentuh pada candle 5m 23 Des 03:00 WIB (high 66,156 saat room mengunci, high final candle 66,33, low 65,575); flip 02:50 WIB di tengah zona 65,32. Alasan: flip terjadi justru pada displacement bullish candle 5m 02:50 (close 65,325, high 65,481) sesudah CHOCH bullish m15 02:45 (close OKX 65,606 menembus HH 02:00 64,919) — harga tidak pernah turun mendekati TP 63,38–63,73 sesudah flip (low 5m terendah 65,048 pada candle 02:55), lalu lanjut naik menembus zona entry sampai SL di atas swing LH 65,903 + buffer 0,1% tersentuh 03:00; SL kena sebelum candle evaluasi A5 (03:45) sehingga TP/SL yang berlaku. Pelajaran: MENUNGGU Short yang flip-nya dipicu displacement bullish berlawanan arah = tesis Short sudah gugur saat entry terisi; dicatat, metode tidak diubah (perbaikan 1-1 hanya atas perintah Bang Andri)",
-      "created": "22 Des 2026, 22:57 WIB"
+      "created": "22 Des 2026, 22:57 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 34,
@@ -912,7 +978,9 @@
       "ratio": "1:2,11",
       "status": "HIT TP",
       "note": "",
-      "created": "22 Des 2026, 22:19 WIB"
+      "created": "22 Des 2026, 22:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 35,
@@ -936,7 +1004,9 @@
       "ratio": "1:2,37",
       "status": "HIT SL",
       "note": "HIT SL 21:30 WIB — SL 57,58 tersentuh pada candle 5m 22 Des 21:30 WIB (high 57,63, low 57,25). Alasan: sesudah flip 20:35 harga hanya turun ke low 57,07 (TP 56,44–56,88 tidak pernah didekati), lalu rebound bullish serentak mulai candle 21:00 membawa SOL kembali di atas zona entry 57,09–57,52 (high 5m 21:05 57,56 nyaris SL) sampai SL di atas swing LH 57,52 + buffer 0,1% tersentuh 21:30 — follow-through BOS bearish 20:00 gagal; SL kena sebelum candle evaluasi A5 (tutup 21:35) sehingga TP/SL yang berlaku. Pelajaran: follow-through yang berhenti jauh dari TP lalu berbalik menembus zona entry = tesis Short gugur; dicatat, metode tidak diubah (perbaikan 1-1 hanya atas perintah Bang Andri)",
-      "created": "22 Des 2026, 20:23 WIB"
+      "created": "22 Des 2026, 20:23 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 36,
@@ -960,7 +1030,9 @@
       "ratio": "1:1,01",
       "status": "EXIT DINI",
       "note": "EXIT DINI (A5) 21:28 WIB — flip 20:25, candle 5m 21:20 close 1.472,94 di sisi salah entry 1.467,12; exit 1.472,94; hasil terealisasi -0,31R (-0,40%)",
-      "created": "22 Des 2026, 20:23 WIB"
+      "created": "22 Des 2026, 20:23 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 37,
@@ -984,7 +1056,9 @@
       "ratio": "1:2,80",
       "status": "EXIT DINI",
       "note": "EXIT DINI (A5) 22:09 WIB — flip 21:05, candle 5m 22:00 close 45.415,3 di sisi salah entry 45.356,1; exit 45.415,3; hasil terealisasi -0,26R (-0,13%)",
-      "created": "22 Des 2026, 20:18 WIB"
+      "created": "22 Des 2026, 20:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 38,
@@ -1008,7 +1082,9 @@
       "ratio": "1:2,86",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 20:18 WIB — BOS berlawanan candle 15m 20:00 close 57,06 menembus HL 19:00 57,26 sebelum flip; tesis entry batal",
-      "created": "22 Des 2026, 15:33 WIB"
+      "created": "22 Des 2026, 15:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 39,
@@ -1032,7 +1108,9 @@
       "ratio": "1:2,54",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 17:35 WIB — TP tersentuh duluan pada candle 5m 22 Des 17:35 WIB (high 446,09 masuk area TP 445,85–447,56, low 444,49) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "22 Des 2026, 15:33 WIB"
+      "created": "22 Des 2026, 15:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 40,
@@ -1056,7 +1134,9 @@
       "ratio": "1:7,82",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 20:18 WIB — BOS berlawanan candle 15m 20:00 close 1.463,77 menembus HL 18:45 1.464,83 sebelum flip; tesis entry batal",
-      "created": "22 Des 2026, 15:33 WIB"
+      "created": "22 Des 2026, 15:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 41,
@@ -1080,7 +1160,9 @@
       "ratio": "1:2,91",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 17:35 WIB — TP tersentuh duluan pada candle 5m 22 Des 17:35 WIB (high 45.738,3 masuk area TP 45.684,0–45.888,8, low 45.496,4) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "22 Des 2026, 15:33 WIB"
+      "created": "22 Des 2026, 15:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 42,
@@ -1104,7 +1186,9 @@
       "ratio": "1:2,10",
       "status": "EXIT DINI",
       "note": "EXIT DINI (A5) 07:38 WIB — flip 06:35, candle 5m 07:30 close 3.625,8 di sisi salah entry 3.629,2; exit 3.625,8; hasil terealisasi -0,34R (-0,09%)",
-      "created": "22 Des 2026, 06:33 WIB"
+      "created": "22 Des 2026, 06:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 43,
@@ -1128,7 +1212,9 @@
       "ratio": "1:4,87",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 15:20 WIB — TP tersentuh duluan pada candle 5m 21 Des 15:20 WIB (high 45.600,0, low 45.556,2 masuk area TP 45.300,0–45.576,6) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "21 Des 2026, 15:18 WIB"
+      "created": "21 Des 2026, 15:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 44,
@@ -1152,7 +1238,9 @@
       "ratio": "1:2,90",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 13:15 WIB — TP tersentuh duluan pada candle 5m 21 Des 13:15 WIB (high 1.517,94 masuk area TP 1.517,33–1.522,00, low 1.511,94) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "21 Des 2026, 13:01 WIB"
+      "created": "21 Des 2026, 13:01 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 45,
@@ -1176,7 +1264,9 @@
       "ratio": "1:1,46",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 13:20 WIB — TP tersentuh duluan pada candle 5m 21 Des 13:20 WIB (high 45.951,7 masuk area TP 45.847,2–46.213,9, low 45.760,3) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "21 Des 2026, 13:00 WIB"
+      "created": "21 Des 2026, 13:00 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 46,
@@ -1200,7 +1290,9 @@
       "ratio": "1:1,20",
       "status": "HIT TP",
       "note": "",
-      "created": "21 Des 2026, 11:18 WIB"
+      "created": "21 Des 2026, 11:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 47,
@@ -1224,7 +1316,9 @@
       "ratio": "1:3,81",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 04:15 WIB — TP tersentuh duluan pada candle 5m 21 Des 04:15 WIB (high 451,05, low 450,37 masuk area TP 445,20–450,68) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "21 Des 2026, 04:03 WIB"
+      "created": "21 Des 2026, 04:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 48,
@@ -1248,7 +1342,9 @@
       "ratio": "1:3,39",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 04:35 WIB — TP tersentuh duluan pada candle 5m 21 Des 04:35 WIB (high 46.657,7, low 46.224,0 masuk area TP 45.845,0–46.495,2) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "21 Des 2026, 04:01 WIB"
+      "created": "21 Des 2026, 04:01 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 49,
@@ -1272,7 +1368,9 @@
       "ratio": "1:4,14",
       "status": "HIT SL",
       "note": "HIT SL 04:35 WIB — SL 7,87 tersentuh pada candle 5m 21 Des 04:35 WIB (high 7,939, low 7,849). Alasan: Long lahir 00:31, flip 01:30 di tengah zona 7,905, lolos evaluasi A5 (candle evaluasi 5m 02:25 close 7,941 di sisi benar entry), tapi follow-through berhenti di bawah TP 8,02–8,08 (high tertinggi sejak flip 7,985 OKX / 7,986 Binance pada candle 03:15, hanya 0,034–0,035 di bawah tepi bawah TP), lalu displacement bearish serentak candle 15m 04:30 (BOS bearish BTC/ETH/BNB/LINK/SOL/HYPE; LINK close OKX 7,88 / Binance 7,879 menembus HL 02:30 7,932) menyapu SL 7,87 pada candle 5m 04:35. Pelajaran: sama seperti #161 — lolos A5 hanya membuktikan follow-through 1 jam pertama, bukan jaminan TP OB lawan tercapai; harga yang berhenti tepat di bawah tepi TP lalu berbalik dengan BOS berlawanan serentak adalah data counterfactual exit dini BOS (sedang dinonaktifkan perintah 8 Des) dan A5 yang sudah selesai dievaluasi — dicatat sebagai observasi, metode tidak diubah tanpa perintah Bang Andri",
-      "created": "21 Des 2026, 00:31 WIB"
+      "created": "21 Des 2026, 00:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 50,
@@ -1296,7 +1394,9 @@
       "ratio": "1:2,60",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 02:15 WIB — TP tersentuh duluan pada candle 5m 21 Des 02:15 WIB (high 67,007 masuk area TP 66,99–67,31, low 66,8) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "21 Des 2026, 00:18 WIB"
+      "created": "21 Des 2026, 00:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 51,
@@ -1320,7 +1420,9 @@
       "ratio": "1:1,13",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:50 WIB — TP tersentuh duluan pada candle 5m 20 Des 21:50 WIB (high 65,826, low 65,539 masuk area TP 65,52–65,71) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "20 Des 2026, 21:30 WIB"
+      "created": "20 Des 2026, 21:30 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 52,
@@ -1344,7 +1446,9 @@
       "ratio": "1:1,77",
       "status": "EXIT DINI",
       "note": "EXIT DINI (A5) 17:37 WIB — flip 16:35, candle 5m 17:30 close 65,955 di sisi salah entry 66,175; exit 65,955; hasil terealisasi -0,43R (-0,33%)",
-      "created": "20 Des 2026, 15:31 WIB"
+      "created": "20 Des 2026, 15:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 53,
@@ -1368,7 +1472,9 @@
       "ratio": "1:4,20",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 20:05 WIB — TP tersentuh duluan pada candle 5m 20 Des 20:05 WIB (high 60,24 masuk area TP 60,16–60,29, low 60,09) sebelum flip (tengah zona 59,22 tidak tersentuh). Bukan HIT TP, tidak dihitung dalam winrate.",
-      "created": "20 Des 2026, 13:18 WIB"
+      "created": "20 Des 2026, 13:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 54,
@@ -1392,7 +1498,9 @@
       "ratio": "1:3,79",
       "status": "HIT TP",
       "note": "",
-      "created": "20 Des 2026, 13:18 WIB"
+      "created": "20 Des 2026, 13:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 55,
@@ -1416,7 +1524,9 @@
       "ratio": "1:3,85",
       "status": "HIT TP",
       "note": "",
-      "created": "20 Des 2026, 13:18 WIB"
+      "created": "20 Des 2026, 13:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 56,
@@ -1440,7 +1550,9 @@
       "ratio": "1:1,88",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB — MENUNGGU sejak 04:18 WIB tidak terisi (tengah zona 59,88 tidak tersentuh, TP 60,48–60,67 juga belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, tidak dihitung dalam winrate",
-      "created": "20 Des 2026, 04:18 WIB"
+      "created": "20 Des 2026, 04:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 57,
@@ -1464,7 +1576,9 @@
       "ratio": "1:2,13",
       "status": "HIT SL",
       "note": "HIT SL 09:15 WIB — harga menyentuh zona SL pada candle 5m 20 Des 09:15 WIB (high 451,12, low 450,37, SL 450,71). Alasan: Long lahir MENUNGGU 04:18 WIB saat filter RALLY 5/6, flip BERJALAN tepat di pergantian hari 07:00 WIB bersamaan displacement bearish serentak BTC/ETH/BNB/SOL pada candle 07:00; harga tidak pernah follow-through ke TP 456,39–457,43 (high tertinggi sejak flip 454,74), evaluasi A5 lolos tipis (candle 5m 07:55 close 453,49, hanya +0,18% di atas entry 452,69), lalu drift turun menembus SL 09:15 (close 15m Binance 09:15 persis 450,71, low 450,53). Pelajaran: flip tepat di pergantian hari trading yang berbarengan displacement berlawanan serentak di pair kripto lain = follow-through lemah; A5 yang lolos sangat tipis bukan konfirmasi kekuatan — dicatat sebagai data, metode tidak diubah tanpa perintah Bang Andri.",
-      "created": "20 Des 2026, 04:18 WIB"
+      "created": "20 Des 2026, 04:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 58,
@@ -1488,7 +1602,9 @@
       "ratio": "1:1,20",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 02:30 WIB — TP tersentuh duluan pada candle 5m 20 Des 02:30 WIB (high 66,499 masuk area TP 66,37–66,59, low 66,323) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "20 Des 2026, 02:03 WIB"
+      "created": "20 Des 2026, 02:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 59,
@@ -1512,7 +1628,9 @@
       "ratio": "1:2,96",
       "status": "HIT SL",
       "note": "HIT SL 19:30 WIB — harga menyentuh zona SL pada candle 5m 19 Des 19:30 WIB (high 65,99, low 65,267, SL 65,76; terkonfirmasi Binance low candle 19:30 berjalan 65,386 saat dibaca 19:34 WIB). Alasan: Long lahir 14:18, flip 14:25 di tengah zona 66,085, lolos evaluasi A5 (candle evaluasi 5m 15:20 close 66,297 di sisi benar), tapi follow-through berhenti di bawah TP 66,83–67,21 (high m15 tertinggi 18:15 66,594), lalu struktur berbalik BOS bearish m15 19:15 (close OKX 65,96 / Binance 65,968 menembus HL) dan displacement lanjut menyapu SL 65,76 pada candle 5m 19:30. Pelajaran: lolos A5 hanya membuktikan follow-through 1 jam pertama, bukan jaminan TP OB lawan tercapai — BOS bearish m15 19:15 sudah mengonfirmasi pembalikan 15 menit sebelum SL tersentuh, tapi exit dini BOS sedang dinonaktifkan (perintah 8 Des) dan A5 sudah selesai dievaluasi, jadi sinyal memang dibiarkan sampai SL; catat sebagai data counterfactual exit dini, bukan alasan mengubah metode tanpa perintah.",
-      "created": "19 Des 2026, 14:18 WIB"
+      "created": "19 Des 2026, 14:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 60,
@@ -1536,7 +1654,9 @@
       "ratio": "1:5,38",
       "status": "HIT SL",
       "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 446,84 / low 442,51) menyentuh SL 445,42; flip BERJALAN 04:40 enteredPrice 442,835. Alasan: displacement bullish serentak candle 5m 04:50 menembus jauh SL 445,42 (high 446,84); close 15m 04:45 Binance 446,66 di atas atap zona 443,90 dan mendekati PDH 447,65 — BOS bearish 04:00 gagal total, harga reclaim struktur. Pelajaran: sama seperti #158/#159 — satu gerakan pasar menyapu tiga Short sekaligus; exit A5 tidak sempat dievaluasi (HIT SL 10 menit sesudah flip, jauh sebelum evaluasi 1 jam) — observasi, tanpa perubahan metode",
-      "created": "19 Des 2026, 04:19 WIB"
+      "created": "19 Des 2026, 04:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 61,
@@ -1560,7 +1680,9 @@
       "ratio": "1:4,87",
       "status": "HIT SL",
       "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 58,15 / low 57,38) menyentuh SL 58,12; flip BERJALAN 04:45 enteredPrice 57,54. Alasan: displacement bullish serentak candle 5m 04:50 menyapu SL 58,12 (high 58,15, tipis 0,03 di atas SL); close 15m 04:45 Binance 58,19 di atas atap zona 57,67 — reclaim penuh zona supply, bukan sekadar wick. Pelajaran: flip yang langsung disapu dalam 5 menit menunjukkan momentum berlawanan masih hidup; tiga Short korelasi (#158/#159/#160) HIT SL pada candle yang sama — observasi korelasi, tanpa perubahan metode",
-      "created": "19 Des 2026, 04:02 WIB"
+      "created": "19 Des 2026, 04:02 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 62,
@@ -1584,7 +1706,9 @@
       "ratio": "1:10,50",
       "status": "HIT SL",
       "note": "HIT SL 04:50 WIB — candle 5m 04:50 (high 7,842 / low 7,748) menyentuh SL 7,79; flip BERJALAN 04:50 enteredPrice 7,765. Alasan: displacement bullish serentak candle 5m 04:50 menembus SL dalam candle yang sama dengan flip; close 15m 04:45 Binance 7,826 di atas atap zona 7,78 — LINK pair terkuat (satu-satunya di atas PDH 7,671, filter NETRAL 1/6 jadi tidak terblokir) dan BOS bearish 03:00-nya tipis (close 7,72 vs HL 7,732). Pelajaran: Short melawan pair yang masih di atas PDH berisiko reclaim cepat; tiga Short korelasi yang flip berdekatan adalah satu taruhan pasar yang sama — dicatat sebagai observasi, tanpa perubahan metode (perbaikan 1-1 hanya atas keputusan Bang Andri)",
-      "created": "19 Des 2026, 03:22 WIB"
+      "created": "19 Des 2026, 03:22 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 63,
@@ -1608,7 +1732,9 @@
       "ratio": "1:1,94",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 00:40 WIB — TP tersentuh duluan pada candle 5m 00:40 19 Des (high 3.662,0 masuk area TP 3.661,0–3.665,7, low 3.656,6) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "18 Des 2026, 23:20 WIB"
+      "created": "18 Des 2026, 23:20 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 64,
@@ -1632,7 +1758,9 @@
       "ratio": "1:1,61",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 20:10 WIB — TP tersentuh duluan pada candle 5m 20:10 (low 54,89 masuk area TP 54,86–54,98) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "18 Des 2026, 20:09 WIB"
+      "created": "18 Des 2026, 20:09 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 65,
@@ -1656,7 +1784,9 @@
       "ratio": "1:1,84",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 20:10 WIB — TP tersentuh duluan pada candle 5m 20:10 (low 44.237,0 masuk area TP 44.165,4–44.266,1) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "18 Des 2026, 20:09 WIB"
+      "created": "18 Des 2026, 20:09 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 66,
@@ -1680,7 +1810,9 @@
       "ratio": "1:2,06",
       "status": "HIT SL",
       "note": "HIT SL 20:30 WIB — candle 5m 20:30 (OKX high 3.656,8 / low 3.642,5; Binance high 3.657,23 / low 3.642,63) menyentuh SL 3.649,25, terkonfirmasi Binance; flip BERJALAN 20:05 enteredPrice 3.660,45. Alasan: BOS bullish 19:30 hanya menembus LH 18:00 3.660,8 tipis (close OKX 3.664,5, +0,10%) tanpa follow-through — close 15m Binance 20:00 3.662,71 lalu 20:15 3.657,01 kembali ke dalam zona, lalu displacement bearish 20:30 menembus swing HL 18:45 3.652,9 dan SL sekaligus. Pelajaran: BOS reclaim tipis di atas PDL dengan OB lebar (3.655,2–3.665,7) rawan fakeout bila candle berikutnya gagal bertahan di atas LH yang ditembus; dicatat saja, metode tidak diubah tanpa perintah Bang Andri",
-      "created": "18 Des 2026, 19:55 WIB"
+      "created": "18 Des 2026, 19:55 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 67,
@@ -1704,7 +1836,9 @@
       "ratio": "1:2,02",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 15:25 WIB — TP tersentuh duluan pada candle 5m 15:25 (low 55,32 masuk area TP 55,09–55,36) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "18 Des 2026, 15:20 WIB"
+      "created": "18 Des 2026, 15:20 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 68,
@@ -1728,7 +1862,9 @@
       "ratio": "1:2,00",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 13:15 WIB — TP tersentuh duluan pada candle 5m 13:15 (high 7,604 masuk area TP 7,59–7,61) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "18 Des 2026, 13:03 WIB"
+      "created": "18 Des 2026, 13:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 69,
@@ -1752,7 +1888,9 @@
       "ratio": "1:2,89",
       "status": "HIT TP",
       "note": "",
-      "created": "18 Des 2026, 12:49 WIB"
+      "created": "18 Des 2026, 12:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 70,
@@ -1776,7 +1914,9 @@
       "ratio": "1:2,01",
       "status": "HIT SL",
       "note": "HIT SL candle 5m 17:00 WIB 18 Des 2026 (OKX high 44.400,6, low 44.200,1; Binance low 44.203,3) menyentuh SL 44.276,68; enteredPrice 44.643,85. Alasan: sesudah flip 11:45 harga tidak pernah follow-through ke TP — BOS bearish 15:15 (close OKX 44.645,4 menembus HL 13:30 44.704,7) membalik struktur melawan Long, lalu BOS bearish lanjutan 16:45 (close OKX 44.393,0 / Binance 44.397,5 menembus LL 16:00 44.526,7) dan candle 5m 17:00 menembus SL. A5 sudah dievaluasi 12:40 di sisi benar entry (tidak exit, selesai) dan exit dini BOS nonaktif, jadi sinyal berjalan sampai SL sesuai aturan. Pelajaran: BOS berlawanan 15:15 adalah peringatan struktur yang nyata pada sinyal ini, tapi satu kasus tidak mengubah metode — exit dini BOS tetap nonaktif dan A5 tetap satu-satunya exit dini sampai Bang Andri memutuskan lain; catat sebagai data evaluasi, bukan aturan baru.",
-      "created": "18 Des 2026, 11:17 WIB"
+      "created": "18 Des 2026, 11:17 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 71,
@@ -1800,7 +1940,9 @@
       "ratio": "1:13,73",
       "status": "TIDAK VALID",
       "note": "Kadaluarsa 07:00 WIB 18 Des 2026 — MENUNGGU tidak terisi (tengah zona 7,65 tidak tersentuh; high candle 5m 06:55 7,459), TP 7,35–7,37 tidak tersentuh duluan. Bukan HIT TP/SL, di luar winrate.",
-      "created": "18 Des 2026, 06:56 WIB"
+      "created": "18 Des 2026, 06:56 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 72,
@@ -1824,7 +1966,9 @@
       "ratio": "1:3,30",
       "status": "TIDAK VALID",
       "note": "Kadaluarsa 07:00 WIB 18 Des 2026 — MENUNGGU tidak terisi (tengah zona 1.474,20 tidak tersentuh; high candle 5m 06:55 1.437,44), TP 1.400,14–1.402,50 tidak tersentuh duluan. Bukan HIT TP/SL, di luar winrate.",
-      "created": "18 Des 2026, 06:55 WIB"
+      "created": "18 Des 2026, 06:55 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 73,
@@ -1848,7 +1992,9 @@
       "ratio": "1:3,36",
       "status": "TIDAK VALID",
       "note": "Kadaluarsa 07:00 WIB 18 Des 2026 — MENUNGGU tidak terisi (tengah zona 3.711,95 tidak tersentuh; high maks sejak lahir 3.706,71), TP 3.666,4–3.678,5 tidak tersentuh duluan. Bukan HIT TP/SL, di luar winrate.",
-      "created": "18 Des 2026, 04:23 WIB"
+      "created": "18 Des 2026, 04:23 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 74,
@@ -1872,7 +2018,9 @@
       "ratio": "1:1,59",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 17:55 WIB — TP tersentuh duluan pada candle 5m 17:55 (high 66,56 masuk area TP 66,45–66,84) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "17 Des 2026, 17:52 WIB"
+      "created": "17 Des 2026, 17:52 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 75,
@@ -1896,7 +2044,9 @@
       "ratio": "1:7,15",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 17 Des — MENUNGGU tidak terisi (tengah zona 3.628,9 tidak tersentuh, TP belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, tidak dihitung dalam winrate",
-      "created": "17 Des 2026, 02:04 WIB"
+      "created": "17 Des 2026, 02:04 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 76,
@@ -1920,7 +2070,9 @@
       "ratio": "1:6,20",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 05:10 WIB — TP tersentuh duluan pada candle 5m 05:10 (high 6,921 masuk area TP 6,92–6,96) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "17 Des 2026, 02:04 WIB"
+      "created": "17 Des 2026, 02:04 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 77,
@@ -1944,7 +2096,9 @@
       "ratio": "1:6,43",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 17 Des — MENUNGGU tidak terisi (tengah zona 53,23 tidak tersentuh, TP belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, tidak dihitung dalam winrate",
-      "created": "17 Des 2026, 02:03 WIB"
+      "created": "17 Des 2026, 02:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 78,
@@ -1968,7 +2122,9 @@
       "ratio": "1:4,69",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 03:35 WIB — TP tersentuh duluan pada candle 5m 03:35 (high 428 masuk area TP 427,80–429,92) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "17 Des 2026, 02:03 WIB"
+      "created": "17 Des 2026, 02:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 79,
@@ -1992,7 +2148,9 @@
       "ratio": "1:4,72",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 04:25 WIB — TP tersentuh duluan pada candle 5m 04:25 (high 44.165 masuk area TP 44.065,8–44.421,5) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "17 Des 2026, 02:02 WIB"
+      "created": "17 Des 2026, 02:02 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 80,
@@ -2016,7 +2174,9 @@
       "ratio": "1:3,58",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 17 Des — MENUNGGU tidak terisi (tengah zona 1.317,955 tidak tersentuh, TP belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, tidak dihitung dalam winrate",
-      "created": "17 Des 2026, 01:50 WIB"
+      "created": "17 Des 2026, 01:50 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 81,
@@ -2040,7 +2200,9 @@
       "ratio": "1:4,46",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID kadaluarsa 07:00 WIB 17 Des — MENUNGGU tidak terisi (tengah zona 61,515 tidak tersentuh, TP belum tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, tidak dihitung dalam winrate",
-      "created": "17 Des 2026, 00:31 WIB"
+      "created": "17 Des 2026, 00:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 82,
@@ -2064,7 +2226,9 @@
       "ratio": "1:2,93",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 20:45 WIB (high 62,068, low 61,762) sebelum zona entry 63,59–64,17 teruji; bukan HIT TP, di luar winrate.",
-      "created": "16 Des 2026, 20:02 WIB"
+      "created": "16 Des 2026, 20:02 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 83,
@@ -2088,7 +2252,9 @@
       "ratio": "1:2,44",
       "status": "EXIT DINI",
       "note": "EXIT DINI (A5) 21:07 WIB — flip 20:05, candle 5m 21:00 close 43.765,3 di sisi salah entry 43.982,6; exit 43.765,3; hasil terealisasi -0,47R (-0,49%)",
-      "created": "16 Des 2026, 19:33 WIB"
+      "created": "16 Des 2026, 19:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 84,
@@ -2112,7 +2278,9 @@
       "ratio": "1:5,42",
       "status": "HIT SL",
       "note": "HIT SL 21:15 WIB — candle 5m 16 Des 21:15 WIB (high 1.367,09, low 1.360,3) menyentuh SL 1.361,66; flip BERJALAN 19:15 WIB, enteredPrice tengah zona 1.369,365. Alasan: OB demand 1.363,02–1.375,71 gagal mendorong harga menjauh — sesudah flip harga berputar di dalam/di tepi zona tanpa follow-through ke TP 1.407,99–1.414,24 (close 15m OKX 19:45 1.376,01, 20:15 1.373,05, 20:45 1.369,42; A5 lolos tanpa exit pada evaluasi 20:16), lalu displacement bearish serentak pasar kripto candle 15m 21:00–21:15 (close OKX 21:15 1.341,74, menembus PDL 1.350,01; BTC/SOL juga tutup di bawah PDL pada candle yang sama) menyapu SL. Pelajaran: Long yang flip di OB tapi ~2 jam tidak menjauh dari entry berarti demand di zona lemah, bukan menunggu TP — A5 yang lolos bukan tanda aman; reversal serentak antar-pair bisa menyapu SL dalam satu candle 15m, sama seperti pola #124/#125 di arah berlawanan.",
-      "created": "16 Des 2026, 18:30 WIB"
+      "created": "16 Des 2026, 18:30 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 85,
@@ -2136,7 +2304,9 @@
       "ratio": "1:1,59",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 13:35 WIB (high 431,8, low 430,5) sebelum zona entry 433,46–435,00 teruji; bukan HIT TP, di luar winrate.",
-      "created": "16 Des 2026, 13:30 WIB"
+      "created": "16 Des 2026, 13:30 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 86,
@@ -2160,7 +2330,9 @@
       "ratio": "1:1,39",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 15:00 WIB (high 3.682,9, low 3.680,2) sebelum zona entry 3.688,0–3.698,7 teruji; bukan HIT TP, di luar winrate.",
-      "created": "16 Des 2026, 13:18 WIB"
+      "created": "16 Des 2026, 13:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 87,
@@ -2184,7 +2356,9 @@
       "ratio": "1:2,09",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 13:25 WIB (high 6,972, low 6,957) sebelum zona entry 7,00–7,05 teruji; bukan HIT TP, di luar winrate.",
-      "created": "16 Des 2026, 13:18 WIB"
+      "created": "16 Des 2026, 13:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 88,
@@ -2208,7 +2382,9 @@
       "ratio": "1:3,09",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 13:45 WIB (high 1.393,16, low 1.389,13) sebelum zona entry 1.403,65–1.413,23 teruji; bukan HIT TP, di luar winrate.",
-      "created": "16 Des 2026, 13:18 WIB"
+      "created": "16 Des 2026, 13:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 89,
@@ -2232,7 +2408,9 @@
       "ratio": "1:3,27",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 14:00 WIB (high 55,32, low 55,09) sebelum zona entry 55,87–56,05 teruji; bukan HIT TP, di luar winrate.",
-      "created": "16 Des 2026, 13:01 WIB"
+      "created": "16 Des 2026, 13:01 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 90,
@@ -2256,7 +2434,9 @@
       "ratio": "1:1,63",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 13:15 WIB (high 44.713,1, low 44.573,5) sebelum zona entry 44.843,9–45.089,0 teruji; bukan HIT TP, di luar winrate.",
-      "created": "16 Des 2026, 13:01 WIB"
+      "created": "16 Des 2026, 13:01 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 91,
@@ -2280,7 +2460,9 @@
       "ratio": "1:3,58",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 16 Des, 06:30 WIB (high 432,67, low 430,59) sebelum zona entry 435,01–437,93 teruji; bukan HIT TP, di luar winrate.",
-      "created": "16 Des 2026, 06:18 WIB"
+      "created": "16 Des 2026, 06:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 92,
@@ -2304,7 +2486,9 @@
       "ratio": "1:1,25",
       "status": "HIT TP",
       "note": "HIT TP candle 5m 06:30 WIB 16 Des 2026 (low 6,93) menyentuh TP 6,86–6,95; flip BERJALAN 05:20 WIB 16 Des, enteredPrice 7,055 (tengah zona)",
-      "created": "16 Des 2026, 05:18 WIB"
+      "created": "16 Des 2026, 05:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 93,
@@ -2328,7 +2512,9 @@
       "ratio": "1:13,21",
       "status": "TIDAK VALID",
       "note": "Kadaluarsa 07:00 WIB 16 Des 2026 — MENUNGGU tidak terisi (tengah zona 63,72 tidak tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, di luar winrate",
-      "created": "16 Des 2026, 05:00 WIB"
+      "created": "16 Des 2026, 05:00 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 94,
@@ -2352,7 +2538,9 @@
       "ratio": "1:2,44",
       "status": "TIDAK VALID",
       "note": "Kadaluarsa 07:00 WIB 16 Des 2026 — MENUNGGU tidak terisi (tengah zona 3.717,55 tidak tersentuh) sampai pergantian hari trading; bukan HIT TP/SL, di luar winrate",
-      "created": "16 Des 2026, 04:01 WIB"
+      "created": "16 Des 2026, 04:01 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 95,
@@ -2376,7 +2564,9 @@
       "ratio": "1:2,36",
       "status": "HIT SL",
       "note": "HIT SL candle 5m 01:05 WIB 16 Des 2026 (high 7,126, low 7,022) menyentuh SL 7,06; flip BERJALAN 22:50 WIB 15 Des, enteredPrice 6,975. Alasan: OB supply 6,94–7,01 gagal menahan harga — sesudah flip harga berputar di sekitar entry tanpa follow-through ke TP 6,73–6,82 (A5 lolos tanpa exit, candle evaluasi 23:45 close 6,952 masih di sisi benar), lalu displacement bullish serentak pasar kripto candle 15m 01:00 (close OKX 7,08 / Binance 7,077 menembus LH 22:45 6,982) membalik struktur dan menyapu SL. Pelajaran: sama seperti #124 ETH Short di candle yang sama — dua Short flip di retest OB tanpa follow-through turun sama-sama kena sapu reversal serentak; korelasi antar-pair membuat risiko SL berkelompok, bukan per sinyal sendiri-sendiri.",
-      "created": "15 Des 2026, 22:18 WIB"
+      "created": "15 Des 2026, 22:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 96,
@@ -2400,7 +2590,9 @@
       "ratio": "1:2,06",
       "status": "HIT SL",
       "note": "HIT SL candle 5m 01:05 WIB 16 Des 2026 (high 1.422,55, low 1.401,44) menyentuh SL 1.407,50; flip BERJALAN 23:20 WIB 15 Des, enteredPrice 1.390,905. Alasan: OB supply 1.382,15–1.399,66 gagal menahan harga — sesudah flip harga berputar di sekitar entry tanpa follow-through ke TP 1.350,01–1.363,48 (A5 lolos tanpa exit, candle evaluasi 00:15 close 1.384,47 masih di sisi benar), lalu displacement bullish serentak pasar kripto candle 15m 01:00 (close OKX 1.411,38 / Binance 1.411,59 menembus LH 23:15 1.393,7) membalik struktur dan menyapu SL. Pelajaran: Short yang flip di retest OB tapi tidak bergerak turun berarti dalam ~1 jam pertama (close A5 hanya tipis di sisi benar) rentan dibalik displacement lawan; A5 yang lolos bukan tanda aman — sinyal tetap hidup sampai TP/SL dan reversal serentak antar-pair bisa menyapu SL dalam satu candle.",
-      "created": "15 Des 2026, 22:18 WIB"
+      "created": "15 Des 2026, 22:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 97,
@@ -2424,7 +2616,9 @@
       "ratio": "1:2,06",
       "status": "HIT TP",
       "note": "HIT TP candle 5m 06:30 WIB 16 Des 2026 (low 44.135,8) menyentuh TP 43.651,9–44.255,4; flip BERJALAN 01:00 WIB 16 Des, enteredPrice 45.462,95 (tengah zona)",
-      "created": "15 Des 2026, 21:48 WIB"
+      "created": "15 Des 2026, 21:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 98,
@@ -2448,7 +2642,9 @@
       "ratio": "1:1,36",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 15 Des, 19:30 WIB (high 436,95, low 431,96) sebelum zona entry 423,32–425,57 teruji; bukan HIT TP, di luar winrate.",
-      "created": "15 Des 2026, 17:18 WIB"
+      "created": "15 Des 2026, 17:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 99,
@@ -2472,7 +2668,9 @@
       "ratio": "1:3,63",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 15 Des, 18:30 WIB (high 45.568,1, low 45.327,6) sebelum zona entry 43.745,0–44.485,3 teruji; bukan HIT TP, di luar winrate.",
-      "created": "15 Des 2026, 16:01 WIB"
+      "created": "15 Des 2026, 16:01 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 100,
@@ -2496,7 +2694,9 @@
       "ratio": "1:2,08",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 15 Des, 13:05 WIB (high 60,93, low 60,77) sebelum zona entry 59,90–60,50 teruji; bukan HIT TP, di luar winrate.",
-      "created": "15 Des 2026, 13:03 WIB"
+      "created": "15 Des 2026, 13:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 101,
@@ -2520,7 +2720,9 @@
       "ratio": "1:3,22",
       "status": "HIT SL",
       "note": "HIT SL 23:35 WIB — candle 5m OKX 23:35 (high 1.451,5, low 1.447,39) menyentuh SL 1.447,83; flip BERJALAN 22:50 WIB, enteredPrice tengah zona 1.456,315; terkonfirmasi Binance pada candle 5m 23:40 (low 1.446,38 menembus SL 1.447,83; candle 23:35 Binance low 1.448,49 masih di atas SL — selisih wick antar-bursa, status tidak disengketakan). Alasan: penurunan serentak kripto 23:30 — candle m15 23:30 close Binance 1.447,73 menembus swing low 22:45 1.453,37 (CHOCH bearish; detektor OKX: close 1.447,65 menembus HL 21:45 1.451,16), harga menembus zona entry 1.451,16–1.461,47 dan SL; TP 1.477,34–1.489,94 tidak pernah tersentuh. Pelajaran: sama seperti #118 — Long lahir/flip saat BTC/ETH/BNB sudah di bawah PDL (3/6, nyaris dump) lalu CHOCH bearish serentak 23:30 di BTC/ETH/BNB/SOL menyapu SL; exit dini dinonaktifkan sehingga tidak ada keluar lebih awal — data untuk evaluasi jeda exit dini, metode tidak diubah tanpa perintah.",
-      "created": "14 Des 2026, 22:18 WIB"
+      "created": "14 Des 2026, 22:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 102,
@@ -2544,7 +2746,9 @@
       "ratio": "1:2,06",
       "status": "HIT SL",
       "note": "HIT SL 23:40 WIB — candle 5m OKX 23:40 (high 7,138, low 7,122) menyentuh SL 7,13; enteredPrice tengah zona 7,195; terkonfirmasi Binance (candle 5m 23:40 low 7,114 menembus SL 7,13). Alasan: struktur m15 berbalik bearish setelah flip — BOS bearish 23:15 (close OKX 7,16 menembus HL 21:15 7,196; Binance close 7,163 menembus swing low 22:45 7,176) lalu BOS lanjutan 23:30 (close Binance 7,122), harga turun menembus zona entry dan SL; TP 7,31–7,35 tidak pernah tersentuh. Pelajaran: Long yang flip saat 3 dari 6 pair kripto sudah di bawah PDL (satu pair lagi dari blokir dump) rawan sapuan turun serentak; BOS berlawanan m15 muncul 25 menit sebelum SL, tapi exit dini sedang dinonaktifkan atas perintah Bang Andri, jadi sinyal memang dibiarkan sampai SL — dicatat sebagai data jeda exit dini, bukan alasan mengubah metode.",
-      "created": "14 Des 2026, 21:03 WIB"
+      "created": "14 Des 2026, 21:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 103,
@@ -2568,7 +2772,9 @@
       "ratio": "1:3,26",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — area TP tersentuh lebih dulu pada candle 5m 14 Des, 22:00 WIB (high 58,03, low 57,54) sebelum zona entry 56,98–57,35 teruji; bukan HIT TP, di luar winrate.",
-      "created": "14 Des 2026, 20:32 WIB"
+      "created": "14 Des 2026, 20:32 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 104,
@@ -2592,7 +2798,9 @@
       "ratio": "1:1,40",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID — TP tersentuh duluan sebelum flip: candle 5m 16:30 WIB low 60,973 (Binance) / 60,994 (OKX) masuk TP 60,56–61,02 saat masih MENUNGGU (lahir 16:33 WIB, tengah zona 61,45 belum tersentuh); flip BERJALAN 16:40 WIB yang tercatat room DIBATALKAN pada cek 17:00 WIB (evaluasi room melewatkan sentuhan TP 16:30). Bukan HIT TP, di luar winrate.",
-      "created": "14 Des 2026, 16:33 WIB"
+      "created": "14 Des 2026, 16:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 105,
@@ -2616,7 +2824,9 @@
       "ratio": "1:2,73",
       "status": "HIT TP",
       "note": "",
-      "created": "14 Des 2026, 13:37 WIB"
+      "created": "14 Des 2026, 13:37 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 106,
@@ -2640,7 +2850,9 @@
       "ratio": "1:2,07",
       "status": "HIT SL",
       "note": "HIT SL 15:25 WIB — candle 5m 15:25 (high 47.176,1, low 47.031,7) menyentuh SL 47.066,89; flip BERJALAN 14:20 WIB, enteredPrice tengah zona 47.297,3. Alasan (dilengkapi cek 15:30): BOS bullish 12:45 (close OKX 47.443,3 menembus LH 12:00 47.397,4) tidak pernah follow-through ke TP 47.669,5–47.879,8 — high tertinggi sejak flip hanya 47.559,9 (candle 5m Binance 14:35), 109,6 di bawah tepi TP; harga berdrift di dalam/di bawah zona entry dan di bawah PDL 47.407,4 sepanjang sore, lalu BOS bearish serentak 15:15 (close Binance 47.078,5 menembus dasar zona 47.223,0 dan swing LL 11:30 47.114,0) menyapu SL. Verifikasi Binance: candle 5m 15:25 low 47.032,3, 34,59 di bawah SL 47.066,89 — HIT SL sah di kedua bursa, candle yang sama (OKX low 47.031,7). Pelajaran: Long yang lahir dari BOS di bawah PDL tanpa reclaim PDL dan tanpa follow-through dalam ±1 jam setelah flip adalah Long melawan likuiditas harian — zona demand di bawah PDL yang diuji berulang akhirnya jebol; catat saja, metode tidak diubah tanpa perintah Bang Andri.",
-      "created": "14 Des 2026, 13:37 WIB"
+      "created": "14 Des 2026, 13:37 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 107,
@@ -2664,7 +2876,9 @@
       "ratio": "1:6,61",
       "status": "HIT SL",
       "note": "HIT SL 05:10 WIB — candle 5m 05:10 OKX (high 449,86, low 448,37) menyentuh SL 448,45; flip BERJALAN 04:45 WIB, enteredPrice tengah zona 449,72. Alasan (dilengkapi cek 05:30): BOS bullish 04:00 hanya menembus LH 03:15 450,33 sebesar 0,23 (close OKX 450,56, displacement ±0,05% — pas di ambang minimum) tanpa follow-through; harga tidak pernah jauh dari zona (high maks. sejak lahir 451,66 candle 05:00 Binance), lalu BOS bearish serentak 05:00 di BTC/ETH/BNB/SOL/LINK menyapu ke bawah — close 15m BNB 05:00 OKX 448,55 menembus swing LL 03:00 448,90 (Binance close 449,02 menembus swing low Binance sendiri 449,38). Verifikasi Binance: low 5m 05:10 Binance 448,83 masih di atas SL, SL baru tersentuh candle 5m 05:20 (low 448,41, 0,04 di bawah SL) — HIT SL sah di kedua bursa, hanya beda candle. Pelajaran: BOS dengan displacement pas ambang 0,05% di jam sepi (04:00 WIB) rapuh — satu candle lawan arah serentak lintas pair langsung membalikkan struktur; Rasio besar (1:6,61) datang dari TP jauh (HH 12:00), bukan dari kekuatan BOS-nya. Catatan saja, metode tidak diubah tanpa perintah Bang Andri.",
-      "created": "14 Des 2026, 04:18 WIB"
+      "created": "14 Des 2026, 04:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 108,
@@ -2688,7 +2902,9 @@
       "ratio": "1:1,02",
       "status": "HIT SL",
       "note": "HIT SL 08:45 WIB — candle 5m 08:45 (high 47.533,1, low 47.200,1) menyentuh SL 47.359,99; flip BERJALAN 01:50 WIB, enteredPrice tengah zona 47.993,7. Alasan (dilengkapi cek 09:00): BOS bullish 01:30 hanya menembus LH 22:15 48.037,9 sebesar 28,1 (close OKX 48.066,0, displacement ±0,06% — nyaris pas ambang 0,05%) tanpa follow-through ke TP 48.600,9–48.676,4 (high 15m Binance tertinggi sejak candle 01:45 hanya 48.084,1, TP tidak pernah tersentuh, selisih ≥516,8); harga berdrift turun di bawah zona entry sejak pagi (BOS bearish 08:00, reclaim 08:15, low 08:15 47.447,9 hanya 87,9 di atas SL), lalu BOS bearish serentak 08:45 di ketujuh pair menyapu SL dalam satu candle — close 15m BTC Binance 47.142,3 menembus swing low 08:30 47.435,0 (displacement 0,62%) sekaligus close di bawah PDL 47.407,4. Verifikasi Binance: low 5m 08:45 47.222,1 sudah di bawah SL (5m 08:50 L 47.200,3, 08:55 L 47.124,5) — HIT SL sah di kedua bursa, candle yang sama. Pelajaran: pola yang sama dengan #111/#113 — BOS displacement pas ambang + Rasio 1 : 1,02 nyaris minimum dengan Risk 1,32% paling lebar di antara Long malam itu; reward tipis untuk risiko terbesar, dan satu pembalikan serentak lintas pair langsung menyapu SL yang jauh sekalipun. Catatan saja, metode tidak diubah tanpa perintah Bang Andri.",
-      "created": "14 Des 2026, 01:48 WIB"
+      "created": "14 Des 2026, 01:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 109,
@@ -2712,7 +2928,9 @@
       "ratio": "1:1,08",
       "status": "HIT SL",
       "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 1.473,0, low 1.462,13) menyentuh SL 1.464,74; flip BERJALAN 21:30 WIB, enteredPrice tengah zona 1.478,97. Terkonfirmasi Binance (low 5m 23:35 1.462,13, di bawah SL). Alasan: BOS bullish 21:00 (close 1.482,62, hanya 0,84 di atas LH 18:30 1.481,78) tidak punya follow-through ke TP 1.492,25–1.496,34; BOS bearish 23:15 close OKX 1.474,4 menembus HL 21:45 1.476,55 dan penurunan berlanjut menembus SL. Pelajaran: Rasio 1 : 1,08 nyaris di batas minimum 1 dengan Risk 0,96% terbesar di antara tiga Long malam itu — reward tipis untuk risiko paling besar; setup marjinal seperti ini yang pertama gugur saat pasar berbalik.",
-      "created": "13 Des 2026, 21:18 WIB"
+      "created": "13 Des 2026, 21:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 110,
@@ -2736,7 +2954,9 @@
       "ratio": "1:3,00",
       "status": "HIT SL",
       "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 7,206, low 7,157) menyentuh SL 7,17; baru flip BERJALAN 23:25 WIB, enteredPrice tengah zona 7,20 — hanya 10 menit sebelum SL tersentuh. Terkonfirmasi Binance (low 5m 23:35 7,157, di bawah SL). Alasan: flip terjadi saat struktur sudah berbalik — BOS bearish 23:15 close OKX 7,20 menembus LL 22:15 7,21, lalu harga turun menembus zona 7,19–7,21 dan SL 7,17 tanpa rejection. Pelajaran: MENUNGGU yang lama tidak terisi lalu flip di tengah pembalikan adalah entry paling lemah — tengah zona tersentuh bukan karena pullback sehat, tapi karena harga sedang jatuh menembusnya; flip sesudah BOS berlawanan patut dicurigai, bukan dirayakan.",
-      "created": "13 Des 2026, 20:48 WIB"
+      "created": "13 Des 2026, 20:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 111,
@@ -2760,7 +2980,9 @@
       "ratio": "1:2,90",
       "status": "HIT SL",
       "note": "HIT SL 23:35 WIB — candle 5m 23:35 (high 47.700,1, low 47.407,4) menyentuh SL 47.436,92; flip BERJALAN 21:15 WIB, enteredPrice tengah zona 47.744,75. Terkonfirmasi Binance (low 5m 23:35 47.412,8, di bawah SL). Alasan: BOS bullish 20:30 tidak berlanjut ke TP 48.600,9–48.676,4; pasar berbalik serentak — BOS bearish 23:30 close OKX 47.586,8 (Binance 47.591,2) menembus LL 22:45 47.680,5, dan candle yang sama menyapu SL. Pelajaran: Long dari leg reli malam yang sama dengan #110/#111 — tiga posisi searah dari satu gerakan pasar, satu pembalikan menyapu ketiganya dalam satu candle 5m; korelasi antar-sinyal membuat kerugian menumpuk, bukan tersebar.",
-      "created": "13 Des 2026, 20:48 WIB"
+      "created": "13 Des 2026, 20:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 112,
@@ -2784,7 +3006,9 @@
       "ratio": "1:5,08",
       "status": "HIT TP",
       "note": "",
-      "created": "13 Des 2026, 19:53 WIB"
+      "created": "13 Des 2026, 19:53 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 113,
@@ -2808,7 +3032,9 @@
       "ratio": "1:1,66",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 17:40 WIB — area TP tersentuh lebih dulu pada candle 5m 13 Des 17:40 WIB (high 1.474,47, low 1.470,80) sebelum zona entry teruji; bukan HIT TP, di luar winrate",
-      "created": "13 Des 2026, 17:31 WIB"
+      "created": "13 Des 2026, 17:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 114,
@@ -2832,7 +3058,9 @@
       "ratio": "1:8,64",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 19:48 WIB — BOS bullish berlawanan candle 15m 19:30 close 61,10 menembus LH 17:15 60,981 sebelum flip; tesis entry batal. Bukan HIT TP/SL dan tidak dihitung dalam winrate.",
-      "created": "13 Des 2026, 16:08 WIB"
+      "created": "13 Des 2026, 16:08 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 115,
@@ -2856,7 +3084,9 @@
       "ratio": "1:4,02",
       "status": "HIT TP",
       "note": "",
-      "created": "13 Des 2026, 16:07 WIB"
+      "created": "13 Des 2026, 16:07 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 116,
@@ -2880,7 +3110,9 @@
       "ratio": "1:2,35",
       "status": "HIT TP",
       "note": "",
-      "created": "13 Des 2026, 16:07 WIB"
+      "created": "13 Des 2026, 16:07 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 117,
@@ -2904,7 +3136,9 @@
       "ratio": "1:4,74",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 17:05 WIB — area TP tersentuh lebih dulu pada candle 5m 13 Des 17:05 WIB (high 48.080, low 47.958) sebelum zona entry teruji; bukan HIT TP, di luar winrate",
-      "created": "13 Des 2026, 16:06 WIB"
+      "created": "13 Des 2026, 16:06 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 118,
@@ -2928,7 +3162,9 @@
       "ratio": "1:8,11",
       "status": "HIT SL",
       "note": "HIT SL 06:00 WIB — candle 5m 06:00 (high 57,62, low 57,24) menyentuh SL 57,37; flip BERJALAN pada candle yang sama, enteredPrice tengah zona 57,47 (room 57,465). Terkonfirmasi Binance (TradingView m15 candle 06:00 berjalan low 57,36, live 57,32 — di bawah SL 57,37). Alasan: pullback turun serentak pasar pada candle 06:00 menembus OB demand 57,39–57,54 dan HL 03:30 57,43 sekaligus, tanpa rejection di zona. Pelajaran: zona sangat sempit (lebar 0,15) + SL hanya 0,10 di bawah tengah zona (Risk 0,16%) membuat Rasio 1 : 8,11 terlihat besar padahal SL mudah tersapu pullback normal — rasio tinggi dari risk yang terlalu tipis bukan kualitas setup.",
-      "created": "13 Des 2026, 04:49 WIB"
+      "created": "13 Des 2026, 04:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 119,
@@ -2952,7 +3188,9 @@
       "ratio": "1:3,52",
       "status": "HIT SL",
       "note": "HIT SL 06:10 WIB — candle 5m 06:10 (high 1.462,93, low 1.456,24) menyentuh SL 1.459,68; flip BERJALAN 06:00 WIB, enteredPrice tengah zona 1.463,15. Terkonfirmasi Binance (TradingView m15 candle 06:00 low 1.451,85, close 1.453,70 — jauh di bawah SL 1.459,68). Alasan: pembalikan bearish serentak pasar pada candle 06:00 — close 15m 06:00 1.453,51 (OKX) menembus HL 04:15 1.461,37 (BOS bearish) dan OB demand 1.461,37–1.464,93 sekaligus, tanpa rejection di zona; flip dan sentuhan SL hanya berselang 10 menit. Pelajaran: pola sama dengan #102 SOL Long di candle yang sama — Long yang baru flip tepat saat pasar berbalik serentak tidak diberi kesempatan; Risk tipis 0,24% (SL hanya 1,69 di bawah dasar zona) mudah tersapu displacement. Exit dini pun tidak akan mendahului SL di kasus ini (konfirmasi close BOS 06:00 baru tiba 06:15, SL tersentuh 06:10). Dicatat saja, metode tidak diubah tanpa perintah Bang Andri.",
-      "created": "13 Des 2026, 04:49 WIB"
+      "created": "13 Des 2026, 04:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 120,
@@ -2976,7 +3214,9 @@
       "ratio": "1:2,15",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 04:40 WIB — area TP tersentuh lebih dulu pada candle 5m 13 Des 04:40 WIB (high 48.086,6, low 47.935,5) sebelum zona entry teruji; bukan HIT TP, di luar winrate",
-      "created": "13 Des 2026, 04:31 WIB"
+      "created": "13 Des 2026, 04:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 121,
@@ -3000,7 +3240,9 @@
       "ratio": "1:1,96",
       "status": "HIT SL",
       "note": "HIT SL 07:05 WIB — candle 5m Binance low 59,011 menyentuh SL 59,02 (OKX low 59,023, selisih feed 0,012; Binance penentu sengketa TP/SL, room dikunci manual updatesignal statusLock HIT_SL + note). Alasan: BOS bearish candle 06:00 (close OKX 59,26 menembus HL 05:15 59,614) membalik struktur, harga tidak reclaim zona 59,36–59,58 dan terus turun menembus PDL baru 59,077/59,120 sampai SL tersapu di pergantian hari. Pelajaran: Long yang sudah kena BOS berlawanan m15 sebelum pergantian hari rawan tersapu SL di jam sepi Asia — exit dini yang nonaktif membuat sinyal menanggung penuh penurunan itu.",
-      "created": "13 Des 2026, 04:19 WIB"
+      "created": "13 Des 2026, 04:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 122,
@@ -3024,7 +3266,9 @@
       "ratio": "1:3,42",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 01:25 WIB — area TP tersentuh lebih dulu pada candle 5m 13 Des 01:25 WIB (high 449,06, low 448,41) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "13 Des 2026, 00:03 WIB"
+      "created": "13 Des 2026, 00:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 123,
@@ -3048,7 +3292,9 @@
       "ratio": "1:3,51",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 01:15 WIB — area TP tersentuh lebih dulu pada candle 5m 13 Des 01:15 WIB (high 47.819,5, low 47.667,6) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "13 Des 2026, 00:03 WIB"
+      "created": "13 Des 2026, 00:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 124,
@@ -3072,7 +3318,9 @@
       "ratio": "1:1,81",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 00:35 WIB — area TP tersentuh lebih dulu pada candle 5m 13 Des 00:35 WIB (high 59,406, low 59,251) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "12 Des 2026, 23:48 WIB"
+      "created": "12 Des 2026, 23:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 125,
@@ -3096,7 +3344,9 @@
       "ratio": "1:1,16",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 23:50 WIB — area TP tersentuh lebih dulu pada candle 5m 12 Des 23:50 WIB (high 1.467,58, low 1.464,18) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "12 Des 2026, 23:48 WIB"
+      "created": "12 Des 2026, 23:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 126,
@@ -3120,7 +3370,9 @@
       "ratio": "1:2,55",
       "status": "HIT SL",
       "note": "HIT SL 21:10 WIB — high 5m 58,27 menyentuh SL 58,15 (Binance candle 15m 21:00 high 58,27, close 58,20). Alasan: pembalikan bullish — close 15m 21:00 58,20 (Binance) / 58,19 (OKX) di atas atap zona 58,11 dan HH 19:30 58,15 (BOS bullish), searah arus naik malam (BTC/ETH/BNB di atas PDH, filter 3/6); TP 57,57–57,71 tidak pernah tersentuh (low terendah sejak lahir 57,74). Pelajaran: Short melawan momentum naik dengan SL hanya 0,04 di atas atap zona mudah tersapu; zona supply tidak menahan saat pasar kripto menguat serentak.",
-      "created": "12 Des 2026, 19:48 WIB"
+      "created": "12 Des 2026, 19:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 127,
@@ -3144,7 +3396,9 @@
       "ratio": "1:3,00",
       "status": "HIT SL",
       "note": "HIT SL 06:50 WIB — high 5m 1.450,34 (OKX) / 1.450,54 (Binance) menyentuh SL 1.450,10. Alasan: pembalikan bullish, close 15m 06:45 1.448,89 (Binance) menembus LH 05:45 1.447,97 (BOS bullish) dan jauh di atas atap zona 1.444,96, wick 06:50 lanjut sampai SL. Pelajaran: BOS berlawanan terkonfirmasi pada candle yang sama dengan sentuhan SL, jadi exit dini pun tidak akan mendahului SL di kasus ini; risiko terealisasi −0,53%. Pola sama dengan #90/#91 — dicatat saja, metode tidak diubah tanpa perintah Bang Andri.",
-      "created": "12 Des 2026, 03:18 WIB"
+      "created": "12 Des 2026, 03:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 128,
@@ -3168,7 +3422,9 @@
       "ratio": "1:4,21",
       "status": "HIT SL",
       "note": "HIT SL 07:05 WIB — high 5m 448,07 (OKX) menyentuh SL 446,04; terkonfirmasi Binance (candle 07:00 high 448,42, live 447,82 pukul 07:06:52 WIB). Alasan: pembalikan bullish pagi hari — close 15m 06:45 445,90 (Binance) sudah di atas atap zona 445,14 dan PDH baru 445,69, high 446,03 nyaris menyentuh SL (kurang 0,01), lalu spike 07:05 menembusnya. Pelajaran: pola sama dengan #91/#93 — Short menanggung pembalikan bullish penuh karena exit dini dinonaktifkan atas perintah Bang Andri (8 Des 2026); risiko terealisasi −0,47%. Dicatat saja, metode tidak diubah tanpa perintah Bang Andri.",
-      "created": "12 Des 2026, 03:00 WIB"
+      "created": "12 Des 2026, 03:00 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 129,
@@ -3192,7 +3448,9 @@
       "ratio": "1:3,97",
       "status": "HIT SL",
       "note": "HIT SL 06:30 WIB — high 5m 46.950 (OKX) / 46.964,5 (Binance) menyentuh SL 46.941,49. Alasan: pembalikan bullish, close 15m 06:00 46.862,9 (Binance; OKX 46.860,9) menembus LH 04:00 46.795,1 (BOS bullish), harga lanjut naik sampai SL. Pelajaran: BOS berlawanan terkonfirmasi 30 menit sebelum SL tersentuh; exit dini sedang dinonaktifkan atas perintah Bang Andri (8 Des 2026), jadi posisi menanggung risiko penuh −0,45%. Pola sama dengan #90 HYPE Short — dicatat saja, metode tidak diubah tanpa perintah Bang Andri.",
-      "created": "12 Des 2026, 02:49 WIB"
+      "created": "12 Des 2026, 02:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 130,
@@ -3216,7 +3474,9 @@
       "ratio": "1:3,00",
       "status": "HIT SL",
       "note": "HIT SL 04:15 WIB — high 5m 59,439 menyentuh SL 59,28. Alasan: pembalikan bullish, close 15m 04:15 59,284 menembus LH 01:30 59,242 (BOS bullish); terkonfirmasi Binance (high 15m 04:15 59,441, close 59,284). Pelajaran: BOS berlawanan terkonfirmasi tepat di harga SL, jadi exit dini pun tidak akan menyelamatkan sinyal ini; TP 57,52–57,66 tidak pernah tersentuh.",
-      "created": "12 Des 2026, 02:33 WIB"
+      "created": "12 Des 2026, 02:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 131,
@@ -3240,7 +3500,9 @@
       "ratio": "1:3,14",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:30 WIB — TP tersentuh duluan (candle 5m 21:30, high 7,036, low 6,993 masuk TP 6,96–7,00) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "11 Des 2026, 21:09 WIB"
+      "created": "11 Des 2026, 21:09 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 132,
@@ -3264,7 +3526,9 @@
       "ratio": "1:2,91",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:05 WIB — TP tersentuh duluan (candle 5m 21:05, high 1.440,34, low 1.435,63 masuk TP 1.428,19–1.435,92) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "11 Des 2026, 21:03 WIB"
+      "created": "11 Des 2026, 21:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 133,
@@ -3288,7 +3552,9 @@
       "ratio": "1:2,27",
       "status": "HIT TP",
       "note": "",
-      "created": "11 Des 2026, 19:53 WIB"
+      "created": "11 Des 2026, 19:53 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 134,
@@ -3312,7 +3578,9 @@
       "ratio": "1:6,92",
       "status": "HIT SL",
       "note": "HIT SL 07:00 WIB 14 Des — candle 5m 07:00 (high 3.748,8, low 3.739,3) menyentuh SL 3.747,64; flip BERJALAN 20:30 WIB 11 Des, enteredPrice tengah zona 3.735,25. Alasan: Short berumur hampir 3 hari (flip 11 Des) yang harganya berputar di dalam/di dekat zona supply tanpa pernah mendekati TP jauh di 3.644,9–3.654,0; dorongan bullish pagi 14 Des (BOS bullish 06:15, high 06:55 3.746,1) menembus PDH dan SL pada candle 07:00. Pelajaran: zona supply yang diuji berulang berhari-hari tanpa displacement bearish lanjutan makin lemah — kompresi di tepi atas zona dekat SL adalah peringatan, bukan tanda penolakan; TP yang sangat jauh (Rasio 1 : 6,92) tidak berarti bila harga tidak pernah bergerak ke arahnya.",
-      "created": "11 Des 2026, 19:48 WIB"
+      "created": "11 Des 2026, 19:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 135,
@@ -3336,7 +3604,9 @@
       "ratio": "1:2,01",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:35 WIB — TP tersentuh duluan (candle 5m 21:35, high 438,06, low 435,60 masuk TP 435,91–437,71) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "11 Des 2026, 19:33 WIB"
+      "created": "11 Des 2026, 19:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 136,
@@ -3360,7 +3630,9 @@
       "ratio": "1:2,62",
       "status": "HIT SL",
       "note": "HIT SL 21:30 WIB — harga menyentuh zona SL pada candle 5m 11 Des 21:30 WIB (high 56,92, low 56,55, SL 56,56 — sweep tipis hanya 0,01 di bawah SL, harga 21:43 sudah kembali 56,82). Alasan: Long lahir 17:19 / flip 17:35 dari BOS bullish 17:00, tapi harga tidak pernah lanjut ke TP 58,37–58,71 dan bertahan di bawah PDL 57,61; struktur berbalik BOS bearish 21:15 (close 56,82 menembus HL 19:45 57,06) seiring pasar kripto masuk DUMP (BTC/SOL/LINK/HYPE di bawah PDL, 4/6), lalu candle 21:30 menyapu SL. Pelajaran: pola sama dengan #82 HYPE Long malam ini — Long sore yang gagal merebut PDL rawan dibalik saat filter pasar berubah dump; BOS bearish 21:15 sudah mengonfirmasi pembalikan 15 menit sebelum SL tersentuh, tapi exit dini sedang dinonaktifkan (perintah 8 Des), jadi sinyal memang dibiarkan sampai SL; catat sebagai data counterfactual exit dini, bukan alasan mengubah metode tanpa perintah.",
-      "created": "11 Des 2026, 17:19 WIB"
+      "created": "11 Des 2026, 17:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 137,
@@ -3384,7 +3656,9 @@
       "ratio": "1:1,58",
       "status": "HIT TP",
       "note": "",
-      "created": "11 Des 2026, 17:18 WIB"
+      "created": "11 Des 2026, 17:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 138,
@@ -3408,7 +3682,9 @@
       "ratio": "1:2,69",
       "status": "HIT SL",
       "note": "HIT SL 21:00 WIB — harga menyentuh zona SL pada candle 5m 11 Des 21:00 WIB (high 58,659, low 58,384, SL 58,42). Alasan: Long lahir 17:03 dari BOS bullish 16:45, tapi harga gagal lanjut ke TP 60,01–60,34 (PDL 60,016 jadi resistance); struktur berbalik BOS bearish 20:45 (close 58,65 menembus LL 19:00 58,832) seiring pasar kripto masuk DUMP (BTC/SOL/LINK/HYPE di bawah PDL, 4/6), lalu displacement lanjut menyapu SL 58,42 pada candle 21:00. Pelajaran: Long yang TP-nya menempel PDL rawan gagal saat filter pasar berbalik dump — BOS bearish 20:45 sudah mengonfirmasi pembalikan 15 menit sebelum SL tersentuh, tapi exit dini sedang dinonaktifkan (perintah 8 Des), jadi sinyal memang dibiarkan sampai SL; catat sebagai data counterfactual exit dini, bukan alasan mengubah metode tanpa perintah.",
-      "created": "11 Des 2026, 17:03 WIB"
+      "created": "11 Des 2026, 17:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 139,
@@ -3432,7 +3708,9 @@
       "ratio": "1:4,30",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 19:48 WIB — BOS berlawanan candle 19:30 close 7,05 menembus HL 18:00 7,071 sebelum flip; tesis entry sudah batal. Bukan HIT TP/SL dan tidak dihitung dalam winrate.",
-      "created": "11 Des 2026, 17:03 WIB"
+      "created": "11 Des 2026, 17:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 140,
@@ -3456,7 +3734,9 @@
       "ratio": "1:3,11",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 22:20 WIB — TP tersentuh duluan (candle 5m 22:20, low 62,436 masuk TP 62,05–62,52) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "10 Des 2026, 22:19 WIB"
+      "created": "10 Des 2026, 22:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 141,
@@ -3480,7 +3760,9 @@
       "ratio": "1:3,92",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 20:30 WIB — TP tersentuh duluan (candle 5m 20:30, high 452,85 masuk TP 451,40–452,87) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "10 Des 2026, 18:17 WIB"
+      "created": "10 Des 2026, 18:17 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 142,
@@ -3504,7 +3786,9 @@
       "ratio": "1:1,40",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 18:10 WIB — TP tersentuh duluan (candle 5m 18:10, high 3.787 masuk TP 3.785,9–3.805,5) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "10 Des 2026, 18:06 WIB"
+      "created": "10 Des 2026, 18:06 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 143,
@@ -3528,7 +3812,9 @@
       "ratio": "1:1,71",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 15:05 WIB — TP tersentuh duluan (candle 5m 15:05, low 3.762,1 masuk TP 3.757,4–3.764,3) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "10 Des 2026, 15:02 WIB"
+      "created": "10 Des 2026, 15:02 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 144,
@@ -3552,7 +3838,9 @@
       "ratio": "1:1,08",
       "status": "HIT SL",
       "note": "HIT SL 22:00 WIB — candle 5m 22:00 (OKX H 7,329 / L 7,268) menyentuh SL 7,27 (low 7,268, 0,002 di bawah SL). Sinyal hidup BERJALAN ~17 jam 5 menit sejak flip 04:55 WIB (lahir MENUNGGU 04:50 WIB). TP 7,60–7,69 tidak pernah tersentuh selama BERJALAN (room mengunci HIT SL). ALASAN: tesis Long tidak pernah bergerak ke arah TP setelah flip — high tertinggi pasca-flip 7,459 hanya pada candle flip 04:50, setelah itu harga terjebak 7,33–7,46 dan sebagian besar waktu di bawah tengah zona 7,45; BOS bearish 21:15 (close 7,347 menembus swing low fraktal 20:30 7,359, −0,16%, fresh, terkonfirmasi Binance) adalah pembalikan struktur berlawanan arah sinyal yang sudah dicatat sebagai peringatan di cek 21:00; close 21:45 kembali di bawah 7,359 (7,324); aksi jual pasar-wide setelah 22:00 (BTC low 5m 47.300,9, SOL jatuh ke TP #72, XAU ke 3.752,7) menyapu SL 7,27 pada candle 5m 22:00 (low OKX 7,268, hanya 0,002 di bawah SL; Binance low 7,235 — kedua bursa mengonfirmasi sentuhan); TP 7,60–7,69 tidak pernah tersentuh selama BERJALAN. PELAJARAN: (1) BOS berlawanan 21:15 adalah peringatan yang tepat — 45 menit kemudian SL tersentuh; dengan exit dini dinonaktifkan (8 Des 2026) tidak ada tindakan yang bisa diambil saat itu, sinyal dibiarkan sampai TP/SL sesuai perintah — pelajaran ini untuk evaluasi metode, bukan kesalahan eksekusi; (2) Long yang tidak pernah bergerak ke arah TP setelah flip + harga bertahan di bawah tengah zona adalah tesis melemah, sama seperti #70; (3) SL sudah benar tempatnya (di bawah swing HL 03:15 7,277 + buffer 0,1%, aturan 11) — kekalahan datang dari pembalikan struktur + aksi jual pasar-wide, bukan penempatan SL; (4) sentuhan SL hanya 0,002 di bawah (sapuan wick satu candle, close 5m 22:00 kembali di atas SL 7,278) tapi kedua bursa mengonfirmasi sentuhan dan harga lanjut ke 7,232 pada candle 22:05 — HIT SL sah, bukan sengketa; (5) penurunan pasar-wide setelah 22:00 menutup dua sinyal sekaligus (#72 HIT TP, #76 HIT SL) — korelasi antar-pair saat aksi jual tajam.",
-      "created": "10 Des 2026, 04:50 WIB"
+      "created": "10 Des 2026, 04:50 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 145,
@@ -3576,7 +3864,9 @@
       "ratio": "1:5,09",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 06:40 WIB — TP tersentuh duluan (candle 5m 06:40, high 64,736 masuk TP 64,44–64,99) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "10 Des 2026, 04:18 WIB"
+      "created": "10 Des 2026, 04:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 146,
@@ -3600,7 +3890,9 @@
       "ratio": "1:12,75",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 04:09 WIB — BOS bullish candle 03:45 close 62,964 menembus LH 03:00 62,848 (displacement +0,18%, fresh) sebelum flip; tesis entry batal. Bukan HIT TP/SL dan tidak dihitung dalam winrate.",
-      "created": "10 Des 2026, 02:37 WIB"
+      "created": "10 Des 2026, 02:37 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 147,
@@ -3624,7 +3916,9 @@
       "ratio": "1:9,3",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 03:00 WIB — TP tersentuh duluan (candle 5m 02:35, low 7,231 masuk TP 7,14–7,24; terkonfirmasi Binance low 7,232) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "10 Des 2026, 02:37 WIB"
+      "created": "10 Des 2026, 02:37 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 148,
@@ -3648,7 +3942,9 @@
       "ratio": "1:4,82",
       "status": "HIT TP",
       "note": "",
-      "created": "10 Des 2026, 02:37 WIB"
+      "created": "10 Des 2026, 02:37 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 149,
@@ -3672,7 +3968,9 @@
       "ratio": "1:8,02",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 03:00 WIB — TP tersentuh duluan (candle 5m 02:35, low 447,12 masuk TP 447,05–447,86; terkonfirmasi Binance low 447,68) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry. Bukan HIT TP dan tidak dihitung dalam winrate.",
-      "created": "10 Des 2026, 02:37 WIB"
+      "created": "10 Des 2026, 02:37 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 150,
@@ -3696,7 +3994,9 @@
       "ratio": "1:2,78",
       "status": "HIT SL",
       "note": "HIT SL 04:15 WIB — candle 5m 04:15 (OKX H 1.514,17 / L 1.506,37) menyentuh SL 1.513,99 (high 1.514,17, 0,18 di atas SL). Sinyal hidup BERJALAN ~1 jam 20 menit sejak flip 02:55 WIB (lahir MENUNGGU 02:37 WIB). TP 1.438,5–1.448,81 tidak pernah tersentuh (low terendah sejak flip 1.471,67 OKX / 1.471,84 Binance, masih ~23 di atas tepi atas TP). TERKONFIRMASI Binance (candle 5m 04:15 O 1.506,70 / H 1.514,45 / L 1.506,50 / C 1.508,98 — high 0,46 di atas SL; OKX H 1.514,17, selisih feed 0,28; candle 5m 04:10 H 1.511,71 masih di bawah SL; close 5m 04:15 kembali di bawah SL — sapuan wick satu candle, bukan penembusan struktur dengan close; tidak ada sengketa 'Ikuti Binance'). ALASAN: tesis Short tidak pernah bergerak ke arah TP setelah flip — harga merangkak naik kembali ke dalam zona entry (close 15m 03:45 1.502,89 di dalam zona, di atas tengah 1.495,39) lalu menyapu SL; filter pasar berbalik menjadi RALLY 5/6 di atas PDH pada close 03:45 (BNB dan SOL kembali di atas PDH) — Short melawan reli pasar menyeluruh (ETH naik +2,9% dari low flip ke SL); BOS bullish 03:30 XAU dan BOS bullish 03:45 HYPE (yang membatalkan #74) menandai pembalikan pasar-wide; tidak ada BOS bullish ETH pada close 15m sebelum SL (close tertinggi 1.502,89 di bawah swing LH 01:00 1.512,48). High 5m sudah menempel SL sejak 03:05 (1.510,0, hanya 3,99 di bawah SL). PELAJARAN: (1) Short yang lahir saat filter NETRAL bisa mati oleh reli yang berkembang setelah penerbitan — filter hanya menilai saat lahir, sama seperti #11; (2) harga yang tidak pernah bergerak ke arah TP setelah flip + close 15m kembali ke dalam zona entry adalah peringatan tesis melemah; (3) SL sudah benar tempatnya (di atas swing LH 01:00 1.512,48 + buffer 0,1%, aturan 11) — kekalahan datang dari reli pasar-wide, bukan penempatan SL; (4) ini sweep wick satu candle (close kembali di bawah SL), bukan penembusan struktur dengan close — tapi aturan BERJALAN hanya berakhir di TP/SL dan exit dini dinonaktifkan 8 Des 2026, jadi tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode.",
-      "created": "10 Des 2026, 02:37 WIB"
+      "created": "10 Des 2026, 02:37 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 151,
@@ -3720,7 +4020,9 @@
       "ratio": "1:4,63",
       "status": "HIT TP",
       "note": "",
-      "created": "10 Des 2026, 02:37 WIB"
+      "created": "10 Des 2026, 02:37 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 152,
@@ -3744,7 +4046,9 @@
       "ratio": "1:2,53",
       "status": "HIT SL",
       "note": "HIT SL 21:30 WIB — candle 5m 21:30 (OKX H 3.797,9 / L 3.787,5) menyentuh SL 3.792,79 (high 3.797,9, 5,11 di atas SL). Sinyal hidup BERJALAN ~2 jam sejak flip 19:30 WIB (lahir MENUNGGU 19:20 WIB). TP 3.738,6–3.756,7 tidak pernah tersentuh (low terendah sejak flip 3.774,0, 17,3 di atas tepi atas TP). TERKONFIRMASI Binance (candle 5m 21:30 O 3.788,80 / H 3.799,05 / L 3.788,80 / C 3.795,58 — high 6,26 di atas SL; OKX H 3.797,9, selisih feed 1,15; candle tutup di atas SL di kedua feed, bukan wick sesaat; Binance lanjut ke 3.799,96 / 24h high 3.800,86 pada 21:50). ALASAN: tesis Short mati perlahan sebelum SL tersentuh — harga tidak pernah bergerak ke arah TP setelah flip (low terendah sejak flip 3.774,0 pada candle flip 19:30, hanya 6,0 di bawah entry dan 17,3 di atas tepi atas TP); close 15m menembus ke atas entryHigh 3.782,3 lima kali (candle 20:00, 20:30, 20:45, 21:00, 21:15 — OKX; Binance mengonfirmasi pola yang sama: 5 dari 6 close 20:15–21:30 di atas zona, hanya tutup 20:30 di bawah, 3.780,76) — pembeli menyerap setiap pullback, zona supply berubah jadi support. BOS bearish pembentuk tesis MARGINAL — displacement tepat 0,05% (close OKX 19:00 3.775,8 vs HL 17:30 3.777,7, −1,9), tepat di ambang minimum, dan terbentuk melawan BOS bullish XAU 15:45 di hari yang sama serta melawan filter pasar yang berubah jadi RALLY (5 dari 6 pair di atas PDH pada 21:30). Candle pembunuh 21:30 adalah candle bullish kuat yang bertepatan dengan pembukaan sesi AS (09:30 New York) dan BOS bullish 15m serentak di BTC/ETH/BNB/SOL/LINK pada candle yang sama (detektor 21:46) — dorongan risk-on pasar-wide, bukan pergerakan XAU sendiri. SL sudah benar tempatnya (di atas swing LH 17:45 3.789,0 + buffer 0,1%, aturan 11) — bukan kesalahan penempatan SL; close 15m 21:30 (Binance 3.788,79) bahkan masih 0,21 di bawah LH itu saat SL tersentuh, jadi belum ada BOS bullish XAU — baru close 15m berikutnya (tutup 21:45, Binance 3.790,05) menembus LH, setelah sinyal selesai. PELAJARAN: BOS marginal (tepat di ambang 0,05%) melawan tren intraday + melawan filter pasar = setup lemah — pola yang sama dengan #64/#67 (BOS melawan BOS berlawanan arah di hari yang sama); lima close 15m di atas zona entry adalah peringatan tesis sudah rusak jauh sebelum SL tersentuh. Per aturan, sinyal BERJALAN tetap dibiarkan sampai TP/SL (exit dini dinonaktifkan 8 Des 2026) — tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode.",
-      "created": "9 Des 2026, 19:20 WIB"
+      "created": "9 Des 2026, 19:20 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 153,
@@ -3768,7 +4072,9 @@
       "ratio": "1:2,11",
       "status": "HIT SL",
       "note": "HIT SL 17:20 WIB — candle 5m 17:20 (OKX H 454,95 / L 449,43) menyentuh SL 452,17 (high 454,95, 2,78 di atas SL). Sinyal hidup BERJALAN ~20 menit sejak flip 17:00 WIB (lahir MENUNGGU 16:49 WIB). TP 439,95–442,21 tidak pernah tersentuh (low terendah sejak flip 447,58, 5,37 di atas tepi atas TP). TERKONFIRMASI Binance (candle 5m 17:20 O 449,87 / H 455,45 / L 449,87 / C 452,26 — high 3,28 di atas SL; OKX 454,95, selisih feed 0,50; low terendah sejak flip di Binance 448,06, 5,85 di atas tepi atas TP — kesimpulan sama, tidak ada sengketa). ALASAN: BOS bearish 16:30 terbentuk melawan struktur bullish intraday yang sama — BNB sudah membentuk BOS bullish 14:00 (close 449,5 menembus HH 13:15 447,03), jadi displacement bearish 16:30 (−0,098%, tipis di atas ambang 0,05%) adalah break melawan tren hari itu; harga tidak pernah bergerak ke arah TP setelah flip (low terendah sejak flip 447,58 OKX / 448,06 Binance, hanya ~1 di bawah tengah zona) lalu berbalik keras menyapu SL; pembalikan ini pasar-wide — BTC/ETH/LINK serentak membentuk BOS bullish 17:15. SL sudah benar tempatnya (di atas swing LH 15:30 451,72 + buffer 0,1%, aturan 11) — bukan kesalahan penempatan SL. PELAJARAN: BOS yang terbentuk melawan BOS berlawanan arah di hari yang sama adalah setup yang lebih lemah — displacement tipis melawan tren intraday; bila pasar serentak berbalik, Short melawan arus tidak punya ruang. Per aturan, sinyal BERJALAN tetap dibiarkan sampai TP/SL (exit dini dinonaktifkan 8 Des 2026) — tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode.",
-      "created": "9 Des 2026, 16:49 WIB"
+      "created": "9 Des 2026, 16:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 154,
@@ -3792,7 +4098,9 @@
       "ratio": "1:1,47",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 16:10 WIB — TP tersentuh duluan (candle 5m 16:10, high 3.787,2) sebelum zona entry teruji — pergerakan sudah terjadi tanpa entry.",
-      "created": "9 Des 2026, 16:02 WIB"
+      "created": "9 Des 2026, 16:02 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 155,
@@ -3816,7 +4124,9 @@
       "ratio": "1:1,91",
       "status": "HIT TP",
       "note": "",
-      "created": "9 Des 2026, 13:49 WIB"
+      "created": "9 Des 2026, 13:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 156,
@@ -3840,7 +4150,9 @@
       "ratio": "1:2,96",
       "status": "HIT SL",
       "note": "HIT SL 13:45 WIB — candle 5m 13:45 (OKX H 7,152 / L 7,14) menyentuh SL 7,14 (low 7,14, tepat di SL). Sinyal hidup BERJALAN ~10 menit sejak flip 13:35 WIB (lahir MENUNGGU 13:19 WIB). TP 7,27–7,29 tidak pernah tersentuh (high maks. sejak flip 7,181 OKX / 7,180 Binance, 0,089 di bawah tepi bawah TP). ALASAN: flip terjadi saat harga sudah bergerak turun — candle 5m 13:35 (flip) low 7,167 sudah di bawah tengah zona 7,175; harga tidak pernah memantul dari OB 7,16–7,19 (close 5m 13:40 7,147 dan close 15m 13:30 7,147 keduanya di bawah zona); BOS bullish pembentuk tesis MARGINAL — OKX close 13:00 7,19 vs HH 7,186 hanya +0,004 (+0,06%), Binance baru mengonfirmasi di close 13:15 (7,192), satu candle lebih lambat. PELAJARAN: pola yang sama dengan #62/#63 — flip MENUNGGU → BERJALAN otomatis (sentuhan tengah zona di 5m) tanpa cek ulang struktur; BOS marginal + konfirmasi antar-bursa selisih satu candle = tesis lemah; flip saat harga sudah turun menjauhi zona (low candle flip di bawah tengah) adalah entry ke dalam kelemahan. Per aturan, sinyal BERJALAN tetap dibiarkan sampai TP/SL (exit dini dinonaktifkan 8 Des 2026) — tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode.",
-      "created": "9 Des 2026, 13:19 WIB"
+      "created": "9 Des 2026, 13:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 157,
@@ -3864,7 +4176,9 @@
       "ratio": "1:2,78",
       "status": "HIT SL",
       "note": "HIT SL 09:15 WIB — candle 5m 09:15 (OKX H 59,67 / L 59,55) menyentuh SL 59,6 (low 59,55, 0,05 di bawah SL). Sinyal hidup BERJALAN ~2 jam 25 menit sejak flip 06:50 WIB (lahir MENUNGGU 06:48 WIB). TP 60,66–61,11 tidak pernah tersentuh (high maks. sejak flip 60,18, 0,48 di bawah TP). ALASAN: struktur sudah berbalik bearish sebelum SL tersentuh — zona entry rusak sejak close 06:45 (59,67 < tepi bawah zona 59,76); harga menempel SL berjam-jam (low terendah sejak flip 59,62, margin 0,02) sebelum akhirnya menyapu SL pada candle 5m 09:15 (low 59,55); BOS bearish 09:00 (close 59,64 menembus low 08:45 59,79, −0,25%) lalu 09:15 menembus low 09:00. PELAJARAN: pola yang sama dengan #62 — flip MENUNGGU → BERJALAN otomatis (sentuhan tengah zona di 5m) tanpa cek ulang struktur; harga yang menempel SL berjam-jam dengan low makin rendah adalah tanda kelemahan, bukan penahanan kuat; pembalikan 09:00–09:15 bersifat pasar-wide (keenam pair kripto close 09:15 di bawah low 09:00) — sinyal Long melawan arus sesi. Per aturan, sinyal BERJALAN tetap dibiarkan sampai TP/SL (exit dini dinonaktifkan 8 Des 2026) — tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode.",
-      "created": "9 Des 2026, 06:48 WIB"
+      "created": "9 Des 2026, 06:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 158,
@@ -3888,7 +4202,9 @@
       "ratio": "1:3,62",
       "status": "HIT SL",
       "note": "HIT SL 08:05 WIB — candle 5m 08:05 (OKX H 7,278 / L 7,247) menyentuh SL 7,25 (low 7,247, 0,003 di bawah SL); TERKONFIRMASI Binance (candle 5m 08:05 O 7,279 / H 7,279 / L 7,247 / C 7,255 — low sama persis, tidak ada sengketa). Sinyal hidup BERJALAN ~3 jam 15 menit sejak flip 04:50 WIB (lahir MENUNGGU 01:19 WIB). TP 7,52–7,58 tidak pernah tersentuh (high maks. sejak flip 7,342, 0,178 di bawah TP). ALASAN: struktur sudah berbalik bearish sebelum flip — BOS bearish LINK 04:45 terbentuk 5 menit sebelum flip 04:50, lalu BOS bearish 06:45; zona entry sudah rusak (close di bawah tepi bawah 7,29); harga menempel SL berjam-jam (low 7,256 / 7,254 / 7,261) sebelum akhirnya menyapu SL. PELAJARAN: flip MENUNGGU → BERJALAN otomatis (sentuhan tengah zona di 5m) dan tidak mengecek ulang struktur — sinyal bisa flip tepat setelah struktur berbalik; harga yang menempel SL berjam-jam dengan low makin rendah adalah tanda kelemahan, bukan penahanan kuat. Per aturan, sinyal BERJALAN tetap dibiarkan sampai TP/SL (exit dini dinonaktifkan 8 Des 2026) — tidak ada tindakan yang bisa diambil saat itu; pelajaran ini untuk evaluasi metode. REKONSILIASI (cek 08:30): Risk baris ini dikoreksi 0,96% → 0,89%, Reward 3,20% → 3,21%, Rasio 1:3,33 → 1:3,62 — angka room benar ((7,315−7,25)/7,315 = 0,89%); Total Lose/Net tracker sudah mengikuti room (14,31% / 23,05%), tidak berubah.",
-      "created": "9 Des 2026, 01:19 WIB"
+      "created": "9 Des 2026, 01:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 159,
@@ -3912,7 +4228,9 @@
       "ratio": "1:2,06",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 23:57 WIB — candle 5m 23:50 (tutup 23:55; OKX H 58,099 / L 57,675) masuk area TP 57,36–57,83 (low 57,675 di bawah tepi atas TP 57,83) sebelum zona entry teruji — TP tersentuh duluan; tengah zona 59,585 tidak pernah tersentuh (high 5m maks. sejak lahir 59,574, margin 0,011); SL 60,55 tidak pernah tersentuh. Bukan HIT TP, tidak dihitung dalam winrate. Sinyal hidup ~3 jam 36 menit sebagai MENUNGGU sejak lahir 20:19 WIB.",
-      "created": "8 Des 2026, 20:19 WIB"
+      "created": "8 Des 2026, 20:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 160,
@@ -3936,7 +4254,9 @@
       "ratio": "1:2,27",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:42 WIB — candle 5m 21:40 (OKX H 1.440,65 / L 1.433,24) masuk area TP 1.423,24–1.436,48 (low 1.433,24 di bawah tepi atas TP 1.436,48) sebelum zona entry teruji — TP tersentuh duluan; tengah zona 1.452,99 tidak pernah tersentuh (high 5m maks. sejak lahir 1.451); SL 1.463,19 tidak pernah tersentuh. Bukan HIT TP, tidak dihitung dalam winrate. Sinyal hidup ~1 jam 23 menit sebagai MENUNGGU sejak lahir 20:19 WIB.",
-      "created": "8 Des 2026, 20:19 WIB"
+      "created": "8 Des 2026, 20:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 161,
@@ -3960,7 +4280,9 @@
       "ratio": "1:4,12",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:42 WIB — candle 5m 21:40 (OKX H 7,439 / L 7,394) masuk area TP 7,37–7,40 (low 7,394 di bawah tepi atas TP 7,40) sebelum zona entry teruji — TP tersentuh duluan; tengah zona 7,55 tidak pernah tersentuh (high 5m maks. sejak lahir 7,512); SL 7,59 tidak pernah tersentuh. Bukan HIT TP, tidak dihitung dalam winrate. Sinyal hidup ~1 jam 39 menit sebagai MENUNGGU sejak lahir 20:02 WIB.",
-      "created": "8 Des 2026, 20:02 WIB"
+      "created": "8 Des 2026, 20:02 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 162,
@@ -3984,7 +4306,9 @@
       "ratio": "1:2,19",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 03:40 WIB — candle 5m 03:35 (OKX H 3.782,6 / L 3.777,4) masuk area TP 3.782,2–3.792,0 (high 3.782,6 di atas tepi bawah TP 3.782,2) sebelum zona entry teruji — TP tersentuh duluan; tengah zona 3.759,2 tidak pernah tersentuh (low 5m min. sejak lahir 3.762,9); SL 3.746,45 tidak pernah tersentuh; candle 5m 03:40 juga masuk TP (H 3.782,7). Terkonfirmasi Binance: live 3.782,83 pada 03:37–03:38 WIB. Bukan HIT TP, tidak dihitung dalam winrate. Sinyal hidup ~1 jam 34 menit sebagai MENUNGGU sejak lahir 02:06 WIB.",
-      "created": "8 Des 2026, 02:06 WIB"
+      "created": "8 Des 2026, 02:06 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 163,
@@ -4008,7 +4332,9 @@
       "ratio": "1:2,09",
       "status": "HIT SL",
       "note": "HIT SL 08:00 WIB — candle 5m 08:00 (OKX H 7,378 / L 7,333) menyentuh SL 7,35; sinyal hidup BERJALAN ~8 jam 35 menit sejak flip 23:25 WIB 7 Des. Alasan: harga LINK terus turun sejak pergantian hari 07:00 WIB tanpa pullback — candle 15m 07:30 close 7,379 menembus low 07:15 7,402 (BOS bearish, displacement 0,31%); close 07:45 7,372 menempel swing low struktural 7,362 (hanya 0,010 di atasnya; displacement vs low 07:30 0,04% < 0,05%, bukan BOS valid); candle 5m 08:00 low 7,333 menembus SL 7,35 (terkonfirmasi Binance: low candle 15m 08:00 yang berjalan 7,333 pada 08:04–08:05, live 7,342–7,346 di bawah SL). TP 7,69–7,76 tidak pernah tersentuh (high maks. sejak flip 7,579 pada 01:20). Exit dini TIDAK terpicu — tidak ada candle 15m yang close di bawah swing low struktural 7,362 dengan displacement ≥ 0,05% sebelum SL tersentuh (aturan 13). Pelajaran: (1) SL hanya 0,012 di bawah swing low struktural 7,362 (0,16%) — praktis tidak ada ruang antara pemicu exit dini dan SL; begitu swing low tertembus, SL hampir pasti ikut tersentuh. (2) Sinyal sudah memberi peringatan sejak 07:30 (BOS bearish 0,31% + harga menempel SL sejak 07:45, low 5m 7,366, margin 0,016) — Long dari BOS bullish 22:30 malam sebelumnya tidak bertahan melewati pergantian hari karena tekanan jual searah sejak 07:00 tanpa pullback. (3) Tidak ada perubahan aturan: exit dini memang tidak bisa menyelamatkan sinyal ini karena displacement valid tidak pernah tercetak sebelum SL — ini batas yang diketahui dari aturan 13, bukan kegagalan eksekusi.",
-      "created": "7 Des 2026, 22:50 WIB"
+      "created": "7 Des 2026, 22:50 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 164,
@@ -4032,7 +4358,9 @@
       "ratio": "1:5,7",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 07:00 WIB — kadaluarsa: tidak terisi sampai pergantian hari trading; tengah zona 446,97 tidak tersentuh; bukan HIT SL, tidak dihitung dalam winrate",
-      "created": "7 Des 2026, 22:20 WIB"
+      "created": "7 Des 2026, 22:20 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 165,
@@ -4056,7 +4384,9 @@
       "ratio": "1:2,36",
       "status": "EXIT DINI",
       "note": "EXIT DINI 00:34 WIB — BOS bearish candle 00:15 close 3.752,4 menembus HL 23:00 3.757,3; exit 3.752,4; hasil terealisasi −0,73R (entry 3.763,35, SL 3.748,25)",
-      "created": "7 Des 2026, 22:04 WIB"
+      "created": "7 Des 2026, 22:04 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 166,
@@ -4080,7 +4410,9 @@
       "ratio": "1:1,57",
       "status": "HIT TP",
       "note": "",
-      "created": "7 Des 2026, 19:03 WIB"
+      "created": "7 Des 2026, 19:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 167,
@@ -4104,7 +4436,9 @@
       "ratio": "1:2,18",
       "status": "TIDAK VALID",
       "note": "DIBATALKAN ~17:52 WIB — diterbitkan MENUNGGU 17:49:21 WIB lalu ditarik kembali pada run yang sama: SOL sudah memakai 3 setup kalender 7 Des (#41, #46, #49), melanggar batas maks. 3 setup/pair/hari (aturan 3a — hitung baris tabel dengan Dibuat hari ini); tidak pernah flip ke BERJALAN, tidak dihitung dalam winrate.",
-      "created": "7 Des 2026, 17:49 WIB"
+      "created": "7 Des 2026, 17:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 168,
@@ -4128,7 +4462,9 @@
       "ratio": "1:2,39",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 21:32 WIB — candle 5m 21:30 (OKX H 46.443 / L 46.043,6) masuk area TP 45.830,8–46.122,8 (low 46.043,6 di bawah tepi atas TP 46.122,8) sebelum zona entry teruji — TP tersentuh duluan; tengah zona 47.964,35 tidak pernah tersentuh (high 5m maks. sejak lahir 47.830 pada 18:40); SL 48.795,95 tidak pernah tersentuh. Bukan HIT TP, tidak dihitung dalam winrate. Sinyal hidup ~3 jam 43 menit sebagai MENUNGGU sejak lahir 17:49 WIB.",
-      "created": "7 Des 2026, 17:49 WIB"
+      "created": "7 Des 2026, 17:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 169,
@@ -4152,7 +4488,9 @@
       "ratio": "1:3,54",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 17:35 WIB — candle 5m 17:30 (OKX H 61,502 / L 61,022) masuk area TP 60,77–61,20 (low 61,022 di bawah tepi atas TP 61,20) sebelum zona entry teruji — TP tersentuh duluan; tengah zona 62,54 tidak pernah tersentuh (high 5m maks. sejak lahir 61,887); SL 62,98 tidak pernah tersentuh. Bukan HIT TP, tidak dihitung dalam winrate. Sinyal hidup ~46 menit sebagai MENUNGGU sejak lahir 16:49 WIB.",
-      "created": "7 Des 2026, 16:49 WIB"
+      "created": "7 Des 2026, 16:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 170,
@@ -4176,7 +4514,9 @@
       "ratio": "1:2,24",
       "status": "HIT SL",
       "note": "HIT SL 15:35 WIB — candle 5m 15:35 (OKX H 7,72 / L 7,696) menyentuh SL 7,72 (high tepat di SL); sinyal hidup BERJALAN ~35 menit sejak flip 15:00 WIB. TP tidak pernah tersentuh (low terendah sejak flip 7,63). Alasan: rally LINK menembus zona ke atas — close 15m 15:30 (OKX 7,72 / Binance 7,717) menembus LH 13:30 7,71 (BOS bullish, terkonfirmasi Binance) dan atap zona 7,67; close 15m itu sendiri sudah di level SL 7,72, jadi SL tersapu bersamaan dengan BOS — exit dini tidak berlaku karena room mengunci HIT SL lebih dulu (aturan 13: TP/SL yang terkunci berlaku). SL 7,72 hanya 0,05 di atas atap zona, jadi penembusan zona langsung menyapu SL. Verifikasi Binance (cek 16:00): candle 5m 15:35 H 7,740 — SL tersentuh dengan margin, bukan sekadar sentuhan tipis; harga terus naik sesudahnya (H 15:40 7,744; close 15:45 7,727) — tidak ada sengketa; status HIT SL berdiri. Pelajaran: pola yang sama dengan #49 SOL di sore yang sama — Short lahir 14:49 saat LINK sudah rally (BOS bullish 12:00 sudah menembus HH 10:00 7,685 sebelum flip 15:00; harga 14:49 hanya pullback ke zona, bukan pembalikan), dan filter pasar berbalik jadi RALLY (4/6 di atas PDH) dalam satu jam setelah lahir. Short yang lahir tepat sebelum pasar berbalik rally rentan tersapu SL sebelum exit dini sempat bekerja.",
-      "created": "7 Des 2026, 14:49 WIB"
+      "created": "7 Des 2026, 14:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 171,
@@ -4200,7 +4540,9 @@
       "ratio": "1:5,10",
       "status": "HIT SL",
       "note": "HIT SL 15:10 WIB — candle 5m 15:10 (OKX H 62,23 / L 62,00) menyentuh SL 62,23 (high tepat di SL); sinyal hidup BERJALAN ~5 menit sejak flip 15:05 WIB. TP tidak pernah tersentuh. Alasan: rally SOL menembus zona ke atas — close 15m 15:00 (Binance 62,27) menembus LH 13:45 62,17 (BOS bullish, terkonfirmasi Binance) dan atap zona 62,17; SL 62,23 hanya 0,06 di atas atap zona, jadi zona yang ditembus langsung menyapu SL. BOS bullish itu sudah terkonfirmasi di close 15:00 — SEBELUM flip 15:05 — sehingga exit dini tidak berlaku (aturan 13 hanya untuk BOS setelah lahir); SL sudah hit 15:10 oleh wick 5m. Pelajaran: di Binance harga sudah di atas SL (close 15:00 62,27) sebelum flip OKX — feed Binance mendahului OKX ~10 menit pada gerakan cepat; Short lahir saat rally sudah berjalan di Binance. Verifikasi Binance (cek 15:30): level SL benar-benar tersentuh (close 15:00 62,27 di atas SL, close 15:15 62,23 tepat di SL) — tidak ada sengketa; status HIT SL berdiri.",
-      "created": "7 Des 2026, 14:49 WIB"
+      "created": "7 Des 2026, 14:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 172,
@@ -4224,7 +4566,9 @@
       "ratio": "1:10,18",
       "status": "HIT TP",
       "note": "",
-      "created": "7 Des 2026, 13:33 WIB"
+      "created": "7 Des 2026, 13:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 173,
@@ -4248,7 +4592,9 @@
       "ratio": "1:3,55",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 07:00 WIB — kadaluarsa: tidak terisi sampai pergantian hari trading; tengah zona 62,96 tidak tersentuh (high 5m maks. 62,846 OKX); TP 61,13–61,67 dan SL 63,4 tidak tersentuh",
-      "created": "7 Des 2026, 06:03 WIB"
+      "created": "7 Des 2026, 06:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 174,
@@ -4272,7 +4618,9 @@
       "ratio": "1:2,97",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 07:00 WIB — kadaluarsa: tidak terisi sampai pergantian hari trading; tengah zona 61,53 tidak tersentuh (high 5m maks. 61,34 OKX); TP 58,32–58,73 dan SL 62,55 tidak tersentuh",
-      "created": "7 Des 2026, 06:03 WIB"
+      "created": "7 Des 2026, 06:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 175,
@@ -4296,7 +4644,9 @@
       "ratio": "1:2,08",
       "status": "HIT SL",
       "note": "HIT SL 09:00 WIB — candle 5m 09:00 (OKX H 465,5 / L 459,6) menyentuh SL 465,46 (high hanya 0,04 di atas SL — sentuhan marginal); sinyal hidup BERJALAN ~2 jam 55 menit sejak flip 06:05 WIB. TP tidak pernah tersentuh. Alasan: candle 5m 09:00 yang sama menyapu SL — Binance H 465,92 (0,46 di atas SL), TERKONFIRMASI kedua bursa, tidak ada sengketa; zona belum rusak sebelumnya (close 15m tertinggi 460,14, 0,46 di bawah atap 460,6) — SL tersentuh langsung dari dalam zona. Pelajaran: sentuhan marginal 0,04 di OKX menunjukkan buffer 0,1% hampir habis; kedua SL (#44 + #45) tersentuh di candle 5m 09:00 yang sama — reli korelasi pagi, dua Short dari struktur yang sama kena SL bersamaan (risiko korelasi antar-pair).",
-      "created": "7 Des 2026, 06:03 WIB"
+      "created": "7 Des 2026, 06:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 176,
@@ -4320,7 +4670,9 @@
       "ratio": "1:3,47",
       "status": "HIT SL",
       "note": "HIT SL 09:00 WIB — candle 5m 09:00 (OKX H 1.466,66 / L 1.445,01) menyentuh SL 1.463,46 (high 3,20 di atas SL); sinyal hidup BERJALAN ~2 jam 55 menit sejak flip 06:05 WIB. TP tidak pernah tersentuh. Alasan: reli pagi 09:00 menembus SL — close 15m 09:00 1.444,96 sudah menembus atap zona 1.440,81 (zona rusak, peringatan aturan 9), lalu candle 5m 09:00 menyapu SL; terkonfirmasi kedua bursa (Binance H 1.466,00). Pelajaran: SL hanya 18,5 di atas atap zona, jadi begitu zona rusak SL dekat; tidak ada close 15m BOS bullish sebelum SL (tertinggi sejak flip 1.444,96 < swing high 1.462,0) — SL tersentuh wick 5m sebelum close 15m mengonfirmasi pembalikan, jadi exit dini aturan 13 tidak sempat bekerja (batas yang diketahui dari regresi 2 Des); SL di tempat yang benar (swing high + buffer 0,1%), ini risiko normal.",
-      "created": "7 Des 2026, 06:03 WIB"
+      "created": "7 Des 2026, 06:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 177,
@@ -4344,7 +4696,9 @@
       "ratio": "1:1,39",
       "status": "HIT TP",
       "note": "HIT TP 06:00 WIB — candle 5m 06:00 OKX (O 3.801,7 / H 3.802,5 / L 3.790,9 / C 3.794,4) masuk zona TP 3.791,0–3.794,1 (low 3.790,9 menembus tepi atas TP 3.794,1); candle 05:55 low 3.795,7 belum masuk TP; terkonfirmasi Binance (cek 06:00: candle 5m 06:00 low 3.790,00, close 3.792,48 di dalam TP). Sinyal hidup BERJALAN ~42 menit sejak flip 05:20 WIB. SL 3.814,41 tidak pernah tersentuh (high tertinggi OKX sejak flip 3.808,3 pada candle 05:40; high maks Binance 3.813,50, 0,91 di bawah SL).",
-      "created": "7 Des 2026, 04:03 WIB"
+      "created": "7 Des 2026, 04:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 178,
@@ -4368,7 +4722,9 @@
       "ratio": "1:5,33",
       "status": "HIT SL",
       "note": "HIT SL 05:35 WIB — candle 5m 05:35 (OKX H 7,503 / L 7,464) menyentuh SL 7,49 (low 0,026 di bawah SL); terkonfirmasi Binance spot (candle 5m 05:35 O 7,507 / H 7,508 / L 7,436 / C 7,468 — close pun di bawah SL; candle 05:30 L 7,499 masih di atas SL, jadi sentuhan pertama di 05:35, tanpa sengketa). Sinyal hidup BERJALAN 35 menit sejak flip 05:00 WIB. TP tidak pernah tersentuh (high 5m tertinggi sejak flip 7,551 pada candle 05:00). Pelajaran: BOS bearish 15m sudah terbentuk SEBELUM SL — close candle 05:00 (tutup 05:15) OKX 7,54 menembus HL 04:00 7,553 (displacement −0,172% ≥ 0,05%, fresh — close 04:45 7,555 masih di atas HL; close 05:15 7,531 mengonfirmasi); Binance spot close 7,550 juga di bawah HL tapi displacement hanya −0,04% (< 0,05%). Exit dini TIDAK terpicu karena sync 05:17/05:22 menilai waktu event = bos_t (awal candle 05:00) yang SAMA dengan enteredAt 05:00 — padahal close pembentuk BOS terjadi 05:15, setelah flip. Bila event dinilai dari waktu close (bos_t + 15 menit), exit dini terpicu di 7,54 (+0,67R) dan SL −1,00R terhindarkan. Ambiguitas pencocokan waktu event vs enteredAt ini perlu keputusan Bang Andri (matching exit dini memakai waktu close candle, bukan awal candle) — TIDAK diterapkan sepihak. Status HIT SL tetap berlaku (aturan 13: room mengunci HIT SL lebih dulu; sinyal tidak dibuka kembali).",
-      "created": "7 Des 2026, 03:06 WIB"
+      "created": "7 Des 2026, 03:06 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 179,
@@ -4392,7 +4748,9 @@
       "ratio": "1:3,80",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 03:35 WIB — TP tersentuh duluan (candle 5m 03:35, high 62,49 masuk zona TP 62,40–62,95) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate.",
-      "created": "7 Des 2026, 03:06 WIB"
+      "created": "7 Des 2026, 03:06 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 180,
@@ -4416,7 +4774,9 @@
       "ratio": "1:2,58",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 14:05 WIB — TP tersentuh duluan: candle 5m 14:05 (high 43.597,9 / low 43.411) masuk area TP 42.917,3–43.451,5 sebelum zona entry teruji (tengah 43.870,55 tidak tersentuh); bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "6 Des 2026, 14:04 WIB"
+      "created": "6 Des 2026, 14:04 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 181,
@@ -4440,7 +4800,9 @@
       "ratio": "1:3,41",
       "status": "HIT SL",
       "note": "HIT SL 15:00 WIB — candle 5m 15:00 high Binance 442,57 menembus SL 442,36 (+0,21); OKX high 442,10 tidak menyentuh — sengketa diputus Binance (keputusan 29 Nov). Harga lahir dari BOS bearish 12:00 lalu flip 14:45, tapi candle 14:45 yang sama mencetak BOS bullish versi detektor (close OKX 439,45 menembus LH fraktal 439,0 @ 13:15; manual: LH struktural 441,92 tidak tertembus) — momentum naik sejak entry; candle 15:00 menembus SL dan close 15m 438,98 kembali di bawah atap zona, jadi penembusan hanya wick, bukan BOS bullish (close 15:00/15:15 di bawah LH 441,92). TP tidak pernah tersentuh (low terendah sejak flip 437,65 OKX / 438,06 Binance, masih ~7 di atas tepi atas TP 430,69). Pelajaran: (1) Short lahir bersamaan dengan BOS bullish 14:45 versi detektor — entry melawan momentum intraday yang sedang naik; (2) SL di atas swing LH 441,92 + buffer 0,1% sudah benar tempatnya, tapi selisih high antar-bursa 0,47 pada candle yang sama (Binance 442,57 vs OKX 442,10) membuat SL yang jatuh di antara keduanya diputus Binance — margin 0,21, sengketa tertipis sejauh ini; (3) tidak ada BOS bullish berlawanan pada close 15m, jadi aturan EXIT DINI tidak menyelamatkan — SL tersentuh wick 5m sebelum close 15m mana pun mengonfirmasi pembalikan.",
-      "created": "6 Des 2026, 12:26 WIB"
+      "created": "6 Des 2026, 12:26 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 182,
@@ -4464,7 +4826,9 @@
       "ratio": "1:1,49",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 07:00 WIB 6 Des — kadaluarsa: tidak terisi sampai pergantian hari trading; tengah zona 55,355 tidak tersentuh (low 5m min. 55,43 OKX / 55,44 Binance); high 5m maks. 57,60 OKX / 57,63 Binance vs TP 57,64 (0,01–0,04 di bawah TP); SL 53,67 tidak pernah tersentuh",
-      "created": "6 Des 2026, 00:35 WIB"
+      "created": "6 Des 2026, 00:35 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 183,
@@ -4488,7 +4852,9 @@
       "ratio": "1:2,36",
       "status": "EXIT DINI",
       "note": "EXIT DINI 12:20 WIB — BOS bearish candle 12:00 close 437,61 menembus HL 10:45 438,24; exit 437,61; hasil terealisasi +1,60R (entry 419,94, SL 408,89)",
-      "created": "6 Des 2026, 00:35 WIB"
+      "created": "6 Des 2026, 00:35 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 184,
@@ -4512,7 +4878,9 @@
       "ratio": "1:2,97",
       "status": "HIT TP",
       "note": "",
-      "created": "6 Des 2026, 00:35 WIB"
+      "created": "6 Des 2026, 00:35 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 185,
@@ -4536,7 +4904,9 @@
       "ratio": "1:1,75",
       "status": "EXIT DINI",
       "note": "EXIT DINI 06:07 WIB — BOS bearish candle 05:45 close 42.872,7 menembus HL 03:45 43.042,7; exit 42.872,7; hasil terealisasi −0,22R (entry 43.129,65, SL 41.938,02)",
-      "created": "6 Des 2026, 00:35 WIB"
+      "created": "6 Des 2026, 00:35 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 186,
@@ -4560,7 +4930,9 @@
       "ratio": "1:1,15",
       "status": "TIDAK VALID",
       "note": "Dibatalkan cek 23:00 — TP sudah tersentuh di Binance oleh candle displacement 22:45 (low 41.866,8 ≤ 41.915,8); zona tidak valid aturan 3(d), Binance yang menentukan",
-      "created": "5 Des 2026, 23:04 WIB"
+      "created": "5 Des 2026, 23:04 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 187,
@@ -4584,7 +4956,9 @@
       "ratio": "1:4,01",
       "status": "TIDAK VALID",
       "note": "DIBATALKAN 22:49 WIB — diterbitkan MENUNGGU 22:41:54 WIB lalu ditarik kembali pada run yang sama: tesis BOS bullish 21:00/21:15 dikoreksi (verifikasi 22:20 WIB) — high 19:30 426,44 bukan swing high struktural, tidak ada BOS/CHOCH bullish yang valid, jadi OB bukan zona entry valid; tidak pernah flip ke BERJALAN, tidak dihitung dalam winrate",
-      "created": "5 Des 2026, 22:41 WIB"
+      "created": "5 Des 2026, 22:41 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 188,
@@ -4608,7 +4982,9 @@
       "ratio": "1:4,88",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 16:20 WIB — TP tersentuh duluan pada candle 5m 16:20 (low 56,52 masuk area TP 54,64–56,62) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "5 Des 2026, 16:19 WIB"
+      "created": "5 Des 2026, 16:19 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 189,
@@ -4632,7 +5008,9 @@
       "ratio": "1:1,52",
       "status": "HIT TP",
       "note": "",
-      "created": "4 Des 2026, 21:54 WIB"
+      "created": "4 Des 2026, 21:54 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 190,
@@ -4656,7 +5034,9 @@
       "ratio": "1:2,48",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 00:05 WIB — TP tersentuh duluan pada candle 5m 00:05 (low 1.545,04 masuk area TP 1.533,5–1.546,36) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "4 Des 2026, 21:54 WIB"
+      "created": "4 Des 2026, 21:54 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 191,
@@ -4680,7 +5060,9 @@
       "ratio": "1:2,38",
       "status": "HIT TP",
       "note": "",
-      "created": "4 Des 2026, 21:53 WIB"
+      "created": "4 Des 2026, 21:53 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 192,
@@ -4704,7 +5086,9 @@
       "ratio": "1:1,82",
       "status": "TIDAK VALID",
       "note": "TIDAK VALID 22:50 WIB — TP tersentuh duluan pada candle 5m 22:50 (high 3.748,5 masuk area TP 3.747,6–3.761,5) sebelum zona entry teruji; bukan HIT TP, tidak dihitung dalam winrate",
-      "created": "4 Des 2026, 21:15 WIB"
+      "created": "4 Des 2026, 21:15 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 193,
@@ -4728,7 +5112,9 @@
       "ratio": "1:7,87",
       "status": "EXIT DINI",
       "note": "EXIT DINI 21:51 WIB — BOS bearish candle 21:30 close 502,97 menembus HL 20:00 505,24; exit 502,97; hasil terealisasi +1,00R (entry 499,88, SL 496,8)",
-      "created": "4 Des 2026, 19:35 WIB"
+      "created": "4 Des 2026, 19:35 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 194,
@@ -4752,7 +5138,9 @@
       "ratio": "1:6,57",
       "status": "EXIT DINI",
       "note": "EXIT DINI 20:27 WIB — BOS bearish candle 20:00 close 3.640,2 menembus HL 19:15 3.651,5; exit 3.640,2; hasil terealisasi −0,89R (entry 3.653,8, SL 3.638,46)",
-      "created": "4 Des 2026, 18:35 WIB"
+      "created": "4 Des 2026, 18:35 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 195,
@@ -4776,7 +5164,9 @@
       "ratio": "1:8,94",
       "status": "EXIT DINI",
       "note": "EXIT DINI 19:05 WIB — BOS bearish candle 18:45 close 66,61 menembus HL 18:00 66,72; exit 66,61; hasil terealisasi −0,24R (entry 66,685, SL 66,37)",
-      "created": "4 Des 2026, 17:32 WIB"
+      "created": "4 Des 2026, 17:32 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 196,
@@ -4800,7 +5190,9 @@
       "ratio": "1:4,90",
       "status": "EXIT DINI",
       "note": "EXIT DINI 21:51 WIB — BOS bearish candle 21:30 close 1.565,15 menembus HL 20:15 1.571,54; exit 1.565,15; hasil terealisasi +1,27R (entry 1.546,57, SL 1.531,97)",
-      "created": "4 Des 2026, 17:32 WIB"
+      "created": "4 Des 2026, 17:32 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 197,
@@ -4824,7 +5216,9 @@
       "ratio": "1:4,95",
       "status": "EXIT DINI",
       "note": "EXIT DINI 21:51 WIB — BOS bearish candle 21:30 close 51.299,9 menembus HL 20:15 51.717,2; exit 51.299,9; hasil terealisasi +1,30R (entry 50.576,3, SL 50.017,93)",
-      "created": "4 Des 2026, 17:32 WIB"
+      "created": "4 Des 2026, 17:32 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 198,
@@ -4848,7 +5242,9 @@
       "ratio": "1:1,56",
       "status": "EXIT DINI",
       "note": "EXIT DINI 13:52 WIB — BOS bullish candle 13:30 close 3.688,1 menembus LH 10:45 3.680,7; exit 3.688,1; hasil terealisasi −1,26R (entry 3.670,25, SL 3.684,38)",
-      "created": "3 Des 2026, 12:03 WIB"
+      "created": "3 Des 2026, 12:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 199,
@@ -4872,7 +5268,9 @@
       "ratio": "1:2,81",
       "status": "HIT TP",
       "note": "",
-      "created": "3 Des 2026, 06:31 WIB"
+      "created": "3 Des 2026, 06:31 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 200,
@@ -4896,7 +5294,9 @@
       "ratio": "1:3,65",
       "status": "HIT TP",
       "note": "",
-      "created": "3 Des 2026, 04:03 WIB"
+      "created": "3 Des 2026, 04:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 201,
@@ -4920,7 +5320,9 @@
       "ratio": "1:3,73",
       "status": "HIT TP",
       "note": "",
-      "created": "3 Des 2026, 04:03 WIB"
+      "created": "3 Des 2026, 04:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 202,
@@ -4944,7 +5346,9 @@
       "ratio": "1:2,22",
       "status": "HIT TP",
       "note": "",
-      "created": "3 Des 2026, 01:03 WIB"
+      "created": "3 Des 2026, 01:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 203,
@@ -4968,7 +5372,9 @@
       "ratio": "1:6,44",
       "status": "EXIT DINI",
       "note": "EXIT DINI 01:02 WIB — BOS bullish candle 00:45 close 3.661,2 menembus LH 23:00 3.657,8 (displacement 0,09% ≥ 0,05%, fresh — close OKX 00:30 di bawah LH); exit 3.661,2; hasil terealisasi +0,10R (entry 3.662,4, SL 3.674,97). SL tidak pernah tersentuh (high tertinggi sejak lahir 3.659,00 di 23:00, 16,55 di bawah SL pada 00:30) dan TP tidak pernah tersentuh. Verifikasi Binance (browser, dibaca 01:05–01:08 WIB): TERKONFIRMASI — BOS bullish 00:45 close Binance 3.661,34 menembus high 23:00 Binance 3.659,00 (+2,34 = 0,064% ≥ 0,05%, fresh — close 00:30 3.658,35 masih di bawah 3.659,00); high 00:45 3.662,88 masih 12,09 di bawah SL, jadi exit dini dieksekusi SEBELUM SL tersentuh. Catatan: close 00:45 masih di bawah atap zona 3.671,3 / LH 21:45 3.671,57 — exit dipicu BOS atas swing high terakhir (LH 23:00), bukan atas LH 21:45, sesuai aturan 13.",
-      "created": "2 Des 2026, 22:30 WIB"
+      "created": "2 Des 2026, 22:30 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 204,
@@ -4992,7 +5398,9 @@
       "ratio": "1:2,53",
       "status": "HIT SL",
       "note": "HIT SL 21:00 WIB — candle 5m 21:00 (OKX O 563,76 / H 563,9 / L 561,84 / C 562,28; Binance 15m 21:00 O 564,31 / H 564,52 / L 559,50 / C 560,86) menembus SL 561,84 — low OKX tepat di trigger, low Binance 2,34 di bawah trigger; tidak ada sengketa 'Ikuti Binance'. Harga sempat naik ke 565,79 (19:20, tepi atas zona) tapi tak pernah mendekati TP 569,92–574,2 (masih 4,13 di bawah tepi bawah TP). Close 15m 21:00 (OKX 560,23 / Binance 560,86) menembus swing LL 17:45 562,4 = BOS bearish, displacement 1,54–2,45 (0,27–0,44% ≥ 0,05%) dan fresh — TAPI room sudah mengunci HIT SL lebih dulu (evaluasi 5m, sync 21:07) sebelum close 15m 21:15 mengonfirmasi BOS, jadi per aturan 13 HIT SL yang berlaku, bukan EXIT DINI; candle 5m 21:05 (L 561,12 / C 561,69) dan 21:10 (L 559,05 / C 560,23) close tetap di bawah SL. Pelajaran: (1) BOS berlawanan terbentuk pada candle 15m yang SAMA dengan sapuan SL — early exit (aturan 13) hanya menyelamatkan bila close BOS terjadi SEBELUM SL tersentuh, sama seperti #13; (2) ini BUKAN sweep wick seperti #15 — close 15m di bawah SL dan di bawah swing LL, lalu close 5m berikutnya tetap di bawah SL: penembusan struktur sungguhan; (3) SL sudah benar tempatnya (di bawah swing LL 562,4 + buffer 0,1%) — kekalahan datang dari displacement candle 21:00 yang menghantam kelima pair serentak (BTC −0,82%, ETH −1,09%, BNB −0,61%, SOL −0,70%, XAU −0,31% pada candle 15m yang sama), bukan penempatan SL; live 564,39 pada 21:04 (2,55 di atas SL) tersapu dalam satu candle 15m (rentang Binance 5,02); (4) peringatan dini sudah ada — close OKX 15m 20:00 (563,18) dan 20:30 (563,61) di bawah dasar zona 563,68, meski close Binance bertahan di dalam zona (563,74 / 564,06) — selisih antar-bursa; zona yang sudah diterobos close di satu bursa adalah tanda tesis Long melemah, meski aturan 9 membuat sinyal tetap BERJALAN sampai SL/TP.",
-      "created": "2 Des 2026, 19:18 WIB"
+      "created": "2 Des 2026, 19:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 205,
@@ -5016,7 +5424,9 @@
       "ratio": "1:6,56",
       "status": "HIT SL",
       "note": "HIT SL 20:05 WIB — candle 5m 20:05 (OKX H 72,19 / L 72,05) menembus SL 72,11; terkonfirmasi Binance via TradingView (login siralex886, dibaca 20:11 WIB) — low 15m 20:00 Binance 72,05, sama persis dengan OKX, tidak ada sengketa 'Ikuti Binance'. Harga sempat naik ke 72,75 (19:15) tapi tak pernah mendekati TP 73,24–73,73 (masih 0,49 di bawah tepi bawah TP). Close 15m 20:00 72,17 (dari candle 5m room) di bawah swing HL 17:30 72,18 tapi displacement hanya 0,01 (0,014% < 0,05%) — bukan BOS berlawanan; room sudah mengunci HIT SL lebih dulu (evaluasi 5m), jadi HIT SL yang berlaku, bukan EXIT DINI; harga close kembali di atas SL (live 72,30 pada 20:17 WIB). Pelajaran: (1) ini sweep wick, bukan pembalikan struktur — sama seperti triple HIT SL 30 Nov 19:05 dan ETH #11: SL tersapu candle 5m 20:05 (L 72,05) dan 20:10 (L 72,07) lalu harga memantul; (2) peringatan dini sudah ada di cek 19:30 — low 18:30 72,16 hanya +0,05 di atas SL, sinyal hidup menempel di SL sejak lahir dan tidak pernah menjauh, SL rapat ke swing + harga tak menjauh = rentan tersapu wick; (3) Rasio 1:6,56 di kertas tidak tercapai — harga naik ke 72,75 lalu berbalik sebelum TP 73,24, TP 1,65% terlalu jauh tanpa follow-through bullish; (4) SL sudah benar tempatnya (di bawah swing HL 72,18 + buffer 0,1%) — kekalahan datang dari sweep wick, bukan penempatan SL.",
-      "created": "2 Des 2026, 19:03 WIB"
+      "created": "2 Des 2026, 19:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 206,
@@ -5040,7 +5450,9 @@
       "ratio": "1:1,57",
       "status": "HIT TP",
       "note": "",
-      "created": "2 Des 2026, 14:48 WIB"
+      "created": "2 Des 2026, 14:48 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 207,
@@ -5064,7 +5476,9 @@
       "ratio": "1:1,64",
       "status": "HIT SL",
       "note": "HIT SL 15:00 WIB — candle 5m 15:00 (OKX H 60.728,6; Binance H 60.732,7, selisih 4,1 — tidak ada sengketa 'Ikuti Binance') menembus SL 60.450,69; close 15m 15:00 60.340,0 menembus LH 12:30 60.242,7 = BOS bullish, struktur berbalik melawan Short. Sejak lahir 06:03 WIB harga sempat turun ke 59.475,1 (10:30) tapi tak pernah mendekati TP 59.233,3–59.412,9 (low terendah masih 62,2 di atas tepi atas TP). Pelajaran: (1) zona FVG sudah rusak sejak close 15m 11:30 (60.213,1 di atas atap 60.198,0) — peringatan dini tesis Short melemah, meski aturan 9 membuat sinyal tetap BERJALAN sampai SL/TP; (2) SL sudah benar tempatnya (di atas swing LH 04:45 60.390,3 + buffer 0,1%) — kekalahan datang dari reli pasar menyeluruh pada candle 15:00 (ETH/BNB/SOL/XAU semua melonjak pada candle yang sama), bukan penempatan SL; (3) BOS bullish 15:00 adalah konfirmasi struktur berbalik, sama seperti pola peringatan 18:50 sebelum triple HIT SL 30 Nov — BOS berlawanan adalah sinyal struktur berubah, bukan noise; (4) SL yang saat 14:57 masih 294,79 di atas harga tersapu dalam satu candle 15m (rentang low–high ~581) — displacement satu candle bisa menyapu SL yang jauh di atas harga.",
-      "created": "2 Des 2026, 06:03 WIB"
+      "created": "2 Des 2026, 06:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 208,
@@ -5088,7 +5502,9 @@
       "ratio": "1:3,09",
       "status": "HIT SL",
       "note": "HIT SL 07:35 WIB — candle 5m 07:35 (Binance O 3.601,91 / H 3.602,04 / L 3.590,10 / C 3.597,32; OKX L 3.590,2, selisih 0,1 — tidak ada sengketa 'Ikuti Binance') menembus SL 3.598,7; low 8,6 di bawah trigger dan close 5m di bawah SL berlanjut 5 candle berturut-turut (07:35–07:55), lalu close 15m 07:30 3.592,00 dan 07:45 3.593,46 menembus swing LL 01:00 3.602,3 dan PDL 3.594,4 = BOS bearish, struktur berbalik melawan Long — penembusan struktur sungguhan, bukan sweep wick. Harga sempat naik ke 3.626,39 (03:40) tapi tak pernah mendekati TP 3.670,1 (masih 43,7 di bawah); zona demand 3.615,8–3.620,1 sudah diterobos sejak 04:30–04:45 dan harga tidak pernah kembali ke atasnya. Pelajaran: (1) Long lahir dari pantulan CHOCH 02:45 setelah XAU jatuh dari PDH 3.684,6 ke 3.594,4 — pantulan counter-trend di struktur yang masih bearish; CHOCH saja tanpa follow-through bukan konfirmasi tren balik; (2) zona entry yang diterobos 04:30–04:45 adalah peringatan dini tesis Long gagal, meski aturan 9 membuat sinyal tetap BERJALAN sampai SL/TP; (3) SL sudah benar tempatnya (di bawah swing LL 01:00 3.602,3 + buffer 0,1%) — kekalahan datang dari penembusan swing + PDL dengan close, bukan penempatan SL; (4) sesi Asia 07:30–07:45 mendorong XAU menembus PDL — pantulan Asia yang gagal menahan LL adalah tanda tekanan jual berlanjut, bukan sekadar noise sesi.",
-      "created": "2 Des 2026, 03:02 WIB"
+      "created": "2 Des 2026, 03:02 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 209,
@@ -5112,7 +5528,9 @@
       "ratio": "1:5,08",
       "status": "HIT SL",
       "note": "HIT SL 01:50 WIB — candle 5m 01:50 (Binance H 1.694,71, OKX H 1.694,8) menembus trigger SL 1.693,65; close 15m 01:45–02:00 1.689,08 kembali DI BAWAH atap zona 1.691,6 dan swing LH 1.691,96 — penembusan hanya wick, bukan BOS bullish. Alasan: setelah lahir 01:03 WIB harga sempat turun ke 1.677,2 (01:20) lalu berbalik naik seiring reli pasar yang berkembang 01:30–01:57 WIB (BTC/BNB/SOL menembus PDH; filter berubah NETRAL → RALI); candle 5m 01:45 H 1.692,75 sudah menyapu atap zona, 01:50 H 1.694,71 menyapu SL, 01:55 H 1.693,77 juga di atas trigger. Pelajaran: (1) filter arah pasar hanya menilai saat penerbitan — saat #11 lahir 01:03 filter NETRAL (hanya SOL di atas PDH), jadi filter tidak bisa memblokirnya; reli yang berkembang SETELAH penerbitan tetap bisa menyapu SL (beda dengan BNB #8 yang lahir di tengah reli); (2) SL sudah benar tempatnya (di atas swing LH 00:00 1.691,96 + buffer 0,1%), kekalahan datang dari sweep wick reli pasar, bukan penempatan SL; (3) tidak ada pembalikan struktur pada close 15m (close 1.689,08 di bawah LH) — ini sweep, bukan BOS; (4) peringatan dini ada (wick 5m 01:45 di atas atap zona) tapi aturan BERJALAN hanya berakhir di TP/SL — early exit saat BOS berlawanan masih menunggu keputusan Bang Andri. Terkonfirmasi Binance (TradingView login siralex886, 02:02 WIB) — tidak ada sengketa 'Ikuti Binance' (OKX H 1.694,8 vs Binance H 1.694,71, selisih 0,09, keduanya di atas trigger).",
-      "created": "2 Des 2026, 01:03 WIB"
+      "created": "2 Des 2026, 01:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 210,
@@ -5136,7 +5554,9 @@
       "ratio": "1:4,33",
       "status": "HIT TP",
       "note": "",
-      "created": "1 Des 2026, 20:38 WIB"
+      "created": "1 Des 2026, 20:38 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 211,
@@ -5160,7 +5580,9 @@
       "ratio": "1:5,85",
       "status": "HIT TP",
       "note": "",
-      "created": "1 Des 2026, 21:18 WIB"
+      "created": "1 Des 2026, 21:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 212,
@@ -5184,7 +5606,9 @@
       "ratio": "1:6,65",
       "status": "HIT SL",
       "note": "HIT SL 16:00 WIB — candle 5m 16:00 (OKX high 565,59; Binance high 566,54) menembus SL 565,09; close 15m 16:00 (OKX 566,26; Binance 566,77) menembus HH 15:00 564,42 = BOS bullish, struktur berbalik melawan Short. Harga lahir dari BOS bearish 12:45 lalu turun ke 559,5 (13:40), tapi berbalik naik seiring reli pasar menyeluruh (BTC/ETH/SOL semua di atas PDH, high 24j baru) — Short melawan arah pasar. TP TIDAK pernah tersentuh (verifikasi Binance/TradingView: low terendah 13:30–14:30 WIB 560,05 di 13:40, masih 6,33 di atas tepi atas TP 553,72; candle 5m 14:00 low 561,82) — low OKX yang tercatat tepat 552,3 hanya di OKX, dan per aturan 'Ikuti Binance' TP dinyatakan tidak tersentuh, jadi tidak ada sengketa; HIT SL sah. Pelajaran: (1) Short dari BOS siang hari rapuh bila pasar menyeluruh reli — cek arah pasar (BTC/ETH/SOL vs PDH) sebelum menerbitkan Short melawan tren; (2) BOS berlawanan 16:00 adalah konfirmasi struktur berbalik, sama seperti peringatan 18:50 sebelum triple HIT SL 30 Nov — BOS berlawanan adalah sinyal struktur berubah, bukan noise; (3) SL sudah benar tempatnya (di atas swing LH 564,53 + buffer 0,1%), kekalahan datang dari pembalikan pasar, bukan penempatan SL; (4) wick OKX bisa melebih-lebihkan sentuhan (selisih ~9,5 di low 14:00 vs Binance) — putusan TP/SL ikut Binance.",
-      "created": "1 Des 2026, 13:03 WIB"
+      "created": "1 Des 2026, 13:03 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 213,
@@ -5208,7 +5632,9 @@
       "ratio": "1:4,42",
       "status": "HIT TP",
       "note": "",
-      "created": "1 Des 2026, 03:49 WIB"
+      "created": "1 Des 2026, 03:49 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 214,
@@ -5232,7 +5658,9 @@
       "ratio": "1:2,9",
       "status": "HIT TP",
       "note": "",
-      "created": "30 Nov 2026, 23:33 WIB"
+      "created": "30 Nov 2026, 23:33 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     },
     {
       "id": 215,
@@ -5256,7 +5684,9 @@
       "ratio": "1:4,47",
       "status": "HIT SL",
       "note": "HIT SL 19:05 WIB — candle 5m 19:05 (Binance L 1.642,60; OKX L 1.640) menembus SL 1.644,88; BOS bearish 18:50 (close 1.656,65 menembus HL 18:10 1.662,14) sudah membalik struktur melawan Long. Harga close kembali di atas SL (Binance C 1.648,36). Pelajaran: sama — klaster Long korelasi; ETH sempat naik ke 1.667,69 (18:10) tapi tak pernah mendekati TP 1.680,91 — Rasio besar di kertas (1:4,47) tidak berarti bila struktur berbalik sebelum TP; BOS berlawanan adalah sinyal struktur berubah, bukan sekadar noise.",
-      "created": "30 Nov 2026, 17:23 WIB"
+      "created": "30 Nov 2026, 17:23 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 216,
@@ -5280,7 +5710,9 @@
       "ratio": "1:2,88",
       "status": "HIT SL",
       "note": "HIT SL 19:05 WIB — candle 5m 19:05 (Binance L 549,06; OKX L 550,26) menembus SL 550,35; terseret displacement turun serentak BTC/ETH 19:05. Harga close kembali di atas SL (Binance C 550,78). Pelajaran: sama — Long korelasi serentak; di OKX tembusnya tipis (0,09) tapi Binance memastikan tembus jauh (549,06), jadi tidak ada sengketa 'Ikuti Binance'; SL sudah benar tempatnya, kekalahan datang dari pembalikan struktur pasar, bukan penempatan SL.",
-      "created": "30 Nov 2026, 17:18 WIB"
+      "created": "30 Nov 2026, 17:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 217,
@@ -5304,7 +5736,9 @@
       "ratio": "1:8,4",
       "status": "HIT SL",
       "note": "HIT SL 19:05 WIB — candle 5m 19:05 (Binance L 59.005,0; OKX L 58.929,1) menembus SL 59.152,39; BOS bearish 18:50 sudah membalik struktur melawan Long, lalu displacement turun 19:05 menembus LL 16:30 59.211,6. Harga close kembali di atas SL (Binance C 59.190,01) — SL tersapu satu candle lalu memantul. Pelajaran: tiga Long korelasi (BTC/ETH/BNB) lahir serentak dari satu displacement 17:05–17:15 = satu risiko besar, bukan tiga posisi independen; BOS berlawanan 18:50 adalah peringatan struktur berbalik; SL di bawah swing + buffer 0,1% sudah benar tempatnya, tapi sweep satu candle bisa menembus jauh (147 di bawah trigger di Binance).",
-      "created": "30 Nov 2026, 17:13 WIB"
+      "created": "30 Nov 2026, 17:13 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 218,
@@ -5328,7 +5762,9 @@
       "ratio": "1:1,24",
       "status": "HIT TP",
       "note": "",
-      "created": "30 Nov 2026, 16:18 WIB"
+      "created": "30 Nov 2026, 16:18 WIB",
+      "roi100_locked": false,
+      "max_leverage": null
     },
     {
       "id": 219,
@@ -5352,7 +5788,9 @@
       "ratio": "1:2,10",
       "status": "HIT TP",
       "note": "",
-      "created": "30 Nov 2026, 11:38 WIB"
+      "created": "30 Nov 2026, 11:38 WIB",
+      "roi100_locked": false,
+      "max_leverage": 100
     }
   ],
   "pattern_stats": {
