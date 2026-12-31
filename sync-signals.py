@@ -237,9 +237,11 @@ def fetch_okx_prices():
     for base, info in PAIRS.items():
         url = f"https://www.okx.com/api/v5/market/ticker?instId={info['okx']}"
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "live-signal-site/1.0"})
-            with urllib.request.urlopen(req, timeout=10) as r:
-                data = json.load(r)
+            # Lewat api_guard bersama (cache+plafon+cooldown), bukan request langsung
+            import sys as _sys
+            _sys.path.insert(0, "/home/hatch/workspace/goals/btcusdt-daily-analysis/hidden_files")
+            from api_guard import okx_get
+            data = okx_get(url, ttl=30)
             d = data["data"][0]
             last = float(d["last"])
             open24 = float(d["open24h"])
