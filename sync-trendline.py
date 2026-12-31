@@ -274,12 +274,12 @@ def tembus_setups(state, prices, source):
         trade="bearish" if x["direction"]=="bullish" else "bullish"
         price=prices.get(sym)
         status="BERJALAN" if x.get("berjalan") else "MENUNGGU"
-        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — tembus trendline 4h terkonfirmasi, entry OB 1h",entry=x["entry"],sl=x["sl"],tp=x["tp"],tp_max=x["tp"],zone_lo=x.get("ob_lo"),zone_hi=x.get("ob_hi"),line=x.get("line"),status=status,posted=x.get("posted"),roi100_locked=x.get("roi100_locked"),max_roi_pct=x.get("max_roi_pct"),max_leverage=x.get("max_leverage"),                          chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
+        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — tembus trendline 4h terkonfirmasi, entry OB 1h",entry=x["entry"],sl=x["sl"],tp=x["tp"],tp_max=x["tp"],zone_lo=x.get("ob_lo"),zone_hi=x.get("ob_hi"),line=x.get("line"),status=status,posted=x.get("posted"),roi100_locked=x.get("roi100_locked"),max_roi_pct=x.get("max_roi_pct"),max_leverage=x.get("max_leverage"),created_time=x.get("t"),hit_time=x.get("hit_t"),chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
     for sym,st in state.items():
         c=st.get("calon_tembus")
         if not c or st.get("setup_tembus"): continue
         trade="bearish" if c["direction"]=="bullish" else "bullish"
-        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — calon tembus trendline 4h, menunggu close candle 4h",entry=None,sl=None,tp=c.get("tp_max"),tp_max=c.get("tp_max"),line=c.get("line"),status="CALON TEMBUS",posted=None,chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
+        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — calon tembus trendline 4h, menunggu close candle 4h",entry=None,sl=None,tp=c.get("tp_max"),tp_max=c.get("tp_max"),line=c.get("line"),status="CALON TEMBUS",posted=None,created_time=c.get("t"),chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
     hp=HF/"tembus-history.json"
     if hp.exists():
         try:
@@ -293,7 +293,7 @@ def pattern_setups(prices, source):
     if not fp.exists(): return out
     for r in json.load(open(fp)).get("setups",{}).values():
         trade="bullish" if r.get("side")=="Long" else "bearish"
-        out.append(enrich(dict(symbol=r["symbol"],tf=r.get("tf","15m"),direction=trade,setup=f"{r.get('side')} — pattern {r.get('type','')} {r.get('kind','')} TF {r.get('tf','15m')}",entry=r.get("entry"),sl=r.get("sl"),tp=r.get("tp"),status=r.get("status"),created=r.get("breakout_candle"),posted=r.get("posted"),roi100_locked=r.get("roi100_locked"),max_roi_pct=r.get("max_roi_pct"),max_leverage=r.get("max_leverage"),chart_url=chart_url(f"{r['symbol'].lower()}-15m-setup-log.png") or chart_url(f"{r['symbol'].lower()}-15m-pattern.png") or chart_url(f"{r['symbol'].lower()}-15m-short-linear.png"),hit_time=r.get("last_checked")),prices,source,"pattern"))
+        out.append(enrich(dict(symbol=r["symbol"],tf=r.get("tf","15m"),direction=trade,setup=f"{r.get('side')} — pattern {r.get('type','')} {r.get('kind','')} TF {r.get('tf','15m')}",entry=r.get("entry"),sl=r.get("sl"),tp=r.get("tp"),status=r.get("status"),created_time=r.get("start_ms"),created=r.get("breakout_candle"),posted=r.get("posted"),roi100_locked=r.get("roi100_locked"),max_roi_pct=r.get("max_roi_pct"),max_leverage=r.get("max_leverage"),chart_url=chart_url(f"{r['symbol'].lower()}-15m-setup-log.png") or chart_url(f"{r['symbol'].lower()}-15m-pattern.png") or chart_url(f"{r['symbol'].lower()}-15m-short-linear.png"),hit_time=r.get("hit_t") or r.get("last_checked")),prices,source,"pattern"))
     return sorted(out,key=lambda x:x["symbol"])
 
 def smc_history(prices, source):
@@ -338,10 +338,12 @@ def qm_setups(prices):
     for tf in ("1h", "15m"):
         fp = HF / f"qm-{tf}-scan.json"
         if fp.exists():
-            for c in json.load(open(fp)).get("candidates", []):
+            _scan=json.load(open(fp))
+            for c in _scan.get("candidates", []):
+                c=dict(c); c.setdefault("created_time", _scan.get("updated"))
                 if (c["symbol"], tf) in known:
                     continue  # sudah tercatat di qm-setups.json, jangan dobel
-                c = dict(c); c.setdefault("tf", tf)
+                c.setdefault("tf", tf)
                 # aturan agresif: entry bahu kanan, SL bahu kiri
                 if c.get("entry_aggressive"):
                     c["entry"] = c["entry_aggressive"]
@@ -373,6 +375,8 @@ def qm_setups(prices):
                         zone_lo=r.get("zone_lo"), zone_hi=r.get("zone_hi"),
                         entry=r.get("entry"), sl=r.get("sl"), tp=r.get("tp"), tp2=r.get("tp2"),
                         price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
+                        created_time=r.get("created_time") or r.get("created") or r.get("born_t"),
+                        hit_time=r.get("hit_t") or r.get("hit_time"),
                         status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"),
                         chart_url=chart_url(r["chart"]) if r.get("chart") else None))
     return out
@@ -402,7 +406,9 @@ def golden_zone_sniper(prices):
                         tp1=r.get("tp1", r.get("tp")), tp_max=r.get("tp_max"),
                         rr_max=r.get("rr_max"), risk_pct=r.get("risk_pct"),
                         price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
-                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_time=r.get("hit_t"), created_time=r.get("born_t"),
+                        created_time=r.get("created_time") or r.get("created") or r.get("born_t"),
+                        hit_time=r.get("hit_t") or r.get("hit_time"),
+                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"),
                         chart_url=chart_url(chart) if chart else None))
     return out
 
@@ -680,7 +686,12 @@ def main():
     def is_stage2(r):
         if stage_key(r) in frozen: return False
         cms=r.get("created_time_ms")
-        return cms is None or STAGE2_START_MS<=cms<STAGE2_END_MS
+        if cms is not None:
+            return STAGE2_START_MS<=cms<STAGE2_END_MS
+        # Tanpa tanggal lahir terbukti hanya snapshot kandidat saat ini
+        # (MENUNGGU trendline / pantau breakout) yang boleh tampil tahap 2;
+        # setup aktif/final lama tanpa tanggal tidak boleh bocor ke tahap 2.
+        return r.get("category") in ("trendline_menunggu","pantau")
     for r in out["all_setups"]+out["smc"]+out["selesai"]:
         r["backtest_stage"]=2 if is_stage2(r) else 1
     out["all_setups"]=[r for r in out["all_setups"] if is_stage2(r)]
