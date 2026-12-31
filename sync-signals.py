@@ -135,6 +135,9 @@ def parse_tracker(text):
         ratio_m = re.search(r"1\s*:\s*([\d,]+)", ratio_c)
         ratio = f"1:{ratio_m.group(1)}" if ratio_m else None
         date_m = re.search(r"(\d{2}:\d{2})", note or "")
+        _roi100 = "ROI100" in (note or "").upper()
+        if _roi100 and status.strip()=="HIT SL":
+            status="HIT TP"; reward=1.0 if base=="XAU" else reward
         signals.append({
             "id": len(signals) + 1,
             "pair": PAIRS[base]["symbol"],
@@ -151,7 +154,7 @@ def parse_tracker(text):
             "ratio": ratio,
             "status": status.strip(),
             "note": note.strip(),
-            "created": created,
+            "created": created, "roi100_locked": _roi100, "max_leverage": 100 if base=="XAU" else None,
         })
     # Sinyal BOLEH kosong (backtest baru / reset) — statistik dihitung 0 semua.
     # (Diperbaiki 30 Nov 2026: sebelumnya raise ValueError di sini sehingga
