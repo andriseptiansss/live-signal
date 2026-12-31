@@ -8,7 +8,7 @@ field pantau_breakout). BERJALAN = setup rejection aktif dari state,
 SELESAI = riwayat HIT TP/SL. Payload syncdashboard ditulis ke
 hidden_files/dashboard-trendline-payload.json supaya worker hook menyync
 dashboard ruang dari sumber yang persis sama, bukan menyusun manual."""
-import json, math, shutil, subprocess, sys, time, urllib.request
+import json, math, re, shutil, subprocess, sys, time, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -40,29 +40,83 @@ def chart_url(src_name, gen_symbol=None):
 LEV={}
 try: LEV=json.load(open(HF/"leverage-max.json"))
 except Exception: pass
-LEV.setdefault("SUIUSDT",75); LEV.setdefault("JOEUSDT",10); LEV.setdefault("TNSRUSDT",10)
+for _s,_l in {"SUIUSDT":75,"JOEUSDT":10,"TNSRUSDT":10,"BEATUSDT":10,"USTCUSDT":10}.items(): LEV.setdefault(_s,_l)
 METHOD={"trendline_rejection":("trendline","Trendline Rejection"),
         "trendline_menunggu":("trendline","Trendline Rejection"),
         "tembus":("tembus","Trendline Tembus"),"qm":("qm","QM"),
         "golden_zone":("golden","Golden Zone Sniper"),
         "pattern":("pattern","Pattern 15m"),"pantau":("pantau","Pantau Breakout"),
-        "smc":("smc","SMC m15")}
+        "smc":("smc","SMC m15"),"xau_smc":("smc","SMC m15")}
+METHOD_DETAIL={"trendline_rejection":"Triple Touch Sniper — trendline 4h sentuhan ke-3 rejection","trendline_menunggu":"Triple Touch Sniper — kandidat trendline 4h menunggu sentuhan ke-3","tembus":"Tembus trendline 4h terkonfirmasi close, entry OB 1h","qm":"QM Quasimodo mayor, entry bahu kanan SL bahu kiri","golden_zone":"Golden Zone Sniper — fib 0,618-0,786 searah impulsive","pattern":"Pattern 15m breakout trendline 4h","smc":"SMC m15 OB/FVG","xau_smc":"SMC XAU m15 OB/FVG","pantau":"Pantau breakout trendline 4h"}
+POSTED={}
+try: POSTED=json.load(open(HF/"posted-registry.json"))
+except Exception: pass
+def canon_status(raw):
+    u=str(raw or "").upper()
+    if u.startswith("BERJALAN"): return "BERJALAN"
+    if u.startswith("MENUNGGU_AREA") or u.startswith("MENUNGGU AREA"): return "MENUNGGU_AREA"
+    if u.startswith("MENUNGGU"): return "MENUNGGU"
+    if u.startswith("CALON"): return "CALON_TEMBUS"
+    if "TP2" in u and "TERCAPAI" in u: return "TP2_TERCAPAI"
+    if "TP1" in u and "TERCAPAI" in u: return "TP1_TERCAPAI"
+    if u.startswith("HIT_TP") or u.startswith("HIT TP"): return "HIT_TP"
+    if u.startswith("HIT_SL") or u.startswith("HIT SL"): return "HIT_SL"
+    if u.startswith("EXIT"): return "EXIT_DINI"
+    if "TIDAK_VALID" in u or "TIDAK VALID" in u: return "TIDAK_VALID"
+    if "INVALID" in u: return "INVALID"
+    if u.startswith("BATAL"): return "BATAL"
+    if "EXPIRED" in u: return "EXPIRED"
+    if u.startswith("PANTAU"): return "PANTAU_BREAKOUT"
+    return u.replace(" ","_") or "UNKNOWN"
+FINAL={"HIT_TP","HIT_SL","TP1_TERCAPAI","TP2_TERCAPAI","EXIT_DINI"}
 def enrich(r, prices, source, category):
     r=dict(r); r["category"]=category; r["data_source"]=source
-    r["method"]={"trendline_rejection":"Triple Touch Sniper — trendline 4h sentuhan ke-3 rejection","trendline_menunggu":"Triple Touch Sniper — kandidat trendline 4h menunggu sentuhan ke-3","tembus":"Tembus trendline 4h terkonfirmasi close, entry OB 1h","qm":"QM Quasimodo mayor, entry bahu kanan SL bahu kiri","golden_zone":"Golden Zone Sniper — fib 0,618-0,786 searah impulsive","pattern":"Pattern 15m breakout trendline 4h","xau_smc":"SMC XAU m15 OB/FVG"}.get(category,category)
     kind,method=METHOD.get(category,(category,category))
-    r.setdefault("kind",kind); r.setdefault("method",method)
+    r["kind"]=kind; r["method"]=method; r["method_detail"]=METHOD_DETAIL.get(category,method)
+    r["status_raw"]=r.get("status"); st=canon_status(r.get("status")); r["status_canonical"]=st
+    r["status"]={"HIT_TP":"HIT TP","HIT_SL":"HIT SL","TP1_TERCAPAI":"TP1 TERCAPAI","TP2_TERCAPAI":"TP2 TERCAPAI","MENUNGGU_AREA":"MENUNGGU AREA","CALON_TEMBUS":"CALON TEMBUS","TIDAK_VALID":"TIDAK VALID","EXIT_DINI":"EXIT DINI","PANTAU_BREAKOUT":"PANTAU BREAKOUT"}.get(st,st)
+    if not r.get("posted"):
+        r["posted"]=POSTED.get(f"{r.get('symbol')}|{kind}") or POSTED.get(str(r.get("symbol")))
+    bull=r.get("direction") in ("bullish","long","Long") or r.get("side")=="Long"
+    entry=r.get("entry"); lev=r.get("max_leverage") or LEV.get(r.get("symbol")); r["max_leverage"]=lev
+    # margin sizing aturan rugi maks $7: margin=min(7, 7/(risk%*lev))
+    margin=7.0
+    if entry and r.get("sl") and lev:
+        risk=abs(entry-r["sl"])/entry
+        if risk>0: margin=min(7.0, 7.0/(risk*lev))
+    r["margin_usd"]=round(margin,4); r["margin"]=r["margin_usd"]; r["max_loss_usd"]=7.0
+    exit_price=None; basis=None
+    if st=="HIT_TP": exit_price=r.get("tp") or r.get("tp1"); basis="tp"
+    elif st=="HIT_SL": exit_price=r.get("sl"); basis="sl"
+    elif st=="TP1_TERCAPAI": exit_price=r.get("tp1") or r.get("tp"); basis="tp1"
+    elif st=="TP2_TERCAPAI": exit_price=r.get("tp2") or r.get("tp"); basis="tp2"
+    elif st=="EXIT_DINI": exit_price=r.get("exit_price") or r.get("exit"); basis="exit"
     price=prices.get(r.get("symbol")) or r.get("price")
     if price: r["price"]=price
-    bull=r.get("direction") in ("bullish","long","Long") or r.get("side")=="Long"
-    if price and r.get("entry"):
-        pnl=(price-r["entry"])/r["entry"]*100
+    calc_price=exit_price if st in FINAL else price
+    r["exit_price"]=exit_price; r["pnl_basis"]=basis or ("live" if calc_price else None)
+    if calc_price and entry:
+        pnl=(calc_price-entry)/entry*100
         if not bull: pnl=-pnl
         r["pnl_pct"]=round(pnl,4)
-        lev=r.get("max_leverage") or LEV.get(r.get("symbol"))
-        r["max_leverage"]=lev
-        r["roi_pct"]=round(pnl*lev,2) if lev else None
-    r.setdefault("roi_pct",None)
+        if lev:
+            roi=pnl*lev; usd=margin*roi/100
+            r["roi_pct"]=round(roi,2)
+            r["pnl_usd"]=round(max(-7.0,usd),4)  # batas rugi margin/risk $7
+            r["roi_on_7usd_pct"]=round(r["pnl_usd"]/7*100,2)
+            r["liquidation_warning"]=bool(roi<=-100)
+        elif entry and r.get("sl") and abs(entry-r["sl"])>0:
+            # leverage tak tercatat: notional dari risk sizing rugi maks $7
+            notional=7.0/(abs(entry-r["sl"])/entry); usd=pnl/100*notional
+            r["roi_pct"]=None; r["pnl_usd"]=round(max(-7.0,usd),4)
+            r["roi_on_7usd_pct"]=round(r["pnl_usd"]/7*100,2); r["liquidation_warning"]=False
+        else:
+            r["roi_pct"]=None; r["pnl_usd"]=None; r["roi_on_7usd_pct"]=None; r["liquidation_warning"]=False
+    else:
+        r["pnl_pct"]=None; r["roi_pct"]=None; r["pnl_usd"]=None; r["roi_on_7usd_pct"]=None
+    cu=r.get("chart_url")
+    r["chart_status"]="ok" if cu and (HERE/"charts"/Path(cu).name).exists() else ("missing_file" if cu else "missing")
+    r["chart_key"]=f"{r.get('symbol')}|{kind}|{entry}"
     return r
 
 def tembus_setups(state, prices, source):
@@ -103,6 +157,8 @@ def smc_history(source):
     except Exception: return out
     for r in rows:
         bull=r.get("direction")=="LONG"; tp=(r.get("tp_zone") or [None])[0]
+        _m=re.search(r"exit ([0-9.]+(?:,[0-9]+)?)",r.get("note") or "")
+        _exit=float(_m.group(1).replace(".","").replace(",",".")) if _m else None
         exit_=tp if r.get("status")=="HIT TP" else r.get("sl")
         pnl=None
         if exit_ and r.get("entry"):
@@ -112,7 +168,7 @@ def smc_history(source):
             direction="bullish" if bull else "bearish",
             setup=f"{'Buy' if bull else 'Sell'} — SMC m15 #{r.get('id')} {r.get('name','')}",
             entry=r.get("entry"),sl=r.get("sl"),tp=tp,pnl_pct=round(pnl,2) if pnl is not None else None,
-            risk_pct=r.get("risk_pct"),status=r.get("status"),
+            risk_pct=r.get("risk_pct"),exit_price=_exit,status=r.get("status"),
             status_note=r.get("note") or None,created=r.get("created"),
             chart_url=None),{},source,"smc"))
     return out
@@ -284,28 +340,57 @@ def main():
     out["selesai"]=[enrich(dict(r, chart_url=r.get("chart_url") or chart_url(f"{r['symbol'].lower()}-4h-trendline-log.png")),prices,data_source,"trendline_rejection") for r in out["selesai"]]
     out["all_setups"]=berjalan+menunggu+out["tembus"]+out["qm"]+out["golden_zone_sniper"]+out["pattern"]
     out["updated_epoch_ms"]=now_ms
-    selesai=[enrich(dict(r,chart_url=chart_url(f"{r['symbol'].lower()}-4h-trendline-log.png",r['symbol']),hit_time=r.get("t")),prices,data_source,"trendline_rejection") for r in out["selesai"]]
-    out["selesai"]=selesai
-    hist=list(selesai)
-    for r in out["all_setups"]:
-        if any(k in str(r.get("status","")).upper() for k in ("HIT","TP2","TIDAK_VALID","INVALID","BATAL","EXPIRED")): hist.append(r)
-    try:
-        sig=json.load(open(HERE/"signals.json")).get("signals",[])
-        for r in sig:
-            if r.get("pair")=="XAUUSDT.P" and "HIT" in str(r.get("status","")):
-                hist.append(enrich(dict(symbol="XAUUSDT",direction="bullish" if r.get("direction")=="LONG" else "bearish",setup=r.get("name"),entry=r.get("entry"),sl=r.get("sl"),tp=(r.get("tp_zone") or [None])[0],tp_zone=r.get("tp_zone"),status=r.get("status"),created_time=r.get("created"),hit_time=r.get("hit_time"),chart_url=None),prices,data_source,"xau_smc"))
-    except Exception: pass
+    # chart audit: URL sama dipakai entry berbeda = tandai jujur
+    from collections import Counter, defaultdict
+    chart_entries=defaultdict(set)
+    for r in out["all_setups"]+out["selesai"]+out["smc"]:
+        if r.get("chart_url"): chart_entries[r["chart_url"]].add(r.get("chart_key"))
+    for r in out["all_setups"]+out["selesai"]+out["smc"]:
+        r["chart_shared"]=len(chart_entries.get(r.get("chart_url"),[]))>1
+    # History final semua metode (HIT TP/SL, TP1/TP2 terpisah, EXIT DINI), dedupe
+    hist=[]; seen=set()
+    for r in out["selesai"]+out["all_setups"]+out["smc"]:
+        if r.get("status_canonical") not in FINAL: continue
+        key=(r.get("kind"),r.get("symbol"),r.get("entry"),r.get("status_canonical"),str(r.get("created_time") or r.get("created") or r.get("hit_time") or r.get("t") or ""))
+        if key in seen: continue
+        seen.add(key); hist.append(r)
     out["history"]=hist; out["history_hit"]=hist
+    out["history_all"]=[r for r in out["all_setups"]+out["smc"] if r.get("status_canonical") in FINAL|{"TIDAK_VALID","INVALID","BATAL","EXPIRED"}]
+    # BERJALAN/MENUNGGU gabungan semua metode (valid saja; area/calon terpisah)
+    out["berjalan_all"]=[r for r in out["all_setups"] if r.get("status_canonical")=="BERJALAN"]
+    out["menunggu_all"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU"]
+    out["menunggu_area"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU_AREA"]
+    out["calon"]=[r for r in out["all_setups"] if r.get("status_canonical")=="CALON_TEMBUS"]
+    # hitungan konsisten satu definisi
+    def cnt(rows): return dict(total=len(rows),aktif=sum(1 for r in rows if r.get("status_canonical") in ("BERJALAN","MENUNGGU")),berjalan=sum(1 for r in rows if r.get("status_canonical")=="BERJALAN"),menunggu=sum(1 for r in rows if r.get("status_canonical")=="MENUNGGU"),final=sum(1 for r in rows if r.get("status_canonical") in FINAL))
+    out["counts"]={"trendline":cnt(berjalan+menunggu+out["selesai"]),"tembus":cnt(out["tembus"]),"qm":cnt(out["qm"]),"golden":cnt(out["golden_zone_sniper"]),"pattern":cnt(out["pattern"]),"smc":cnt(out["smc"]),"berjalan_all":len(out["berjalan_all"]),"menunggu_all":len(out["menunggu_all"]),"history":len(hist),
+      "history_by_method":dict(Counter(r.get("method") for r in hist)),
+      "history_by_status":dict(Counter(r.get("status_canonical") for r in hist))}
+    # equity per metode + total (modal $100, pnl_usd dibatasi rugi $7/setup)
+    eq={}
+    for kind in ("trendline","tembus","qm","golden","pattern","smc"):
+        fin=[r for r in hist if r.get("kind")==kind]; run=[r for r in out["berjalan_all"] if r.get("kind")==kind]
+        tp=sum(1 for r in fin if r.get("status_canonical")=="HIT_TP"); sl=sum(1 for r in fin if r.get("status_canonical")=="HIT_SL")
+        realized=round(sum(r.get("pnl_usd") or 0 for r in fin),4); floating=round(sum(r.get("pnl_usd") or 0 for r in run),4)
+        eq[kind]=dict(hit_tp=tp,hit_sl=sl,tp1=sum(1 for r in fin if r.get("status_canonical")=="TP1_TERCAPAI"),tp2=sum(1 for r in fin if r.get("status_canonical")=="TP2_TERCAPAI"),winrate_pct=round(tp/(tp+sl)*100,2) if tp+sl else None,realized_usd=realized,floating_usd=floating,equity_usd=round(100+realized+floating,4))
+    tot_real=round(sum(v["realized_usd"] for v in eq.values()),4); tot_float=round(sum(v["floating_usd"] for v in eq.values()),4)
+    eq["total"]=dict(realized_usd=tot_real,floating_usd=tot_float,equity_usd=round(100+tot_real+tot_float,4),modal_awal=100)
+    out["equity"]=eq
+    out["reconciliation"]=dict(posted_total=sum(1 for r in out["all_setups"] if r.get("posted")),
+      posted_missing_active=[dict(symbol=r.get("symbol"),kind=r.get("kind"),status=r.get("status")) for r in out["all_setups"] if r.get("status_canonical") in ("BERJALAN","MENUNGGU") and not r.get("posted")],
+      chart_missing=sum(1 for r in out["all_setups"]+hist if r.get("chart_status")!="ok"),
+      chart_shared=sum(1 for r in out["all_setups"]+hist if r.get("chart_shared")),
+      generated_at=now.isoformat(timespec="seconds"),snapshot_age_sec=0)
     json.dump(out, open(HERE / "trendline.json", "w"))
     # Payload dashboard ruang dari sumber yang sama persis.
-    live_dash = dict(daftar=berjalan, all_setups=out["all_setups"], setup=len(berjalan) + len(hist),
+    live_dash = dict(daftar=out["berjalan_all"], all_setups=out["all_setups"], equity=out["equity"], counts=out["counts"], setup=len(out["berjalan_all"]) + len(hist),
                      hit_tp=tp_n, hit_sl=sl_n, profit_r=tp_n - sl_n,
                      winrate_pct=live["winrate_pct"], modal_awal=100,
                      margin_per_entry=7, mode="cross", leverage="maksimum",
                      mulai="2026-12-26")
     payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), updated_epoch_ms=now_ms, data_source=data_source,
                    menunggu=menunggu, berjalan=berjalan, tembus=out["tembus"], pattern=out["pattern"], smc=out["smc"], pantau_breakout=pantau, all_setups=out["all_setups"],
-                   selesai=out["selesai"], history=out["history"], history_hit=out["history"], qm=out["qm"], golden_zone_sniper=out["golden_zone_sniper"], tap2_agresif=out["tap2_agresif"], backtest=bt, live=live_dash)
+                   selesai=out["selesai"], history=out["history"], history_hit=out["history"], history_all=out["history_all"], berjalan_all=out["berjalan_all"], menunggu_all=out["menunggu_all"], menunggu_area=out["menunggu_area"], calon=out["calon"], counts=out["counts"], equity=out["equity"], reconciliation=out["reconciliation"], qm=out["qm"], golden_zone_sniper=out["golden_zone_sniper"], tap2_agresif=out["tap2_agresif"], backtest=bt, live=live_dash)
     json.dump(payload, open(HF / "dashboard-trendline-payload.json", "w"))
     print(f"trendline.json [{data_source}]: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
           f"berjalan {len(berjalan)}, pantau_breakout {len(pantau)}, selesai {len(out['selesai'])}")
