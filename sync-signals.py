@@ -39,6 +39,12 @@ PAIRS = {
 }
 
 WIB = timezone(timedelta(hours=7))
+# Max leverage resmi Binance (bracket publik via api_guard, cache leverage-max.json).
+# XAU tahap 2 wajib memakai nilai ini untuk margin/ROI, jangan hardcode.
+try:
+    LEV = json.load(open(Path.home() / "workspace/goals/btcusdt-daily-analysis/hidden_files/leverage-max.json"))
+except Exception:
+    LEV = {}
 
 
 def parse_id_number(text):
@@ -154,7 +160,10 @@ def parse_tracker(text):
             "ratio": ratio,
             "status": status.strip(),
             "note": note.strip(),
-            "created": created, "roi100_locked": _roi100, "max_leverage": 100 if base=="XAU" else None,
+            "created": created, "roi100_locked": _roi100,
+            "max_leverage": LEV.get(PAIRS[base]["symbol"].replace(".P", "")),
+            "max_leverage_label": (f"{LEV.get(PAIRS[base]['symbol'].replace('.P', ''))}x" if LEV.get(PAIRS[base]["symbol"].replace(".P", "")) else None),
+            "leverage_source": "Binance bracket resmi" if LEV.get(PAIRS[base]["symbol"].replace(".P", "")) else None,
         })
     # Sinyal BOLEH kosong (backtest baru / reset) — statistik dihitung 0 semua.
     # (Diperbaiki 30 Nov 2026: sebelumnya raise ValueError di sini sehingga
