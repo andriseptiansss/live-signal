@@ -40,7 +40,18 @@ def chart_url(src_name, gen_symbol=None):
 LEV={}
 try: LEV=json.load(open(HF/"leverage-max.json"))
 except Exception: pass
-for _s,_l in {"SUIUSDT":75,"JOEUSDT":10,"TNSRUSDT":10,"BEATUSDT":10,"USTCUSDT":10,"XAUUSDT":100}.items(): LEV.setdefault(_s,_l)
+# Max leverage WAJIB semua sinyal semua metode/status (Andri 1 Jan 2027):
+# sumber bracket resmi Binance via api_guard (leverage_max_refresh.py,
+# cache 24 jam). Bila file basi >24 jam / kosong, refresh sekali di sini;
+# gagal refresh -> pakai file lama apa adanya, jangan karang angka.
+try:
+    _lev_p=HF/"leverage-max.json"
+    if not LEV or time.time()-_lev_p.stat().st_mtime>86400:
+        sys.path.insert(0,str(HF))
+        from leverage_max_refresh import refresh as _lev_refresh
+        LEV,_=_lev_refresh()
+except Exception:
+    pass
 ROI100_STATE={}
 try: ROI100_STATE=json.load(open(HF/"roi100-state.json"))
 except Exception: pass
@@ -81,7 +92,12 @@ def enrich(r, prices, source, category):
     if not r.get("posted"):
         r["posted"]=POSTED.get(f"{r.get('symbol')}|{kind}") or POSTED.get(str(r.get("symbol")))
     bull=r.get("direction") in ("bullish","long","Long") or r.get("side")=="Long"
-    entry=r.get("entry"); lev=r.get("max_leverage") or LEV.get(r.get("symbol")); r["max_leverage"]=lev
+    entry=r.get("entry")
+    # bracket resmi Binance terkini mengalahkan nilai lama di state setup
+    # (mis. JOE 10x lama -> 25x, USTC 10x lama -> 50x per 1 Jan 2027)
+    lev=LEV.get(r.get("symbol")) or r.get("max_leverage"); r["max_leverage"]=lev
+    r["max_leverage_label"]=f"{lev}x" if lev else None
+    r["leverage_source"]="Binance bracket resmi" if LEV.get(r.get("symbol")) else None
     # margin sizing aturan rugi maks $7: margin=min(7, 7/(risk%*lev))
     margin=7.0
     if entry and r.get("sl") and lev:
@@ -458,6 +474,7 @@ def main():
     out["equity"]=eq
     out["reconciliation"]=dict(posted_total=sum(1 for r in out["all_setups"] if r.get("posted")),
       posted_missing_active=[dict(symbol=r.get("symbol"),kind=r.get("kind"),status=r.get("status")) for r in out["all_setups"] if r.get("status_canonical") in ("BERJALAN","MENUNGGU") and not r.get("posted")],
+      leverage_missing=[dict(symbol=r.get("symbol"),kind=r.get("kind"),status=r.get("status")) for r in out["all_setups"]+hist if not r.get("max_leverage")],
       chart_missing=sum(1 for r in out["all_setups"]+hist if r.get("chart_status")!="ok"),
       chart_shared=sum(1 for r in out["all_setups"]+hist if r.get("chart_shared")),
       generated_at=now.isoformat(timespec="seconds"),snapshot_age_sec=0)
