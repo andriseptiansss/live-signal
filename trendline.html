@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard Trendline 4h — Liquidity Hunter</title>
+<title>Golden Sniper Entry</title>
 <style>
   body{background:#0e1117;color:#e6edf3;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:20px}
   h1{font-size:22px;margin:0 0 4px}
@@ -23,9 +23,9 @@
 </style>
 </head>
 <body>
-<h1>Dashboard Trendline 4h</h1>
-<div class="sub">Incar sentuhan ke-3 rejection candle 4h · SL di titik rejection · TP 1:1 · <span id="updated">memuat…</span> · <a href="./">Live Signal SMC</a></div>
-<div class="grid" id="stats"></div>
+<h1>Golden Sniper Entry</h1>
+<div class="sub">Semua metode · BERJALAN/MENUNGGU gabungan · History HIT TP/SL berlabel metode · <span id="updated">memuat…</span> · <a href="./">Live Signal SMC</a></div>
+<div class="grid" id="stats"></div><div class="grid" id="equity"></div>
 <h2>▶️ BERJALAN (<span id="nBerjalan">0</span>)</h2>
 <div class="grid" id="berjalan"></div>
 <h2>⏳ MENUNGGU (<span id="nMenunggu">0</span>)</h2>
@@ -50,6 +50,10 @@ function card(s){
   if(s.dist_pct!==undefined&&s.dist_pct!==null)rows+=`<div class="row"><span>Jarak ke trendline</span><b>${s.dist_pct.toFixed(2).replace('.',',')}%</b></div>`;
   if(s.pnl_pct!==undefined&&s.pnl_pct!==null)rows+=`<div class="row"><span>PnL berjalan</span><b class="${s.pnl_pct>=0?'bull':'bear'}">${s.pnl_pct>=0?'+':''}${s.pnl_pct.toFixed(2).replace('.',',')}%</b></div>`;
   if(s.roi_pct!==undefined&&s.roi_pct!==null)rows+=`<div class="row"><span>ROI (lev maks ${s.max_leverage||''}x)</span><b class="${s.roi_pct>=0?'bull':'bear'}">${s.roi_pct>=0?'+':''}${s.roi_pct.toFixed(2).replace('.',',')}%</b></div>`;
+  if(s.pnl_usd!==undefined&&s.pnl_usd!==null)rows+=`<div class="row"><span>PnL $ (rugi maks $7)</span><b class="${s.pnl_usd>=0?'bull':'bear'}">${s.pnl_usd>=0?'+':''}$${s.pnl_usd.toFixed(2)}</b></div>`;
+  if(s.margin_usd)rows+=`<div class="row"><span>Margin simulasi</span><b>$${s.margin_usd.toFixed(2)}</b></div>`;
+  if(s.liquidation_warning)rows+=`<div class="row"><span>Peringatan</span><b class="bear">ROI melewati -100% margin</b></div>`;
+  if(!s.chart_url)rows+=`<div class="row"><span>Analisa</span><b>gambar belum ada</b></div>`;
   if(s.method)rows+=`<div class="row"><span>Metode</span><b>${s.method}</b></div>`;
   if(s.hit_time)rows+=`<div class="row"><span>Waktu hit</span><b>${s.hit_time}</b></div>`;
   if(s.data_source)rows+=`<div class="row"><span>Sumber harga</span><b>${s.data_source}</b></div>`;
@@ -60,10 +64,10 @@ function card(s){
 async function load(){
   const d=await (await fetch('trendline.json?t='+Date.now())).json();
   document.getElementById('updated').textContent='update '+new Date(d.updated).toLocaleString('id-ID');
-  document.getElementById('nBerjalan').textContent=d.berjalan.length;
-  document.getElementById('nMenunggu').textContent=d.menunggu.length;
-  document.getElementById('berjalan').innerHTML=d.berjalan.length?d.berjalan.map(card).join(''):'<div class="empty">Tidak ada sinyal berjalan.</div>';
-  document.getElementById('menunggu').innerHTML=d.menunggu.length?d.menunggu.map(card).join(''):'<div class="empty">Tidak ada kandidat menunggu.</div>';
+  document.getElementById('nBerjalan').textContent=(d.berjalan_all||d.berjalan).length;
+  document.getElementById('nMenunggu').textContent=(d.menunggu_all||d.menunggu).length;
+  document.getElementById('berjalan').innerHTML=(d.berjalan_all||d.berjalan).length?(d.berjalan_all||d.berjalan).map(card).join(''):'<div class="empty">Tidak ada sinyal berjalan.</div>';
+  document.getElementById('menunggu').innerHTML=(d.menunggu_all||d.menunggu).length?(d.menunggu_all||d.menunggu).map(card).join(''):'<div class="empty">Tidak ada kandidat menunggu.</div>';
   for(const [id,nid,key] of [['tembus','nTembus','tembus'],['qm','nQm','qm'],['golden','nGz','golden_zone_sniper'],['pattern','nPattern','pattern'],['history','nHistory','history']]){const a=d[key]||[];document.getElementById(nid).textContent=a.length;document.getElementById(id).innerHTML=a.length?a.map(card).join(''):'<div class="empty">Tidak ada setup.</div>';}
   document.getElementById('updated').textContent+=' · sumber '+(d.data_source||'-');
   document.getElementById('selesai').innerHTML=d.selesai.length?d.selesai.map(card).join(''):'<div class="empty">Belum ada sinyal selesai.</div>';
@@ -79,7 +83,9 @@ function statCard(title,s){
 const _load=load;
 load=async function(){await _load();
   const d=await (await fetch('trendline.json?t='+Date.now())).json();
-  document.getElementById('stats').innerHTML=statCard('📊 Backtest sentuhan ke-3 — 30 hari terakhir (bullish)',d.backtest)+statCard('📈 Progres live',d.live);
+  document.getElementById('stats').innerHTML=statCard('📊 Backtest sentuhan ke-3 — 30 hari terakhir (bullish)',d.backtest)+statCard('📈 Progres live trendline',d.live);
+  const eq=d.equity||{};document.getElementById('equity').innerHTML=Object.entries(eq).map(([k,v])=>`<div class="card"><div class="sym">Equity ${k}</div><div class="row"><span>Realized</span><b>$${(v.realized_usd??0).toFixed(2)}</b></div><div class="row"><span>Floating</span><b>$${(v.floating_usd??0).toFixed(2)}</b></div><div class="row"><span>Equity</span><b>$${(v.equity_usd??100).toFixed(2)}</b></div></div>`).join('');
+  if(d.updated_epoch_ms)document.getElementById('updated').textContent+=' · umur snapshot '+Math.max(0,Math.round((Date.now()-d.updated_epoch_ms)/1000))+' dtk';
 };
 load();setInterval(load,15000);
 </script>
