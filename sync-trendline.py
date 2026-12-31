@@ -37,6 +37,46 @@ def chart_url(src_name, gen_symbol=None):
         shutil.copy2(src, dst)
     return CHART_BASE + src_name
 
+LEV={}
+try: LEV=json.load(open(HF/"leverage-max.json"))
+except Exception: pass
+def enrich(r, prices, source, category):
+    r=dict(r); r["category"]=category; r["data_source"]=source
+    price=prices.get(r.get("symbol")) or r.get("price")
+    if price: r["price"]=price
+    bull=r.get("direction") in ("bullish","long","Long") or r.get("side")=="Long"
+    if price and r.get("entry"):
+        pnl=(price-r["entry"])/r["entry"]*100
+        if not bull: pnl=-pnl
+        r["pnl_pct"]=round(pnl,4)
+        lev=r.get("max_leverage") or LEV.get(r.get("symbol"))
+        r["max_leverage"]=lev
+        r["roi_pct"]=round(pnl*lev,2) if lev else None
+    r.setdefault("roi_pct",None)
+    return r
+
+def tembus_setups(state, prices, source):
+    out=[]
+    for sym,st in state.items():
+        x=st.get("setup_tembus")
+        if not x: continue
+        # direction state = arah trendline; trade searah tembus = lawan
+        trade="bearish" if x["direction"]=="bullish" else "bullish"
+        price=prices.get(sym)
+        status="MENUNGGU entry OB"
+        if price:
+            if (trade=="bearish" and price>=x["entry"]) or (trade=="bullish" and price<=x["entry"]): status="BERJALAN"
+        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — tembus trendline 4h terkonfirmasi, entry OB 1h",entry=x["entry"],sl=x["sl"],tp=x["tp"],tp_max=x["tp"],zone_lo=x.get("ob_lo"),zone_hi=x.get("ob_hi"),line=x.get("line"),status=status,posted=x.get("posted"),chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
+    return out
+
+def pattern_setups(prices, source):
+    fp=HF/"pattern-setup-state.json"; out=[]
+    if not fp.exists(): return out
+    for r in json.load(open(fp)).get("setups",{}).values():
+        trade="bullish" if r.get("side")=="Long" else "bearish"
+        out.append(enrich(dict(symbol=r["symbol"],tf=r.get("tf","15m"),direction=trade,setup=f"{r.get('side')} — pattern {r.get('type','')} {r.get('kind','')} TF {r.get('tf','15m')}",entry=r.get("entry"),sl=r.get("sl"),tp=r.get("tp"),status=r.get("status"),posted=r.get("posted"),chart_url=chart_url(f"{r['symbol'].lower()}-15m-pattern.png")),prices,source,"pattern"))
+    return sorted(out,key=lambda x:x["symbol"])
+
 def qm_setups(prices):
     """Setup QM untuk dashboard: setup terposting/terpantau (qm-setups.json)
     + kandidat scan QM 1h/15m terakhir yang belum ada di daftar itu."""
@@ -194,16 +234,22 @@ def main():
     now = datetime.now(WIB)
     out = dict(updated=now.isoformat(timespec="seconds"), data_source=data_source,
                menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1],
-               pantau_breakout=pantau, qm=qm_setups(prices), golden_zone_sniper=golden_zone_sniper(prices), tap2_agresif=golden_zone_sniper(prices), backtest=bt, live=live)
+               pantau_breakout=pantau, tembus=tembus_setups(state,prices,data_source), pattern=pattern_setups(prices,data_source), qm=[enrich(r,prices,data_source,"qm") for r in qm_setups(prices)], golden_zone_sniper=[enrich(r,prices,data_source,"golden_zone") for r in golden_zone_sniper(prices)], backtest=bt, live=live)
+    out["tap2_agresif"]=out["golden_zone_sniper"]
+    menunggu=[enrich(r,prices,data_source,"trendline_menunggu") for r in menunggu]
+    berjalan=[enrich(r,prices,data_source,"trendline_rejection") for r in berjalan]
+    out["menunggu"]=menunggu; out["berjalan"]=berjalan
+    out["all_setups"]=berjalan+menunggu+out["tembus"]+out["qm"]+out["golden_zone_sniper"]+out["pattern"]
+    out["updated_epoch_ms"]=now_ms
     json.dump(out, open(HERE / "trendline.json", "w"))
     # Payload dashboard ruang dari sumber yang sama persis.
-    live_dash = dict(daftar=berjalan, setup=len(berjalan) + len(hist),
+    live_dash = dict(daftar=berjalan, all_setups=out["all_setups"], setup=len(berjalan) + len(hist),
                      hit_tp=tp_n, hit_sl=sl_n, profit_r=tp_n - sl_n,
                      winrate_pct=live["winrate_pct"], modal_awal=100,
                      margin_per_entry=7, mode="cross", leverage="maksimum",
                      mulai="2026-12-26")
-    payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), data_source=data_source,
-                   menunggu=menunggu, berjalan=berjalan,
+    payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), updated_epoch_ms=now_ms, data_source=data_source,
+                   menunggu=menunggu, berjalan=berjalan, tembus=out["tembus"], pattern=out["pattern"], all_setups=out["all_setups"],
                    selesai=out["selesai"], qm=out["qm"], golden_zone_sniper=out["golden_zone_sniper"], tap2_agresif=out["tap2_agresif"], backtest=bt, live=live_dash)
     json.dump(payload, open(HF / "dashboard-trendline-payload.json", "w"))
     print(f"trendline.json [{data_source}]: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
