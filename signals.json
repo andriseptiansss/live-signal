@@ -55,19 +55,19 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 49364.7,
-      "change_24h_pct": -1.04,
+      "last": 49363.1,
+      "change_24h_pct": -1.05,
       "high_24h": 51724.4,
       "low_24h": 48812.4
     },
     "ETHUSDT.P": {
-      "last": 1598.07,
-      "change_24h_pct": 0.43,
+      "last": 1597.62,
+      "change_24h_pct": 0.4,
       "high_24h": 1660.21,
       "low_24h": 1576.16
     },
     "BNBUSDT.P": {
-      "last": 463.32,
+      "last": 463.31,
       "change_24h_pct": 0.11,
       "high_24h": 478.72,
       "low_24h": 458.73
@@ -85,13 +85,13 @@
       "low_24h": 3516.2
     },
     "LINKUSDT.P": {
-      "last": 7.4,
-      "change_24h_pct": -2.68,
+      "last": 7.397,
+      "change_24h_pct": -2.72,
       "high_24h": 7.944,
       "low_24h": 7.313
     },
     "HYPEUSDT.P": {
-      "last": 70.015,
+      "last": 70.014,
       "change_24h_pct": 5.81,
       "high_24h": 71.833,
       "low_24h": 66.114
