@@ -93,6 +93,43 @@ def enrich(r, prices, source, category):
     elif st=="EXIT_DINI": exit_price=r.get("exit_price") or r.get("exit"); basis="exit"
     price=prices.get(r.get("symbol")) or r.get("price")
     if price: r["price"]=price
+    # Jarak harga live ke area entry untuk setup MENUNGGU semua metode.
+    # Bertanda dari sisi harga: + = harga harus naik ke target terdekat,
+    # - = harga harus turun ke target terdekat, 0 = sudah di dalam area.
+    # Zona hanya dipakai bila entry memang di dalam zona (Golden Zone/OB);
+    # bila zona adalah struktur lain (mis. bahu kiri QM), targetnya entry.
+    area=r.get("area") or r.get("entry_zone") or r.get("zone")
+    zlo=r.get("zone_lo"); zhi=r.get("zone_hi")
+    if (zlo is None or zhi is None) and isinstance(area,(list,tuple)) and len(area)>=2:
+        zlo,zhi=area[0],area[1]
+    if zlo is not None and zhi is not None:
+        zlo,zhi=min(zlo,zhi),max(zlo,zhi); r["zone_lo"],r["zone_hi"]=zlo,zhi
+    r["entry_distance_pct"]=None; r["entry_distance_abs_pct"]=None
+    r["entry_distance_target"]=None; r["entry_distance_basis"]=None
+    r["entry_distance_label"]=None; r["entry_distance_side"]=None
+    if st in ("MENUNGGU","MENUNGGU_AREA","CALON_TEMBUS") and price:
+        target=None; basis=None
+        if zlo is not None and zhi is not None and (entry is None or zlo<=entry<=zhi):
+            basis="zone"
+            target=zlo if price<zlo else (zhi if price>zhi else price)
+        elif entry:
+            target=entry; basis="entry"
+        elif r.get("line"):
+            target=r["line"]; basis="line"
+        if target:
+            dist=(target-price)/price*100
+            r["entry_distance_pct"]=round(dist,4)
+            r["entry_distance_abs_pct"]=round(abs(dist),4)
+            r["entry_distance_target"]=target; r["entry_distance_basis"]=basis
+            if basis=="zone" and zlo<=price<=zhi:
+                r["entry_distance_side"]="inside"
+                r["entry_distance_label"]="0,00% — harga di dalam area entry"
+            elif dist>0:
+                r["entry_distance_side"]="below"
+                r["entry_distance_label"]=f"{abs(dist):.2f}% di bawah area entry — naik {abs(dist):.2f}% ke tepi terdekat".replace(".",",")
+            else:
+                r["entry_distance_side"]="above"
+                r["entry_distance_label"]=f"{abs(dist):.2f}% di atas area entry — turun {abs(dist):.2f}% ke tepi terdekat".replace(".",",")
     calc_price=exit_price if st in FINAL else price
     r["exit_price"]=exit_price; r["pnl_basis"]=basis or ("live" if calc_price else None)
     if calc_price and entry:
@@ -238,8 +275,11 @@ def golden_zone_sniper(prices):
             pnl = (price - r["entry"]) / r["entry"] * 100
             if not bull: pnl = -pnl
         chart = Path(r["chart"]).name if r.get("chart") else None
+        area=r.get("area") or []
         out.append(dict(symbol=r["symbol"], direction=r.get("direction"),
                         setup=("Buy" if bull else "Sell") + " — Golden Zone Sniper TF 4h",
+                        zone_lo=min(area) if len(area)>=2 else None,
+                        zone_hi=max(area) if len(area)>=2 else None,
                         entry=r.get("entry"), sl=r.get("sl"),
                         tp1=r.get("tp1", r.get("tp")), tp_max=r.get("tp_max"),
                         rr_max=r.get("rr_max"), risk_pct=r.get("risk_pct"),
