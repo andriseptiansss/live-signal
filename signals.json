@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-31 16:37 WIB",
+  "generated_at_wib": "2026-12-31 17:37 WIB",
   "source": "tracker backtest-signal-stats.md (sumber kebenaran status sinyal)",
   "pairs": [
     "BTCUSDT.P",
@@ -15,13 +15,13 @@
     "hit_tp": 35,
     "hit_sl": 61,
     "invalid": 106,
-    "exit_dini": 15,
-    "running": 1,
+    "exit_dini": 16,
+    "running": 0,
     "waiting": 0,
     "winrate": 36.5,
     "total_reward_pct": 73.24,
-    "total_lose_pct": 45.43,
-    "net_reward_pct": 27.81
+    "total_lose_pct": 45.57,
+    "net_reward_pct": 27.67
   },
   "pdh_pdl": {
     "BTCUSDT.P": {
@@ -55,44 +55,44 @@
   },
   "prices": {
     "BTCUSDT.P": {
-      "last": 50900.7,
-      "change_24h_pct": 4.62,
+      "last": 50795.1,
+      "change_24h_pct": 4.66,
       "high_24h": 51724.4,
       "low_24h": 48168.1
     },
     "ETHUSDT.P": {
-      "last": 1634.0,
-      "change_24h_pct": 3.89,
+      "last": 1630.8,
+      "change_24h_pct": 3.86,
       "high_24h": 1660.21,
       "low_24h": 1548.37
     },
     "BNBUSDT.P": {
-      "last": 473.73,
-      "change_24h_pct": 3.06,
+      "last": 472.69,
+      "change_24h_pct": 2.89,
       "high_24h": 478.72,
       "low_24h": 453.53
     },
     "SOLUSDT.P": {
-      "last": 60.47,
-      "change_24h_pct": 0.08,
+      "last": 60.62,
+      "change_24h_pct": 0.78,
       "high_24h": 62.12,
       "low_24h": 58.42
     },
     "XAUUSDT.P": {
-      "last": 3573.1,
-      "change_24h_pct": 0.44,
+      "last": 3557.1,
+      "change_24h_pct": 0.05,
       "high_24h": 3584.6,
       "low_24h": 3516.2
     },
     "LINKUSDT.P": {
-      "last": 7.686,
-      "change_24h_pct": 2.4,
+      "last": 7.655,
+      "change_24h_pct": 1.96,
       "high_24h": 7.944,
       "low_24h": 7.294
     },
     "HYPEUSDT.P": {
-      "last": 69.677,
-      "change_24h_pct": 8.09,
+      "last": 70.176,
+      "change_24h_pct": 8.6,
       "high_24h": 70.48,
       "low_24h": 64.197
     }
@@ -118,8 +118,8 @@
       "risk_pct": 0.25,
       "reward_pct": 1.38,
       "ratio": "1:5,41",
-      "status": "BERJALAN",
-      "note": "",
+      "status": "EXIT DINI",
+      "note": "EXIT DINI (A5) 16:59 WIB — flip 15:30, candle 5m 16:25 close 3.578,5 di sisi salah entry 3.573,5; exit 3.578,5; hasil terealisasi -0,55R (-0,14%)",
       "created": "31 Des 2026, 14:58 WIB"
     },
     {
