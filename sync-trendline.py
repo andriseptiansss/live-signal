@@ -410,10 +410,59 @@ def golden_zone_sniper(prices):
 # --- Backtest bertahap (Andri 1 Jan 2027) ---
 # Tahap 1: 30 Nov-31 Des 2026, dibekukan sekali; sinyal BERJALAN ditutup
 # simulasi apa adanya dan masuk hitungan final. Tahap 2: 1-31 Jan 2027,
-# saldo/equity baru $100 terpisah; hanya setup baru yang masuk.
+# equity awal meneruskan equity akhir tahap 1 $227,68; margin simulasi
+# naik menjadi $10/setup (rugi maks $10). Tahap 1 tidak dihitung ulang.
 STAGE1_PATH=HF/"backtest-stage1-final.json"
 STAGE2_START_MS=int(datetime(2027,1,1,tzinfo=WIB).timestamp()*1000)
 STAGE2_END_MS=int(datetime(2027,2,1,tzinfo=WIB).timestamp()*1000)
+STAGE2_EQUITY_AWAL_USD=227.68
+STAGE2_MARGIN_CAP_USD=10.0
+def apply_stage2_margin(rows):
+    """Hitung ulang margin/profit setup tahap 2 dengan cap $10.
+
+    enrich() memakai cap tahap 1 ($7) agar riwayat lama tidak berubah;
+    fungsi ini hanya dipanggil sesudah baris tahap 2 dipisahkan. ROI%
+    (PnL% x max leverage) tidak berubah oleh ukuran margin, sedangkan
+    margin, PnL dolar, lantai ROI100, dan batas rugi memakai $10.
+    """
+    seen=set()
+    for r in rows:
+        if id(r) in seen: continue
+        seen.add(id(r))
+        cap=STAGE2_MARGIN_CAP_USD
+        entry=r.get("entry"); sl=r.get("sl"); lev=r.get("max_leverage")
+        margin=cap
+        if entry and sl and lev:
+            risk=abs(entry-sl)/entry
+            if risk>0: margin=min(cap,cap/(risk*lev))
+        r["margin_usd"]=round(margin,4); r["margin"]=r["margin_usd"]
+        r["max_loss_usd"]=cap; r["margin_cap_usd"]=cap
+        r["margin_formula"]="min($10, $10/(risk% x max_leverage))"
+        pnl_pct=r.get("pnl_pct")
+        if r.get("roi100_profit"):
+            r["roi_pct"]=100.0; r["pnl_usd"]=round(margin,4)
+            r["liquidation_warning"]=False
+        elif pnl_pct is not None and lev:
+            roi=pnl_pct*lev
+            r["roi_pct"]=round(roi,2)
+            r["pnl_usd"]=round(max(-cap,margin*roi/100),4)
+            r["liquidation_warning"]=bool(roi<=-100)
+        elif pnl_pct is not None and entry and sl and abs(entry-sl)>0:
+            notional=cap/(abs(entry-sl)/entry)
+            r["roi_pct"]=None
+            r["pnl_usd"]=round(max(-cap,pnl_pct/100*notional),4)
+            r["liquidation_warning"]=False
+        else:
+            r["pnl_usd"]=None
+        roi_on_cap=round(r["pnl_usd"]/cap*100,2) if r.get("pnl_usd") is not None else None
+        r["roi_on_10usd_pct"]=roi_on_cap
+        r["roi_on_margin_cap_pct"]=roi_on_cap
+        # Alias lama untuk konsumen dashboard yang belum membaca field baru;
+        # nilainya kini terhadap cap tahap 2 ($10), bukan lagi $7.
+        r["roi_on_7usd_pct"]=roi_on_cap
+        r["profit_usd"]=r.get("pnl_usd"); r["profit_pct"]=pnl_pct
+        r["profit_label"]=money_label(r.get("pnl_usd"))
+        r["profit_readable"]=r.get("pnl_usd") is not None
 def stage_key(r):
     return f"{r.get('kind')}|{r.get('symbol')}|{r.get('entry')}"
 def _stage_summary(rows, modal=100.0):
@@ -649,10 +698,18 @@ def main():
     out["menunggu_all"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU"]
     out["menunggu_area"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU_AREA"]
     out["calon"]=[r for r in out["all_setups"] if r.get("status_canonical")=="CALON_TEMBUS"]
-    stage2_summary=_stage_summary(hist)
+    # Margin tahap 2 $10/setup hanya untuk baris tahap 2 yang sudah
+    # dipisahkan; history final tahap 1 yang dibekukan tidak disentuh.
+    apply_stage2_margin(out["all_setups"]+out["smc"]+out["selesai"]+
+        out["tembus"]+out["qm"]+out["golden_zone_sniper"]+out["pattern"]+
+        out["pantau_breakout"]+menunggu+berjalan+hist+out["history_all"])
+    stage2_summary=_stage_summary(hist,modal=STAGE2_EQUITY_AWAL_USD)
     stage2=dict(stage=2,label="Backtest Tahap 2",periode="1 Jan 2027–31 Jan 2027",
-      mulai="2027-01-01",selesai="2027-01-31",modal_awal_usd=100,
-      summary=stage2_summary,history=hist,berjalan=out["berjalan_all"],menunggu=out["menunggu_all"],xau=dict(symbol="XAUUSDT",max_leverage=LEV.get("XAUUSDT"),max_leverage_label=(f"{LEV.get('XAUUSDT')}x" if LEV.get("XAUUSDT") else None),leverage_source="Binance bracket resmi",margin_formula="min($7, $7/(risk% x max_leverage))",roi_formula="PnL% x max_leverage"))
+      mulai="2027-01-01",selesai="2027-01-31",modal_awal_usd=STAGE2_EQUITY_AWAL_USD,
+      equity_awal_usd=STAGE2_EQUITY_AWAL_USD,
+      equity_awal_source="Equity akhir backtest tahap 1",
+      margin_per_entry_usd=STAGE2_MARGIN_CAP_USD,max_loss_usd=STAGE2_MARGIN_CAP_USD,
+      summary=stage2_summary,history=hist,berjalan=out["berjalan_all"],menunggu=out["menunggu_all"],xau=dict(symbol="XAUUSDT",max_leverage=LEV.get("XAUUSDT"),max_leverage_label=(f"{LEV.get('XAUUSDT')}x" if LEV.get("XAUUSDT") else None),leverage_source="Binance bracket resmi",margin_formula="min($10, $10/(risk% x max_leverage))",roi_formula="PnL% x max_leverage"))
     out["backtest_stage1"]=stage1; out["backtest_stage2"]=stage2
     out["backtest_stages"]=dict(active_stage=2,stage1=stage1,stage2=stage2)
     # hitungan konsisten satu definisi
@@ -660,8 +717,8 @@ def main():
     out["counts"]={"trendline":cnt(berjalan+menunggu+out["selesai"]),"tembus":cnt(out["tembus"]),"qm":cnt(out["qm"]),"golden":cnt(out["golden_zone_sniper"]),"pattern":cnt(out["pattern"]),"smc":cnt(out["smc"]),"berjalan_all":len(out["berjalan_all"]),"menunggu_all":len(out["menunggu_all"]),"history":len(hist),
       "history_by_method":dict(Counter(r.get("method") for r in hist)),
       "history_by_status":dict(Counter(r.get("status_canonical") for r in hist))}
-    # SATU equity gabungan semua metode, modal awal $100 (Andri 1 Jan 2027:
-    # "semua metode masuk dalam 1 equity saldo", bukan $100 per metode).
+    # SATU equity gabungan semua metode tahap 2, equity awal $227,68
+    # meneruskan equity akhir tahap 1 (bukan modal baru $100).
     # Per metode hanya kontribusi realized/floating/winrate; equity hanya di total.
     eq={}
     for kind in ("trendline","tembus","qm","golden","pattern","smc"):
