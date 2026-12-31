@@ -103,12 +103,24 @@ def enrich(r, prices, source, category):
         ROI100_STATE[_rk]={k:r.get(k) for k in ("max_roi_pct","max_roi","roi100_locked","roi100_locked_price","roi100_locked_t")}
     r["roi100_locked"]=bool(r.get("roi100_locked") or r.get("roi100") or (r.get("max_roi_pct") or r.get("max_roi") or 0)>=100)
     r["roi100"]=r["roi100_locked"]
-    r["roi100_label"]="ROI100 terkunci — profit ROI 100%" if r["roi100_locked"] else None
+    # Kuncian ROI100 = lantai profit, BUKAN penutup setup: setup tetap
+    # BERJALAN; HIT TP asli dihitung sampai TP asli (bisa >ROI100);
+    # kuncian hanya dipakai bila akhirnya HIT SL / exit dini di bawah 100%.
+    r["roi100_label"]="ROI100 terkunci — lantai profit ROI 100%, setup tetap berjalan ke TP" if r["roi100_locked"] else None
     r["roi100_profit"]=False
     if st=="HIT_SL" and r["roi100_locked"]:
         st="HIT_TP"; r["status_canonical"]=st; r["status"]="HIT TP"; r["roi100_profit"]=True
+    elif st=="EXIT_DINI" and r["roi100_locked"]:
+        _ex=r.get("exit_price") or r.get("exit")
+        _ex_roi=None
+        if _ex and entry and lev:
+            _p=(_ex-entry)/entry*100; _ex_roi=(_p if bull else -_p)*lev
+        if _ex_roi is None or _ex_roi<100:
+            st="HIT_TP"; r["status_canonical"]=st; r["status"]="HIT TP"; r["roi100_profit"]=True
     exit_price=None; basis=None
     if r.get("roi100_profit"): exit_price=None; basis="roi100"
+    elif st=="HIT_TP" and "TP_MAX" in str(r.get("status_raw") or "").upper():
+        exit_price=r.get("tp_max") or r.get("tp") or r.get("tp1"); basis="tp_max"
     elif st=="HIT_TP": exit_price=r.get("tp") or r.get("tp1"); basis="tp"
     elif st=="HIT_SL": exit_price=r.get("sl"); basis="sl"
     elif st=="TP1_TERCAPAI": exit_price=r.get("tp1") or r.get("tp"); basis="tp1"
