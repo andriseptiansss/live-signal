@@ -34,6 +34,7 @@
 <h2>👑 QM (<span id="nQm">0</span>)</h2><div class="grid" id="qm"></div>
 <h2>✨ GOLDEN ZONE (<span id="nGz">0</span>)</h2><div class="grid" id="golden"></div>
 <h2>🔺 PATTERN (<span id="nPattern">0</span>)</h2><div class="grid" id="pattern"></div>
+<h2>📜 HISTORY HIT TP/SL SEMUA METODE (<span id="nHistory">0</span>)</h2><div class="grid" id="history"></div>
 <h2>✅ SELESAI (live)</h2>
 <div class="grid" id="selesai"></div>
 <script>
@@ -49,6 +50,8 @@ function card(s){
   if(s.dist_pct!==undefined&&s.dist_pct!==null)rows+=`<div class="row"><span>Jarak ke trendline</span><b>${s.dist_pct.toFixed(2).replace('.',',')}%</b></div>`;
   if(s.pnl_pct!==undefined&&s.pnl_pct!==null)rows+=`<div class="row"><span>PnL berjalan</span><b class="${s.pnl_pct>=0?'bull':'bear'}">${s.pnl_pct>=0?'+':''}${s.pnl_pct.toFixed(2).replace('.',',')}%</b></div>`;
   if(s.roi_pct!==undefined&&s.roi_pct!==null)rows+=`<div class="row"><span>ROI (lev maks ${s.max_leverage||''}x)</span><b class="${s.roi_pct>=0?'bull':'bear'}">${s.roi_pct>=0?'+':''}${s.roi_pct.toFixed(2).replace('.',',')}%</b></div>`;
+  if(s.method)rows+=`<div class="row"><span>Metode</span><b>${s.method}</b></div>`;
+  if(s.hit_time)rows+=`<div class="row"><span>Waktu hit</span><b>${s.hit_time}</b></div>`;
   if(s.data_source)rows+=`<div class="row"><span>Sumber harga</span><b>${s.data_source}</b></div>`;
   if(s.chart_url)rows+=`<div class="row"><span>Analisa</span><a href="${s.chart_url}" target="_blank">Tampilkan gambar analisa</a></div>`;
   if(s.posted)rows+=`<div class="row"><span>Binance</span><a href="${s.posted}" target="_blank">Postingan</a></div>`;
@@ -61,7 +64,7 @@ async function load(){
   document.getElementById('nMenunggu').textContent=d.menunggu.length;
   document.getElementById('berjalan').innerHTML=d.berjalan.length?d.berjalan.map(card).join(''):'<div class="empty">Tidak ada sinyal berjalan.</div>';
   document.getElementById('menunggu').innerHTML=d.menunggu.length?d.menunggu.map(card).join(''):'<div class="empty">Tidak ada kandidat menunggu.</div>';
-  for(const [id,nid,key] of [['tembus','nTembus','tembus'],['qm','nQm','qm'],['golden','nGz','golden_zone_sniper'],['pattern','nPattern','pattern']]){const a=d[key]||[];document.getElementById(nid).textContent=a.length;document.getElementById(id).innerHTML=a.length?a.map(card).join(''):'<div class="empty">Tidak ada setup.</div>';}
+  for(const [id,nid,key] of [['tembus','nTembus','tembus'],['qm','nQm','qm'],['golden','nGz','golden_zone_sniper'],['pattern','nPattern','pattern'],['history','nHistory','history']]){const a=d[key]||[];document.getElementById(nid).textContent=a.length;document.getElementById(id).innerHTML=a.length?a.map(card).join(''):'<div class="empty">Tidak ada setup.</div>';}
   document.getElementById('updated').textContent+=' · sumber '+(d.data_source||'-');
   document.getElementById('selesai').innerHTML=d.selesai.length?d.selesai.map(card).join(''):'<div class="empty">Belum ada sinyal selesai.</div>';
 }
