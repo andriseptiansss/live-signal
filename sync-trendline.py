@@ -407,6 +407,108 @@ def golden_zone_sniper(prices):
     return out
 
 
+# --- Backtest bertahap (Andri 1 Jan 2027) ---
+# Tahap 1: 30 Nov-31 Des 2026, dibekukan sekali; sinyal BERJALAN ditutup
+# simulasi apa adanya dan masuk hitungan final. Tahap 2: 1-31 Jan 2027,
+# saldo/equity baru $100 terpisah; hanya setup baru yang masuk.
+STAGE1_PATH=HF/"backtest-stage1-final.json"
+STAGE2_START_MS=int(datetime(2027,1,1,tzinfo=WIB).timestamp()*1000)
+STAGE2_END_MS=int(datetime(2027,2,1,tzinfo=WIB).timestamp()*1000)
+def stage_key(r):
+    return f"{r.get('kind')}|{r.get('symbol')}|{r.get('entry')}"
+def _stage_summary(rows, modal=100.0):
+    def agg(rs):
+        tp=sum(1 for r in rs if r.get("status_canonical")=="HIT_TP")
+        sl=sum(1 for r in rs if r.get("status_canonical")=="HIT_SL")
+        tp1=sum(1 for r in rs if r.get("status_canonical")=="TP1_TERCAPAI")
+        tp2=sum(1 for r in rs if r.get("status_canonical")=="TP2_TERCAPAI")
+        ex=sum(1 for r in rs if r.get("status_canonical")=="EXIT_DINI")
+        closed=[r for r in rs if r.get("status_canonical")=="DITUTUP_AKHIR_PERIODE"]
+        wins=tp+tp1+tp2+sum(1 for r in closed if (r.get("profit_usd") or 0)>0)
+        losses=sl+sum(1 for r in closed if (r.get("profit_usd") or 0)<0)
+        gross=round(sum(r.get("profit_usd") or 0 for r in rs if (r.get("profit_usd") or 0)>0),4)
+        lose=round(sum(r.get("profit_usd") or 0 for r in rs if (r.get("profit_usd") or 0)<0),4)
+        net=round(gross+lose,4)
+        return dict(total_setup=len(rs),hit_tp=tp,hit_sl=sl,tp1_tercapai=tp1,tp2_tercapai=tp2,
+          exit_dini=ex,ditutup_akhir_periode=len(closed),menang=wins,kalah=losses,
+          winrate_pct=round(wins/(wins+losses)*100,2) if wins+losses else None,
+          profit_kotor_usd=gross,lose_usd=lose,profit_bersih_usd=net,
+          roi100_terkunci=sum(1 for r in rs if r.get("roi100_locked")),
+          max_leverage_tercatat=sum(1 for r in rs if r.get("max_leverage")),
+          margin_total_usd=round(sum(r.get("margin_usd") or 0 for r in rs),4))
+    total=agg(rows); total.update(modal_awal_usd=modal,equity_akhir_usd=round(modal+total["profit_bersih_usd"],4))
+    methods={}
+    for kind in ("trendline","tembus","qm","golden","pattern","smc"):
+        rs=[r for r in rows if r.get("kind")==kind]
+        if rs: methods[kind]=dict(method=rs[0].get("method"),**agg(rs))
+    total["per_metode"]=methods
+    return total
+def build_stage1(hist, running, waiting, now):
+    if STAGE1_PATH.exists():
+        try: return json.load(open(STAGE1_PATH))
+        except Exception: pass
+    closed=[]
+    for r in running:
+        x=dict(r)
+        if x.get("profit_usd") is None:
+            # AIOT tidak ada di OKX selama cooldown; harga terakhir
+            # terkonfirmasi Binance 31 Des 22:48 WIB dari status QM.
+            last=0.05527 if x.get("symbol")=="AIOTUSDT" else x.get("entry")
+            bull=x.get("direction") in ("bullish","long","Long")
+            pnl=(last-x["entry"])/x["entry"]*100; pnl=pnl if bull else -pnl
+            lev=x.get("max_leverage") or 1; roi=pnl*lev
+            x.update(price=last,exit_price=last,pnl_pct=round(pnl,4),roi_pct=round(roi,2),
+                     pnl_usd=round(max(-7.0,(x.get("margin_usd") or 7)*roi/100),4),
+                     profit_pct=round(pnl,4),price_basis="harga terakhir terkonfirmasi 31 Des 2026 22:48 WIB (pair tidak ada di OKX selama Binance cooldown)")
+            x["profit_usd"]=x["pnl_usd"]; x["profit_label"]=money_label(x["pnl_usd"]); x["profit_readable"]=True
+        else:
+            x["exit_price"]=x.get("price"); x["price_basis"]="harga live saat penutupan tahap 1"
+        if x.get("roi100_locked") and (x.get("profit_usd") or 0)<(x.get("margin_usd") or 0):
+            x["profit_usd"]=x["margin_usd"]; x["pnl_usd"]=x["margin_usd"]; x["roi_pct"]=100.0
+            x["profit_label"]=money_label(x["profit_usd"]); x["pnl_basis"]="roi100_lantai"
+        x.update(status_raw=x.get("status"),status="DITUTUP AKHIR PERIODE",
+                 status_canonical="DITUTUP_AKHIR_PERIODE",backtest_stage=1,
+                 closed_reason="Ditutup simulasi akhir periode tahap 1 atas perintah Andri 1 Jan 2027; dimasukkan hitungan final",
+                 hit_time_ms=int(datetime(2026,12,31,23,59,tzinfo=WIB).timestamp()*1000),
+                 hit_time_label="31 Des 2026 23:59 WIB (penutupan tahap 1)")
+        closed.append(x)
+    rows=[]
+    for r in hist:
+        x=dict(r); x["backtest_stage"]=1; rows.append(x)
+    rows.extend(closed)
+    rows.sort(key=lambda r:(r.get("history_sort_ms") or r.get("hit_time_ms") or 0),reverse=True)
+    report=dict(stage=1,label="Backtest Tahap 1",periode="30 Nov 2026–31 Des 2026",
+      mulai="2026-11-30",selesai="2026-12-31",dibekukan_pada=now.isoformat(timespec="seconds"),
+      catatan="Sinyal BERJALAN ditutup simulasi apa adanya dan masuk hitungan final; sinyal MENUNGGU/area/calon akhir periode tidak dihitung sebagai setup final dan tidak dibawa ke tahap 2.",
+      summary=_stage_summary(rows),history=rows,closed_running=closed,
+      waiting_excluded=[dict(symbol=r.get("symbol"),method=r.get("method"),status=r.get("status"),entry=r.get("entry"),created_time_label=r.get("created_time_label")) for r in waiting],
+      frozen_keys=sorted({stage_key(r) for r in rows+waiting}))
+    json.dump(report,open(STAGE1_PATH,"w"))
+    # Laporan panel yang bisa dibaca manusia.
+    sm=report["summary"]
+    lines=["# Panel Histori Backtest Golden Sniper — Tahap 1","",
+      f"Periode: **{report['periode']}** · Modal awal **$100** · Equity akhir **${sm['equity_akhir_usd']:.2f}**","",
+      f"- Total setup final: **{sm['total_setup']}** (HIT TP {sm['hit_tp']}, HIT SL {sm['hit_sl']}, TP1 tercapai {sm['tp1_tercapai']}, TP2 tercapai {sm['tp2_tercapai']}, EXIT DINI {sm['exit_dini']}, ditutup akhir periode {sm['ditutup_akhir_periode']})",
+      f"- Menang/kalah: **{sm['menang']}/{sm['kalah']}** · Winrate **{sm['winrate_pct']}%**",
+      f"- Profit kotor **${sm['profit_kotor_usd']:.2f}** · Lose **${sm['lose_usd']:.2f}** · Profit bersih **${sm['profit_bersih_usd']:.2f}**",
+      f"- ROI100 terkunci: **{sm['roi100_terkunci']} setup** · Max leverage tercatat: **{sm['max_leverage_tercatat']}/{sm['total_setup']}** · Margin simulasi total **${sm['margin_total_usd']:.2f}**","",
+      "## Rincian per metode","",
+      "| Metode | Setup | HIT TP | HIT SL | TP tercapai | Exit dini | Ditutup akhir | Winrate | Profit bersih |",
+      "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for v in sm["per_metode"].values():
+        lines.append(f"| {v['method']} | {v['total_setup']} | {v['hit_tp']} | {v['hit_sl']} | {v['tp1_tercapai']+v['tp2_tercapai']} | {v['exit_dini']} | {v['ditutup_akhir_periode']} | {v['winrate_pct']}% | ${v['profit_bersih_usd']:.2f} |")
+    lines += ["","## Sinyal berjalan yang ditutup akhir periode",""]
+    for r in closed:
+        lines.append(f"- {r.get('symbol')} · {r.get('method')} · entry {r.get('entry')} · tutup {r.get('exit_price')} · max leverage {r.get('max_leverage')}x · margin ${r.get('margin_usd')} · ROI {r.get('roi_pct')}% · profit {r.get('profit_label')} · ROI100 {'terkunci' if r.get('roi100_locked') else 'tidak'} · {r.get('price_basis')}")
+    lines += ["","## History lengkap","",
+      "| Tanggal kejadian | Pair | Metode | Status | Entry | SL | TP | Max lev | Margin | ROI | Profit | ROI100 |",
+      "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+    for r in rows:
+        lines.append(f"| {r.get('hit_time_label') or r.get('created_time_label') or 'belum tercatat'} | {r.get('symbol')} | {r.get('method')} | {r.get('status')} | {r.get('entry')} | {r.get('sl')} | {r.get('tp') or r.get('tp1') or r.get('tp_max')} | {r.get('max_leverage')}x | ${r.get('margin_usd')} | {r.get('roi_pct')}% | {r.get('profit_label')} | {'terkunci' if r.get('roi100_locked') else '-'} |")
+    (HF/"backtest-stage1-panel.md").write_text("\n".join(lines)+"\n")
+    return report
+
+
 def main():
     base = json.load(open(HF / "trendline-1h-baseline.json"))
     state = json.load(open(HF / "trendline-1h-state.json")) if (HF / "trendline-1h-state.json").exists() else {}
@@ -522,6 +624,36 @@ def main():
     out["menunggu_all"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU"]
     out["menunggu_area"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU_AREA"]
     out["calon"]=[r for r in out["all_setups"] if r.get("status_canonical")=="CALON_TEMBUS"]
+    # Bekukan tahap 1 sekali, lalu dashboard/equity berjalan = tahap 2 saja.
+    stage1=build_stage1(hist,out["berjalan_all"],out["menunggu_all"]+out["menunggu_area"]+out["calon"],now)
+    frozen=set(stage1.get("frozen_keys") or [])
+    def is_stage2(r):
+        if stage_key(r) in frozen: return False
+        cms=r.get("created_time_ms")
+        return cms is None or STAGE2_START_MS<=cms<STAGE2_END_MS
+    for r in out["all_setups"]+out["smc"]+out["selesai"]:
+        r["backtest_stage"]=2 if is_stage2(r) else 1
+    out["all_setups"]=[r for r in out["all_setups"] if is_stage2(r)]
+    out["smc"]=[r for r in out["smc"] if is_stage2(r)]
+    out["selesai"]=[r for r in out["selesai"] if is_stage2(r)]
+    for key in ("tembus","qm","golden_zone_sniper","pattern","pantau_breakout"):
+        out[key]=[r for r in out[key] if is_stage2(r)]
+    out["tap2_agresif"]=out["golden_zone_sniper"]
+    menunggu=[r for r in menunggu if is_stage2(r)]; berjalan=[r for r in berjalan if is_stage2(r)]
+    out["menunggu"]=menunggu; out["berjalan"]=berjalan
+    hist=[r for r in hist if is_stage2(r)]
+    out["history"]=hist; out["history_hit"]=hist
+    out["history_all"]=[r for r in out["history_all"] if is_stage2(r)]
+    out["berjalan_all"]=[r for r in out["all_setups"] if r.get("status_canonical")=="BERJALAN"]
+    out["menunggu_all"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU"]
+    out["menunggu_area"]=[r for r in out["all_setups"] if r.get("status_canonical")=="MENUNGGU_AREA"]
+    out["calon"]=[r for r in out["all_setups"] if r.get("status_canonical")=="CALON_TEMBUS"]
+    stage2_summary=_stage_summary(hist)
+    stage2=dict(stage=2,label="Backtest Tahap 2",periode="1 Jan 2027–31 Jan 2027",
+      mulai="2027-01-01",selesai="2027-01-31",modal_awal_usd=100,
+      summary=stage2_summary,history=hist,berjalan=out["berjalan_all"],menunggu=out["menunggu_all"])
+    out["backtest_stage1"]=stage1; out["backtest_stage2"]=stage2
+    out["backtest_stages"]=dict(active_stage=2,stage1=stage1,stage2=stage2)
     # hitungan konsisten satu definisi
     def cnt(rows): return dict(total=len(rows),aktif=sum(1 for r in rows if r.get("status_canonical") in ("BERJALAN","MENUNGGU")),berjalan=sum(1 for r in rows if r.get("status_canonical")=="BERJALAN"),menunggu=sum(1 for r in rows if r.get("status_canonical")=="MENUNGGU"),final=sum(1 for r in rows if r.get("status_canonical") in FINAL))
     out["counts"]={"trendline":cnt(berjalan+menunggu+out["selesai"]),"tembus":cnt(out["tembus"]),"qm":cnt(out["qm"]),"golden":cnt(out["golden_zone_sniper"]),"pattern":cnt(out["pattern"]),"smc":cnt(out["smc"]),"berjalan_all":len(out["berjalan_all"]),"menunggu_all":len(out["menunggu_all"]),"history":len(hist),
@@ -565,10 +697,10 @@ def main():
                      hit_tp=tp_n, hit_sl=sl_n, profit_r=tp_n - sl_n,
                      winrate_pct=live["winrate_pct"], modal_awal=100,
                      margin_per_entry=7, mode="cross", leverage="maksimum",
-                     mulai="2026-12-26")
+                     mulai="2027-01-01", backtest_stage=2)
     payload = dict(updated=now.strftime("%Y-%m-%d %H:%M WIB"), updated_epoch_ms=now_ms, data_source=data_source,
                    menunggu=menunggu, berjalan=berjalan, tembus=out["tembus"], pattern=out["pattern"], smc=out["smc"], pantau_breakout=pantau, all_setups=out["all_setups"],
-                   selesai=out["selesai"], history=out["history"], history_hit=out["history"], history_all=out["history_all"], berjalan_all=out["berjalan_all"], menunggu_all=out["menunggu_all"], menunggu_area=out["menunggu_area"], calon=out["calon"], counts=out["counts"], equity=out["equity"], reconciliation=out["reconciliation"], qm=out["qm"], golden_zone_sniper=out["golden_zone_sniper"], tap2_agresif=out["tap2_agresif"], backtest=bt, live=live_dash)
+                   selesai=out["selesai"], history=out["history"], history_hit=out["history"], history_all=out["history_all"], berjalan_all=out["berjalan_all"], menunggu_all=out["menunggu_all"], menunggu_area=out["menunggu_area"], calon=out["calon"], counts=out["counts"], equity=out["equity"], reconciliation=out["reconciliation"], qm=out["qm"], golden_zone_sniper=out["golden_zone_sniper"], tap2_agresif=out["tap2_agresif"], backtest=bt, backtest_stage1=stage1, backtest_stage2=stage2, backtest_stages=out["backtest_stages"], live=live_dash)
     json.dump(payload, open(HF / "dashboard-trendline-payload.json", "w"))
     print(f"trendline.json [{data_source}]: menunggu {len(menunggu)} {[r['symbol'] for r in menunggu]}, "
           f"berjalan {len(berjalan)}, pantau_breakout {len(pantau)}, selesai {len(out['selesai'])}")
