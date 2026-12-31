@@ -432,15 +432,17 @@ def main():
     out["counts"]={"trendline":cnt(berjalan+menunggu+out["selesai"]),"tembus":cnt(out["tembus"]),"qm":cnt(out["qm"]),"golden":cnt(out["golden_zone_sniper"]),"pattern":cnt(out["pattern"]),"smc":cnt(out["smc"]),"berjalan_all":len(out["berjalan_all"]),"menunggu_all":len(out["menunggu_all"]),"history":len(hist),
       "history_by_method":dict(Counter(r.get("method") for r in hist)),
       "history_by_status":dict(Counter(r.get("status_canonical") for r in hist))}
-    # equity per metode + total (modal $100, pnl_usd dibatasi rugi $7/setup)
+    # SATU equity gabungan semua metode, modal awal $100 (Andri 1 Jan 2027:
+    # "semua metode masuk dalam 1 equity saldo", bukan $100 per metode).
+    # Per metode hanya kontribusi realized/floating/winrate; equity hanya di total.
     eq={}
     for kind in ("trendline","tembus","qm","golden","pattern","smc"):
         fin=[r for r in hist if r.get("kind")==kind]; run=[r for r in out["berjalan_all"] if r.get("kind")==kind]
         tp=sum(1 for r in fin if r.get("status_canonical")=="HIT_TP"); sl=sum(1 for r in fin if r.get("status_canonical")=="HIT_SL")
         realized=round(sum(r.get("pnl_usd") or 0 for r in fin),4); floating=round(sum(r.get("pnl_usd") or 0 for r in run),4)
-        eq[kind]=dict(hit_tp=tp,hit_sl=sl,tp1=sum(1 for r in fin if r.get("status_canonical")=="TP1_TERCAPAI"),tp2=sum(1 for r in fin if r.get("status_canonical")=="TP2_TERCAPAI"),winrate_pct=round(tp/(tp+sl)*100,2) if tp+sl else None,realized_usd=realized,floating_usd=floating,equity_usd=round(100+realized+floating,4))
+        eq[kind]=dict(hit_tp=tp,hit_sl=sl,tp1=sum(1 for r in fin if r.get("status_canonical")=="TP1_TERCAPAI"),tp2=sum(1 for r in fin if r.get("status_canonical")=="TP2_TERCAPAI"),winrate_pct=round(tp/(tp+sl)*100,2) if tp+sl else None,realized_usd=realized,floating_usd=floating,kontribusi_usd=round(realized+floating,4))
     tot_real=round(sum(v["realized_usd"] for v in eq.values()),4); tot_float=round(sum(v["floating_usd"] for v in eq.values()),4)
-    eq["total"]=dict(realized_usd=tot_real,floating_usd=tot_float,equity_usd=round(100+tot_real+tot_float,4),modal_awal=100)
+    eq["total"]=dict(realized_usd=tot_real,floating_usd=tot_float,kontribusi_usd=round(tot_real+tot_float,4),equity_usd=round(100+tot_real+tot_float,4),modal_awal=100)
     out["equity"]=eq
     out["reconciliation"]=dict(posted_total=sum(1 for r in out["all_setups"] if r.get("posted")),
       posted_missing_active=[dict(symbol=r.get("symbol"),kind=r.get("kind"),status=r.get("status")) for r in out["all_setups"] if r.get("status_canonical") in ("BERJALAN","MENUNGGU") and not r.get("posted")],
