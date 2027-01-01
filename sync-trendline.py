@@ -621,7 +621,7 @@ def main():
         _sel = st.get("setup_selesai")
         if st.get("setup_aktif") or st.get("setup_tembus") or st.get("calon_tembus"):
             continue  # pair punya setup/calon aktif: bukan MENUNGGU rejection
-        if _sel and _sel.get("baseline_asof") == base.get("asof"):
+        if _sel and _sel.get("baseline_asof") and _sel.get("baseline_asof") == base.get("asof"):
             continue  # episode scan ini sudah HIT; sentuhan ke-3 sudah terjadi
         else:
             menunggu.append(dict(symbol=sym, direction=cand["direction"],
