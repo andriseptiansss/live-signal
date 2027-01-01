@@ -284,7 +284,7 @@ def enrich(r, prices, source, category):
     r["chart_key"]=f"{r.get('symbol')}|{kind}|{entry}"
     return r
 
-def tembus_setups(state, prices, source):
+def tembus_setups(state, prices, source, baseline_asof=None):
     out=[]
     for sym,st in state.items():
         x=st.get("setup_tembus")
@@ -297,6 +297,12 @@ def tembus_setups(state, prices, source):
     for sym,st in state.items():
         c=st.get("calon_tembus")
         if not c or st.get("setup_tembus"): continue
+        # Calon tembus berlawanan tidak tampil bersama setup rejection
+        # BERJALAN / episode scan yang sama yang sudah HIT (龙虾 2 Jan:
+        # MENUNGGU rejection + CALON TEMBUS Buy tampil bersamaan).
+        if st.get("setup_aktif"): continue
+        _sel=st.get("setup_selesai")
+        if _sel and baseline_asof and _sel.get("baseline_asof")==baseline_asof: continue
         trade="bearish" if c["direction"]=="bullish" else "bullish"
         out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — calon tembus trendline 4h, menunggu close candle 4h",entry=None,sl=None,tp=c.get("tp_max"),tp_max=c.get("tp_max"),line=c.get("line"),status="CALON TEMBUS",posted=None,created_time=c.get("t"),chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
     hp=HF/"tembus-history.json"
@@ -612,8 +618,11 @@ def main():
         bull = cand["direction"] == "bullish"
         dist = (price - lv) / lv * 100 if bull else (lv - price) / lv * 100
         st = state.get(sym, {})
-        if st.get("setup_aktif"):
-            continue  # setup BERJALAN tidak tampil sebagai MENUNGGU (SNX/SOL/ALICE dobel)
+        _sel = st.get("setup_selesai")
+        if st.get("setup_aktif") or st.get("setup_tembus") or st.get("calon_tembus"):
+            continue  # pair punya setup/calon aktif: bukan MENUNGGU rejection
+        if _sel and _sel.get("baseline_asof") == base.get("asof"):
+            continue  # episode scan ini sudah HIT; sentuhan ke-3 sudah terjadi
         else:
             menunggu.append(dict(symbol=sym, direction=cand["direction"],
                                  setup=("Buy" if bull else "Sell") +
@@ -637,6 +646,8 @@ def main():
                              setup=("Buy" if aktif["direction"] == "bullish" else "Sell") +
                                    " — sentuhan ke-3 rejection candle 4h",
                              entry=aktif["entry"], sl=aktif["sl"], tp=aktif["tp"],
+                             created_time=aktif.get("born_t") or st.get("setup_candle"),
+                             setup_candle=aktif.get("setup_candle") or st.get("setup_candle"),
                              margin=7, max_leverage=aktif.get("max_leverage"), roi100_locked=aktif.get("roi100_locked") or aktif.get("roi100"), max_roi_pct=aktif.get("max_roi_pct") or aktif.get("max_roi"),
                              price=price, pnl_pct=round(pnl, 2), status="BERJALAN",
                              chart_url=chart_url(f"{sym.lower()}-4h-trendline-log.png", sym)))
@@ -668,7 +679,7 @@ def main():
     now = datetime.now(WIB)
     out = dict(updated=now.isoformat(timespec="seconds"), data_source=data_source,
                menunggu=menunggu, berjalan=berjalan, selesai=hist[-30:][::-1],
-               pantau_breakout=pantau, tembus=tembus_setups(state,prices,data_source), pattern=pattern_setups(prices,data_source), smc=smc_history(prices,data_source), qm=[enrich(r,prices,data_source,"qm") for r in qm_setups(prices)], golden_zone_sniper=[enrich(r,prices,data_source,"golden_zone") for r in golden_zone_sniper(prices)], backtest=bt, live=live)
+               pantau_breakout=pantau, tembus=tembus_setups(state,prices,data_source,base.get("asof")), pattern=pattern_setups(prices,data_source), smc=smc_history(prices,data_source), qm=[enrich(r,prices,data_source,"qm") for r in qm_setups(prices)], golden_zone_sniper=[enrich(r,prices,data_source,"golden_zone") for r in golden_zone_sniper(prices)], backtest=bt, live=live)
     out["tap2_agresif"]=out["golden_zone_sniper"]
     menunggu=[enrich(r,prices,data_source,"trendline_menunggu") for r in menunggu]
     berjalan=[enrich(r,prices,data_source,"trendline_rejection") for r in berjalan]
@@ -687,7 +698,8 @@ def main():
     hist=[]; seen=set()
     for r in out["selesai"]+out["all_setups"]+out["smc"]:
         if r.get("status_canonical") not in FINAL: continue
-        key=(r.get("kind"),r.get("symbol"),r.get("entry"),r.get("status_canonical"),str(r.get("created_time") or r.get("created") or r.get("hit_time") or r.get("t") or ""))
+        _ep=r.get("setup_candle") or ((r.get("created_time_ms") or 0)//86400000)
+        key=(r.get("kind"),r.get("symbol"),r.get("entry"),r.get("sl"),r.get("tp") or r.get("tp1"),r.get("status_canonical"),_ep)
         if key in seen: continue
         seen.add(key); hist.append(r)
     # History terbaru dulu: hit_time terbukti, fallback waktu setup dibuat;
@@ -705,6 +717,9 @@ def main():
     frozen=set(stage1.get("frozen_keys") or [])
     def is_stage2(r):
         if stage_key(r) in frozen: return False
+        hms=r.get("hit_time_ms")
+        if r.get("status_canonical") in FINAL and hms is not None:
+            return STAGE2_START_MS<=hms<STAGE2_END_MS
         cms=r.get("created_time_ms")
         if cms is not None:
             return STAGE2_START_MS<=cms<STAGE2_END_MS
