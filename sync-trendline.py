@@ -172,16 +172,34 @@ def enrich(r, prices, source, category):
     # Kuncian ROI100 = lantai profit, BUKAN penutup setup: setup tetap
     # BERJALAN; HIT TP asli dihitung sampai TP asli (bisa >ROI100);
     # kuncian hanya dipakai bila akhirnya HIT SL / exit dini di bawah 100%.
-    r["roi100_label"]="ROI100 terkunci — lantai profit ROI 100%, setup tetap berjalan ke TP" if r["roi100_locked"] else None
+    # Kuncian bertingkat: ROI100 = lantai 100%; TP1 tercapai -> kuncian
+    # naik ke profit TP1, setup lanjut TP MAX/TP2; balik SL = HIT TP
+    # profit terkunci (max ROI100 vs ROI TP1); TP MAX = profit penuh.
+    _raw_up=str(r.get("status_raw") or "").upper()
+    r["hit_tp1"]=bool(r.get("hit_tp1") or r.get("tp1_locked")
+                      or "BERJALAN_TP1" in _raw_up or "TP1 TERCAPAI" in _raw_up
+                      or st in ("TP1_TERCAPAI","TP2_TERCAPAI")
+                      or (st=="HIT_TP" and "TP_MAX" in _raw_up))
+    r["tp1_locked"]=r["hit_tp1"]
+    _tp1=r.get("tp1") or r.get("tp")
+    _lock_vals=[]
+    if r["roi100_locked"]: _lock_vals.append(100.0)
+    if r["hit_tp1"] and entry and _tp1 and lev:
+        _p=(_tp1-entry)/entry*100; _lock_vals.append(round((_p if bull else -_p)*lev,2))
+    r["locked_roi_pct"]=max(_lock_vals) if _lock_vals else None
+    r["locked_basis"]=(None if not _lock_vals else
+                       "tp1" if r["locked_roi_pct"]>100 or (r["hit_tp1"] and not r["roi100_locked"]) else "roi100")
+    r["roi100_label"]=(f"Profit terkunci ROI {r['locked_roi_pct']:.2f}% — lantai profit, setup tetap berjalan ke TP MAX".replace(".",",")
+                       if r["locked_roi_pct"] is not None else None)
     r["roi100_profit"]=False
-    if st=="HIT_SL" and r["roi100_locked"]:
+    if st=="HIT_SL" and r["locked_roi_pct"] is not None:
         st="HIT_TP"; r["status_canonical"]=st; r["status"]="HIT TP"; r["roi100_profit"]=True
-    elif st=="EXIT_DINI" and r["roi100_locked"]:
+    elif st=="EXIT_DINI" and r["locked_roi_pct"] is not None:
         _ex=r.get("exit_price") or r.get("exit")
         _ex_roi=None
         if _ex and entry and lev:
             _p=(_ex-entry)/entry*100; _ex_roi=(_p if bull else -_p)*lev
-        if _ex_roi is None or _ex_roi<100:
+        if _ex_roi is None or _ex_roi<r["locked_roi_pct"]:
             st="HIT_TP"; r["status_canonical"]=st; r["status"]="HIT TP"; r["roi100_profit"]=True
     exit_price=None; basis=None
     if r.get("roi100_profit"): exit_price=None; basis="roi100"
@@ -234,8 +252,9 @@ def enrich(r, prices, source, category):
     calc_price=exit_price if st in FINAL else price
     r["exit_price"]=exit_price; r["pnl_basis"]=basis or ("live" if calc_price else None)
     if r.get("roi100_profit"):
-        r["pnl_pct"]=round(100/lev,4) if lev else None; r["roi_pct"]=100.0
-        r["pnl_usd"]=round(margin,4); r["roi_on_7usd_pct"]=round(margin/7*100,2); r["liquidation_warning"]=False
+        _lr=r.get("locked_roi_pct") or 100.0
+        r["pnl_pct"]=round(_lr/lev,4) if lev else None; r["roi_pct"]=_lr
+        r["pnl_usd"]=round(margin*_lr/100,4); r["roi_on_7usd_pct"]=round(r["pnl_usd"]/7*100,2); r["liquidation_warning"]=False
     elif calc_price and entry:
         pnl=(calc_price-entry)/entry*100
         if not bull: pnl=-pnl
@@ -377,7 +396,7 @@ def qm_setups(prices):
                         price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
                         created_time=r.get("created_time") or r.get("created") or r.get("born_t"),
                         hit_time=r.get("hit_t") or r.get("hit_time"),
-                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"),
+                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_tp1=r.get("hit_tp1"), tp1_locked=r.get("tp1_locked"), tp1=r.get("tp1") or r.get("tp"),
                         chart_url=chart_url(r["chart"]) if r.get("chart") else None))
     return out
 
@@ -408,7 +427,7 @@ def golden_zone_sniper(prices):
                         price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
                         created_time=r.get("created_time") or r.get("created") or r.get("born_t"),
                         hit_time=r.get("hit_t") or r.get("hit_time"),
-                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"),
+                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_tp1=r.get("hit_tp1"), tp1_locked=r.get("tp1_locked"),
                         chart_url=chart_url(chart) if chart else None))
     return out
 
@@ -446,7 +465,8 @@ def apply_stage2_margin(rows):
         r["margin_formula"]="min($10, $10/(risk% x max_leverage))"
         pnl_pct=r.get("pnl_pct")
         if r.get("roi100_profit"):
-            r["roi_pct"]=100.0; r["pnl_usd"]=round(margin,4)
+            _lr=r.get("locked_roi_pct") or 100.0
+            r["roi_pct"]=_lr; r["pnl_usd"]=round(margin*_lr/100,4)
             r["liquidation_warning"]=False
         elif pnl_pct is not None and lev:
             roi=pnl_pct*lev
