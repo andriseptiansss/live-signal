@@ -293,7 +293,7 @@ def tembus_setups(state, prices, source, baseline_asof=None):
         trade="bearish" if x["direction"]=="bullish" else "bullish"
         price=prices.get(sym)
         status="BERJALAN" if x.get("berjalan") else "MENUNGGU"
-        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — tembus trendline 4h terkonfirmasi, entry OB 1h",entry=x["entry"],sl=x["sl"],tp=x["tp"],tp_max=x["tp"],zone_lo=x.get("ob_lo"),zone_hi=x.get("ob_hi"),line=x.get("line"),status=status,posted=x.get("posted"),roi100_locked=x.get("roi100_locked"),max_roi_pct=x.get("max_roi_pct"),max_leverage=x.get("max_leverage"),created_time=x.get("t"),hit_time=x.get("hit_t"),chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
+        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — tembus trendline 4h terkonfirmasi, entry OB 1h",entry=x["entry"],sl=x["sl"],tp=x["tp"],tp_max=x["tp"],zone_lo=x.get("ob_lo"),zone_hi=x.get("ob_hi"),line=x.get("line"),status=status,posted=x.get("posted"),trend_4h=x.get("trend_4h"),trend_filter_pass=x.get("trend_filter_pass"),trend_filter_label=x.get("trend_filter_label"),roi100_locked=x.get("roi100_locked"),max_roi_pct=x.get("max_roi_pct"),max_leverage=x.get("max_leverage"),created_time=x.get("t"),hit_time=x.get("hit_t"),chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
     for sym,st in state.items():
         c=st.get("calon_tembus")
         if not c or st.get("setup_tembus"): continue
@@ -301,10 +301,11 @@ def tembus_setups(state, prices, source, baseline_asof=None):
         # BERJALAN / episode scan yang sama yang sudah HIT (龙虾 2 Jan:
         # MENUNGGU rejection + CALON TEMBUS Buy tampil bersamaan).
         if st.get("setup_aktif"): continue
+        if c.get("trend_filter_pass") is False: continue  # calon melawan tren 4h tidak tampil
         _sel=st.get("setup_selesai")
         if _sel and baseline_asof and _sel.get("baseline_asof")==baseline_asof: continue
         trade="bearish" if c["direction"]=="bullish" else "bullish"
-        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — calon tembus trendline 4h, menunggu close candle 4h",entry=None,sl=None,tp=c.get("tp_max"),tp_max=c.get("tp_max"),line=c.get("line"),status="CALON TEMBUS",posted=None,created_time=c.get("t"),chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
+        out.append(enrich(dict(symbol=sym,direction=trade,setup=("Buy" if trade=="bullish" else "Sell")+" — calon tembus trendline 4h, menunggu close candle 4h",entry=None,sl=None,tp=c.get("tp_max"),tp_max=c.get("tp_max"),line=c.get("line"),status="CALON TEMBUS",posted=None,trend_4h=c.get("trend_4h"),trend_filter_pass=c.get("trend_filter_pass"),trend_filter_label=c.get("trend_filter_label"),created_time=c.get("t"),chart_url=chart_url(f"{sym.lower()}-4h-trendline-creator.png") or chart_url(f"{sym.lower()}-4h-trendline-log.png",sym)),prices,source,"tembus"))
     hp=HF/"tembus-history.json"
     if hp.exists():
         try:
@@ -318,7 +319,7 @@ def pattern_setups(prices, source):
     if not fp.exists(): return out
     for r in json.load(open(fp)).get("setups",{}).values():
         trade="bullish" if r.get("side")=="Long" else "bearish"
-        out.append(enrich(dict(symbol=r["symbol"],tf=r.get("tf","15m"),direction=trade,setup=f"{r.get('side')} — pattern {r.get('type','')} {r.get('kind','')} TF {r.get('tf','15m')}",entry=r.get("entry"),sl=r.get("sl"),tp=r.get("tp"),status=r.get("status"),created_time=r.get("start_ms"),created=r.get("breakout_candle"),posted=r.get("posted"),roi100_locked=r.get("roi100_locked"),max_roi_pct=r.get("max_roi_pct"),max_leverage=r.get("max_leverage"),chart_url=chart_url(f"{r['symbol'].lower()}-15m-setup-log.png") or chart_url(f"{r['symbol'].lower()}-15m-pattern.png") or chart_url(f"{r['symbol'].lower()}-15m-short-linear.png"),hit_time=r.get("hit_t") or r.get("last_checked")),prices,source,"pattern"))
+        out.append(enrich(dict(symbol=r["symbol"],tf=r.get("tf","15m"),direction=trade,setup=f"{r.get('side')} — pattern {r.get('type','')} {r.get('kind','')} TF {r.get('tf','15m')}",entry=r.get("entry"),sl=r.get("sl"),tp=r.get("tp"),status=r.get("status"),trend_4h=r.get("trend_4h"),trend_filter_pass=r.get("trend_filter_pass"),trend_filter_label=r.get("trend_filter_label"),created_time=r.get("start_ms"),created=r.get("breakout_candle"),posted=r.get("posted"),roi100_locked=r.get("roi100_locked"),max_roi_pct=r.get("max_roi_pct"),max_leverage=r.get("max_leverage"),chart_url=chart_url(f"{r['symbol'].lower()}-15m-setup-log.png") or chart_url(f"{r['symbol'].lower()}-15m-pattern.png") or chart_url(f"{r['symbol'].lower()}-15m-short-linear.png"),hit_time=r.get("hit_t") or r.get("last_checked")),prices,source,"pattern"))
     return sorted(out,key=lambda x:x["symbol"])
 
 def smc_history(prices, source):
@@ -365,6 +366,7 @@ def qm_setups(prices):
         if fp.exists():
             _scan=json.load(open(fp))
             for c in _scan.get("candidates", []):
+                if c.get("trend_filter_pass") is False: continue
                 c=dict(c); c.setdefault("created_time", _scan.get("updated"))
                 if (c["symbol"], tf) in known:
                     continue  # sudah tercatat di qm-setups.json, jangan dobel
@@ -402,7 +404,7 @@ def qm_setups(prices):
                         price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
                         created_time=r.get("created_time") or r.get("created") or r.get("born_t"),
                         hit_time=r.get("hit_t") or r.get("hit_time"),
-                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_tp1=r.get("hit_tp1"), tp1_locked=r.get("tp1_locked"), tp1=r.get("tp1") or r.get("tp"),
+                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), trend_4h=r.get("trend_4h"), trend_filter_pass=r.get("trend_filter_pass"), trend_filter_label=r.get("trend_filter_label"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_tp1=r.get("hit_tp1"), tp1_locked=r.get("tp1_locked"), tp1=r.get("tp1") or r.get("tp"),
                         chart_url=chart_url(r["chart"]) if r.get("chart") else None))
     return out
 
@@ -415,6 +417,8 @@ def golden_zone_sniper(prices):
     data = json.load(open(sp))
     out = []
     for r in data.get("setups", []):
+        if r.get("status") == "BATAL_FILTER_TREN_4H": continue
+        if r.get("status") == "MENUNGGU_AREA" and r.get("trend_filter_pass") is False: continue
         price = prices.get(r["symbol"]) or r.get("price_born")
         bull = r.get("direction") == "bullish"
         pnl = None
@@ -433,7 +437,7 @@ def golden_zone_sniper(prices):
                         price=price, pnl_pct=round(pnl, 2) if pnl is not None else None,
                         created_time=r.get("created_time") or r.get("created") or r.get("born_t"),
                         hit_time=r.get("hit_t") or r.get("hit_time"),
-                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_tp1=r.get("hit_tp1"), tp1_locked=r.get("tp1_locked"),
+                        status=r.get("status", "MENUNGGU"), posted=r.get("posted"), trend_4h=r.get("trend_4h"), trend_filter_pass=r.get("trend_filter_pass"), trend_filter_label=r.get("trend_filter_label"), roi100_locked=r.get("roi100_locked"), max_roi_pct=r.get("max_roi_pct"), max_leverage=r.get("max_leverage"), hit_tp1=r.get("hit_tp1"), tp1_locked=r.get("tp1_locked"),
                         chart_url=chart_url(chart) if chart else None))
     return out
 
@@ -608,6 +612,8 @@ def main():
     for cand in base["candidates"]:
         if not cand.get("lolos_lawan"):
             continue  # gugur lawan = watchlist breakout, bukan MENUNGGU
+        if cand.get("lolos_trend_4h") is False:
+            continue  # gugur filter tren 4h = bukan MENUNGGU
         sym = cand["symbol"]
         price = prices.get(sym) or cand.get("price")
         if not price:
@@ -629,7 +635,7 @@ def main():
                                        f" — incar sentuhan ke-{cand['touches']+1} rejection candle 4h",
                                  entry=round(lv, 8), sl=None, tp=None,
                                  price=price, line=round(lv, 8),
-                                 dist_pct=round(dist, 2), touches=cand["touches"],
+                                 dist_pct=round(dist, 2), touches=cand["touches"], trend_4h=cand.get("trend_4h"), trend_filter_pass=cand.get("lolos_trend_4h"), trend_filter_label=cand.get("trend_filter_label"),
                                  slope_pct_day=cand["slope_pct_day"], status="MENUNGGU",
                                  chart_url=chart_url(f"{sym.lower()}-4h-trendline-log.png", sym)))
     # BERJALAN dari state setup_aktif, walau pair keluar baseline (kasus SPELL)
