@@ -146,8 +146,11 @@ def enrich(r, prices, source, category):
     # Filter tren 4h dilepas 2 Jan 2027 20:10 WIB: tren hanya info kualitas,
     # bukan gerbang MENUNGGU/BERJALAN/posting.
     r["trend_filter_pass"]=True
-    if str(r.get("trend_filter_label") or "").startswith("GUGUR"):
-        r["trend_filter_label"]="Tren 4h info saja (filter dilepas) — "+str(r["trend_filter_label"])
+    _tl=str(r.get("trend_filter_label") or "")
+    if _tl.startswith("GUGUR"):
+        r["trend_filter_label"]="Tren 4h info saja (filter dilepas) — "+_tl
+    elif _tl.startswith("Lolos filter tren 4h"):
+        r["trend_filter_label"]=_tl.replace("Lolos filter tren 4h","Tren 4h info saja (filter dilepas)",1)
     # bracket resmi Binance terkini mengalahkan nilai lama di state setup
     # (mis. JOE 10x lama -> 25x, USTC 10x lama -> 50x per 1 Jan 2027)
     lev=LEV.get(r.get("symbol")) or r.get("max_leverage"); r["max_leverage"]=lev
