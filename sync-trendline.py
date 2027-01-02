@@ -143,6 +143,11 @@ def enrich(r, prices, source, category):
         r["posted"]=POSTED.get(f"{r.get('symbol')}|{kind}") or POSTED.get(str(r.get("symbol")))
     bull=r.get("direction") in ("bullish","long","Long") or r.get("side")=="Long"
     entry=r.get("entry")
+    # Filter tren 4h dilepas 2 Jan 2027 20:10 WIB: tren hanya info kualitas,
+    # bukan gerbang MENUNGGU/BERJALAN/posting.
+    r["trend_filter_pass"]=True
+    if str(r.get("trend_filter_label") or "").startswith("GUGUR"):
+        r["trend_filter_label"]="Tren 4h info saja (filter dilepas) — "+str(r["trend_filter_label"])
     # bracket resmi Binance terkini mengalahkan nilai lama di state setup
     # (mis. JOE 10x lama -> 25x, USTC 10x lama -> 50x per 1 Jan 2027)
     lev=LEV.get(r.get("symbol")) or r.get("max_leverage"); r["max_leverage"]=lev
@@ -161,6 +166,9 @@ def enrich(r, prices, source, category):
     for _f in ("max_roi_pct","max_roi","roi100_locked","roi100","roi100_locked_price","roi100_locked_t"):
         if r.get(_f) is None and _saved.get(_f) is not None: r[_f]=_saved[_f]
     price0=prices.get(r.get("symbol")) or r.get("price")
+    _was_armed=bool(r.get("roi100_locked") or r.get("roi100") or (r.get("max_roi_pct") or r.get("max_roi") or 0)>=100
+                    or r.get("hit_tp1") or r.get("tp1_locked") or "BERJALAN_TP1" in str(r.get("status_raw") or "").upper()
+                    or "TP1 TERCAPAI" in str(r.get("status_raw") or "").upper())
     if st=="BERJALAN" and price0 and entry and lev:
         _pnl=(price0-entry)/entry*100; _pnl=_pnl if bull else -_pnl; _roi=_pnl*lev
         r["max_roi_pct"]=round(max(r.get("max_roi_pct") or r.get("max_roi") or 0,_roi),2); r["max_roi"]=r["max_roi_pct"]
@@ -189,9 +197,24 @@ def enrich(r, prices, source, category):
     r["locked_roi_pct"]=max(_lock_vals) if _lock_vals else None
     r["locked_basis"]=(None if not _lock_vals else
                        "tp1" if r["locked_roi_pct"]>100 or (r["hit_tp1"] and not r["roi100_locked"]) else "roi100")
-    r["roi100_label"]=(f"Profit terkunci ROI {r['locked_roi_pct']:.2f}% — lantai profit, setup tetap berjalan ke TP MAX".replace(".",",")
+    r["roi100_label"]=(f"Profit terkunci ROI {r['locked_roi_pct']:.2f}% — lantai SL+, berbalik menyentuh lantai = selesai HIT TP; lanjut TP1/TP MAX bila naik".replace(".",",")
                        if r["locked_roi_pct"] is not None else None)
     r["roi100_profit"]=False
+    r["floor_exit"]=False
+    # Lantai kuncian ROI100/TP1 (2 Jan 2027 20:10 WIB): kuncian yang sudah
+    # terpasang sebelumnya lalu harga live berbalik menyentuh lantai sebelum
+    # TP MAX = selesai HIT TP di lantai itu (bukan menunggu SL).
+    _tp_max=r.get("tp_max") or r.get("tp2")
+    _tp_max_hit=bool(_tp_max and price0 and ((price0>=_tp_max) if bull else (price0<=_tp_max)))
+    if st=="BERJALAN" and _was_armed and r["locked_roi_pct"] is not None and price0 and entry and lev and not _tp_max_hit:
+        _floor=entry*(1+r["locked_roi_pct"]/100.0/lev) if bull else entry*(1-r["locked_roi_pct"]/100.0/lev)
+        r["locked_floor_price"]=_floor
+        if (price0<=_floor) if bull else (price0>=_floor):
+            st="HIT_TP"; r["status_canonical"]=st; r["status"]="HIT TP"
+            r["roi100_profit"]=True; r["floor_exit"]=True
+            if not r.get("hit_time_ms"):
+                import time as _t; r["hit_time_ms"]=int(_t.time()*1000); r["hit_time"]=r["hit_time_ms"]
+                r["hit_time_label"]=time_label(r["hit_time_ms"]); r["history_sort_ms"]=r["hit_time_ms"]
     if st=="HIT_SL" and r["locked_roi_pct"] is not None:
         st="HIT_TP"; r["status_canonical"]=st; r["status"]="HIT TP"; r["roi100_profit"]=True
     elif st=="EXIT_DINI" and r["locked_roi_pct"] is not None:
@@ -301,7 +324,6 @@ def tembus_setups(state, prices, source, baseline_asof=None):
         # BERJALAN / episode scan yang sama yang sudah HIT (龙虾 2 Jan:
         # MENUNGGU rejection + CALON TEMBUS Buy tampil bersamaan).
         if st.get("setup_aktif"): continue
-        if c.get("trend_filter_pass") is False: continue  # calon melawan tren 4h tidak tampil
         _sel=st.get("setup_selesai")
         if _sel and baseline_asof and _sel.get("baseline_asof")==baseline_asof: continue
         trade="bearish" if c["direction"]=="bullish" else "bullish"
@@ -366,7 +388,6 @@ def qm_setups(prices):
         if fp.exists():
             _scan=json.load(open(fp))
             for c in _scan.get("candidates", []):
-                if c.get("trend_filter_pass") is False: continue
                 c=dict(c); c.setdefault("created_time", _scan.get("updated"))
                 if (c["symbol"], tf) in known:
                     continue  # sudah tercatat di qm-setups.json, jangan dobel
@@ -418,7 +439,6 @@ def golden_zone_sniper(prices):
     out = []
     for r in data.get("setups", []):
         if r.get("status") == "BATAL_FILTER_TREN_4H": continue
-        if r.get("status") == "MENUNGGU_AREA" and r.get("trend_filter_pass") is False: continue
         price = prices.get(r["symbol"]) or r.get("price_born")
         bull = r.get("direction") == "bullish"
         pnl = None
@@ -612,8 +632,6 @@ def main():
     for cand in base["candidates"]:
         if not cand.get("lolos_lawan"):
             continue  # gugur lawan = watchlist breakout, bukan MENUNGGU
-        if cand.get("lolos_trend_4h") is False:
-            continue  # gugur filter tren 4h = bukan MENUNGGU
         sym = cand["symbol"]
         price = prices.get(sym) or cand.get("price")
         if not price:
